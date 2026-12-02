@@ -25,7 +25,15 @@ static FARPROC w9x_real(const char *dll, const char *name)
 static FARPROC from_unicows(const char *name)
 {
     if (!g_unicows_tried) {
-        g_unicows = LoadLibraryA("unicows.dll");
+        {
+            unsigned short cw;
+            __asm__ volatile ("fnstcw %0" : "=m" (cw));
+            /* the real one: LoadLibraryA is itself thunked */
+            typedef HMODULE (WINAPI *LLA)(LPCSTR);
+            LLA lla = (LLA)GetProcAddress(GetModuleHandleA("kernel32.dll"), "LoadLibraryA");
+            g_unicows = lla ? lla("unicows.dll") : 0;
+            __asm__ volatile ("fnclex\n\tfldcw %0" : : "m" (cw));
+        }
         g_unicows_tried = 1;
     }
     return g_unicows ? GetProcAddress(g_unicows, name) : 0;
@@ -48,7 +56,18 @@ static void w9x_log(const char *what, const char *name)
         return;
     for (s = what; *s && n < 100; s++) buf[n++] = *s;
     buf[n++] = ' ';
-    for (s = name; *s && n < 250; s++) buf[n++] = *s;
+    for (s = name; *s && n < 230; s++) buf[n++] = *s;
+    {
+        /* x87 control word and thread, to see who changes FPU state */
+        unsigned short cwd;
+        DWORD t = GetCurrentThreadId();
+        int k;
+        __asm__ volatile ("fnstcw %0" : "=m" (cwd));
+        buf[n++] = ' '; buf[n++] = 'c'; buf[n++] = 'w'; buf[n++] = '=';
+        for (k = 12; k >= 0; k -= 4) buf[n++] = "0123456789abcdef"[(cwd >> k) & 15];
+        buf[n++] = ' '; buf[n++] = 't'; buf[n++] = '=';
+        for (k = 28; k >= 0; k -= 4) buf[n++] = "0123456789abcdef"[(t >> k) & 15];
+    }
     buf[n++] = '\r';
     buf[n++] = '\n';
     {
@@ -147,6 +166,19 @@ static LONG WINAPI w9x_crash_filter(EXCEPTION_POINTERS *ep)
     cw("\r\neax="); cwhex(c->Eax); cw(" ebx="); cwhex(c->Ebx); cw(" ecx="); cwhex(c->Ecx);
     cw(" edx="); cwhex(c->Edx); cw(" esi="); cwhex(c->Esi); cw(" edi="); cwhex(c->Edi);
     cw("\r\nebp="); cwhex(c->Ebp); cw(" esp="); cwhex(c->Esp);
+    cw("\r\nfpu cw="); cwhex(c->FloatSave.ControlWord); cw(" sw="); cwhex(c->FloatSave.StatusWord);
+    {
+        /* SEH chain of this thread */
+        DWORD *rec;
+        int k;
+        __asm__ volatile ("movl %%fs:0, %0" : "=r" (rec));
+        cw("\r\nseh:");
+        for (k = 0; k < 12 && rec && (DWORD)rec != 0xffffffff; k++) {
+            if (IsBadReadPtr(rec, 8)) { cw(" bad"); break; }
+            cw(" ["); cwhex((DWORD)rec); cw("]="); cwaddr(rec[1]);
+            rec = (DWORD *)rec[0];
+        }
+    }
     cw("\r\nstack:\r\n");
     sp = c->Esp;
     top = sp + 0x10000;
@@ -159,6 +191,30 @@ static LONG WINAPI w9x_crash_filter(EXCEPTION_POINTERS *ep)
         if (v > 0x10000 && mod_of(v)) {
             cw("  esp+"); cwhex(i - sp); cw(" "); cwaddr(v); cw("\r\n");
         }
+    }
+    /* frame-pointer chain: the real call stack when code keeps EBP frames */
+    cw("frames:\r\n");
+    {
+        DWORD bp = c->Ebp, n;
+        for (n = 0; n < 48; n++) {
+            if (bp < sp || bp >= top || (bp & 3) || IsBadReadPtr((void *)bp, 8))
+                break;
+            cw("  esp+frame "); cwaddr(((DWORD *)bp)[1]); cw("\r\n");
+            if (((DWORD *)bp)[0] <= bp)
+                break;
+            bp = ((DWORD *)bp)[0];
+        }
+    }
+    /* raw words around the stack pointer (a smashed return address shows here) */
+    cw("raw:\r\n");
+    for (i = sp - 0x40; i < sp + 0x40; i += 16) {
+        int k;
+        cw("  "); cwhex(i); cw(":");
+        for (k = 0; k < 16; k += 4) {
+            cw(" ");
+            if (IsBadReadPtr((void *)(i + k), 4)) cw("????????"); else cwhex(*(DWORD *)(i + k));
+        }
+        cw("\r\n");
     }
     /* printable strings near the top of the stack (abort messages etc.) */
     cw("strings:\r\n");

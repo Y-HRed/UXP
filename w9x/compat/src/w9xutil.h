@@ -14,6 +14,20 @@ static inline FARPROC w9xu_real(const char *dll, const char *name)
     return m ? GetProcAddress(m, name) : 0;
 }
 
+/* x87 control word. Some 9x DLLs (unicows.dll among them) unmask floating
+   point exceptions when they load; Gecko expects them masked, and an
+   unmasked overflow in layout math then crashes. Loads are wrapped with these. */
+static inline unsigned short w9xu_getcw(void)
+{
+    unsigned short cw;
+    __asm__ volatile ("fnstcw %0" : "=m" (cw));
+    return cw;
+}
+static inline void w9xu_setcw(unsigned short cw)
+{
+    __asm__ volatile ("fnclex\n\tfldcw %0" : : "m" (cw));
+}
+
 /* Nonzero when W9XCOMPAT_LOG is set (checked once). */
 static inline int w9xu_logging(void)
 {

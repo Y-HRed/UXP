@@ -193,3 +193,43 @@ BOOL WINAPI w9x_CopyFileExW(LPCWSTR from, LPCWSTR to, LPPROGRESS_ROUTINE prog, L
     }
     return r;
 }
+
+/* DLL loads on 9x: keep the caller's x87 control word (see w9xu_getcw).
+   The W versions convert to ANSI; 9x has no Unicode file names anyway. */
+HMODULE WINAPI w9x_LoadLibraryExA(LPCSTR name, HANDLE file, DWORD flags)
+{
+    unsigned short cw = w9xu_getcw();
+    HMODULE h;
+    REAL(LoadLibraryExA);
+    h = real_LoadLibraryExA(name, file, flags);
+    if (w9xu_getcw() != cw) {
+        DWORD e = GetLastError();
+        w9xu_setcw(cw);
+        SetLastError(e);
+    }
+    return h;
+}
+
+HMODULE WINAPI w9x_LoadLibraryA(LPCSTR name)
+{
+    return w9x_LoadLibraryExA(name, 0, 0);
+}
+
+HMODULE WINAPI w9x_LoadLibraryExW(LPCWSTR name, HANDLE file, DWORD flags)
+{
+    char a[MAX_PATH * 2];
+    if (!name) {
+        SetLastError(ERROR_INVALID_PARAMETER);
+        return 0;
+    }
+    if (!WideCharToMultiByte(CP_ACP, 0, name, -1, a, sizeof a, 0, 0)) {
+        SetLastError(ERROR_FILENAME_EXCED_RANGE);
+        return 0;
+    }
+    return w9x_LoadLibraryExA(a, file, flags);
+}
+
+HMODULE WINAPI w9x_LoadLibraryW(LPCWSTR name)
+{
+    return w9x_LoadLibraryExW(name, 0, 0);
+}

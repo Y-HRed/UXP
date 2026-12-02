@@ -22,6 +22,8 @@ user_pref("javascript.options.showInConsole", true);
 user_pref("browser.startup.homepage", "about:blank");
 user_pref("browser.shell.checkDefaultBrowser", false);
 user_pref("toolkit.startup.max_resumed_crashes", -1);
+user_pref("dom.max_script_run_time", 0);
+user_pref("dom.max_chrome_script_run_time", 0);
 JS
 sed -i 's/$/\r/' /home/claude/stage/x/USER.JS
 # Test only: a cert DB that trusts the build sandbox's TLS-intercepting proxy,

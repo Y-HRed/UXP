@@ -13,7 +13,9 @@ BOOL WINAPI w9x_SystemParametersInfoW(UINT act, UINT param, PVOID pv, UINT ini)
     static SPIW spi;
     BOOL r;
     if (!spi) {
+        unsigned short cw = w9xu_getcw();
         HMODULE u = LoadLibraryA("unicows.dll");
+        w9xu_setcw(cw);
         spi = u ? (SPIW)GetProcAddress(u, "SystemParametersInfoW") : 0;
         if (!spi) {
             SetLastError(ERROR_CALL_NOT_IMPLEMENTED);

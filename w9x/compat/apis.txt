@@ -103,8 +103,8 @@ kernel32   GetTempFileNameW            u
 kernel32   GetTempPathW                u
 kernel32   GetTimeFormatW              u
 kernel32   GetVersionExW               u
-kernel32   LoadLibraryExW              u
-kernel32   LoadLibraryW                u
+kernel32   LoadLibraryExW              F
+kernel32   LoadLibraryW                F
 kernel32   OpenFileMappingW            u
 kernel32   OutputDebugStringW          u
 kernel32   SetCurrentDirectoryW        u
@@ -289,3 +289,5 @@ gdi32      ModifyWorldTransform        F
 kernel32   LockFileEx                  F
 kernel32   UnlockFileEx                F
 gdi32      ExtTextOutW                 F
+kernel32   LoadLibraryA                F
+kernel32   LoadLibraryExA              F
