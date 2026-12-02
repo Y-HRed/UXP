@@ -158,6 +158,11 @@ SOURCES += [
 ]
 
 SYMBOLS_FILE = 'avcodec.symbols'
+
+# avcodec.symbols re-exports av_fopen_utf8. MSVC's linker can export it from
+# the avutil import; GNU ld needs a local copy, as upstream FFmpeg builds do.
+if CONFIG['OS_ARCH'] == 'WINNT' and CONFIG['GNU_CC']:
+    SOURCES += ['file_open.c']
 NO_VISIBILITY_FLAGS = True
 
 if CONFIG['GNU_CXX']:
