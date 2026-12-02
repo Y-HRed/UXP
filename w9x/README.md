@@ -53,7 +53,9 @@ Known limits:
 1. Python 2.7 on PATH, the `toolchain/` wrappers on PATH, autoconf 2.13, yasm.
 2. `compat/build.sh`
 3. `cp w9x/mozconfig .mozconfig && ./mach build && ./mach package`
-4. Put `unicows.dll` (Microsoft Layer for Unicode redistributable) next to
+4. `w9x/installer/make-installer.sh <objdir> <unicows.dll> <outdir>` builds the
+   setup program (ANSI NSIS, runs on 9x) and a zip.
+5. For a hand-made copy, put `unicows.dll` (Microsoft Layer for Unicode redistributable) next to
    `palemoon.exe`.
 
 ## Notable 9x fixes (beyond missing APIs)

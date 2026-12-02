@@ -1,0 +1,10 @@
+New Moon for Windows 98/Me is built from the UXP source code, which is
+licensed under the Mozilla Public License 2.0 (below). Parts of the w9xcompat
+layer are adapted from KernelEx (GPL v2 or later); source:
+https://github.com/Y-HRed/UXP/tree/w9x-mingw
+
+unicows.dll is the Microsoft Layer for Unicode on Windows 95/98/Me, included
+as a redistributable runtime component.
+
+This is an unofficial build, not affiliated with or supported by Moonchild
+Productions or roytam1.
