@@ -9,6 +9,10 @@ extra=()
 [ $link = 1 ] && [ -z "$W9X_NOCOMPAT" ] && extra=(-L/home/claude/src/w9x/out/lib)
 # msvcrt printf has no %zu etc.; do not let format warnings fail the build
 extra+=(-Wno-error=format -Wno-error=format-extra-args)
+# GCC's identical-code folding merges functions with different calling
+# conventions on i686 (e.g. a static function and a thiscall method), so a
+# cdecl caller ends up in code that expects "this" in ECX. Turn it off.
+extra+=(-fno-ipa-icf)
 for a in "$@"; do [ "$prev" = "-o" ] && out="$a"; prev="$a"; done
 /usr/bin/i686-w64-mingw32-g++-posix "$@" "${extra[@]}" || exit $?
 if [ -n "$out" ] && [ "${out##*/}" = "${out##*/}" ] && [[ "${out##*/}" != *.* ]] && [ -f "$out.exe" ]; then cp -f "$out.exe" "$out"; fi
