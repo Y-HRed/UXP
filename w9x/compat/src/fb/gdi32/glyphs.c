@@ -1,6 +1,7 @@
 /* Glyph-index GDI functions for Windows 9x, built on Uniscribe (usp10.dll,
    which ships with Me and with IE5.5+ on 98). Approach as in KernelEx. */
 #include "w9xutil.h"
+#include <stdio.h>
 #include <usp10.h>
 
 typedef HRESULT (WINAPI *PGETCMAP)(HDC, SCRIPT_CACHE *, const WCHAR *, int, DWORD, WORD *);
@@ -128,6 +129,13 @@ DWORD WINAPI w9x_GetGlyphOutlineW(HDC hdc, UINT ch, UINT fmt, LPGLYPHMETRICS gm,
     static LONG nfail;
     DWORD r;
     UINT orig = ch;
+    MAT2 mcopy;
+    /* 9x fails with ERROR_INVALID_PARAMETER when the MAT2 is in read-only
+       memory (gfxGDIFont passes a static const identity matrix). */
+    if (m) {
+        mcopy = *m;
+        m = &mcopy;
+    }
     if (!(fmt & GGO_GLYPH_INDEX)) {
         WCHAR w = (WCHAR)ch;
         WORD g = 0xFFFF;
@@ -141,6 +149,31 @@ DWORD WINAPI w9x_GetGlyphOutlineW(HDC hdc, UINT ch, UINT fmt, LPGLYPHMETRICS gm,
         }
     }
     r = GetGlyphOutlineA(hdc, ch, fmt, gm, cb, buf, m);
+    if (r == GDI_ERROR) {
+        /* 9x fails some GetGlyphOutline calls on memory DCs with
+           ERROR_INVALID_PARAMETER; the same font on a screen DC works. */
+        static LONG nretry;
+        HFONT font = (HFONT)GetCurrentObject(hdc, OBJ_FONT);
+        HDC sdc = font ? GetDC(0) : 0;
+        if (sdc) {
+            HGDIOBJ old = SelectObject(sdc, font);
+            DWORD r2 = GetGlyphOutlineA(sdc, ch, fmt, gm, cb, buf, m);
+            SelectObject(sdc, old);
+            ReleaseDC(0, sdc);
+            if (InterlockedIncrement(&nretry) <= 8) {
+                LOGFONTA lf;
+                char d[200];
+                memset(&lf, 0, sizeof lf);
+                GetObjectA(font, sizeof lf, &lf);
+                snprintf(d, sizeof d, "%s '%s' h=%ld w=%ld q=%d out=%d clip=%d cs=%d",
+                         r2 == GDI_ERROR ? "failed" : "ok", lf.lfFaceName, lf.lfHeight, lf.lfWeight,
+                         lf.lfQuality, lf.lfOutPrecision, lf.lfClipPrecision, lf.lfCharSet);
+                w9xu_logf("GetGlyphOutlineW-screen-dc-retry", d, GetLastError());
+            }
+            if (r2 != GDI_ERROR)
+                r = r2;
+        }
+    }
     if (r == GDI_ERROR && (fmt & 0x0F) == GGO_METRICS && gm) {
         /* 9x rejects GGO_METRICS with ERROR_INVALID_PARAMETER; asking for the
            size of the outline fills in the metrics too. */
@@ -153,14 +186,19 @@ DWORD WINAPI w9x_GetGlyphOutlineW(HDC hdc, UINT ch, UINT fmt, LPGLYPHMETRICS gm,
             r = 0;
         }
     }
-    if (r == GDI_ERROR && InterlockedIncrement(&nfail) <= 20) {
-        char d[64], *p = d;
-        int k;
-        for (k = 12; k >= 0; k -= 4) *p++ = "0123456789abcdef"[(orig >> k) & 15];
-        *p++ = ' ';
-        for (k = 12; k >= 0; k -= 4) *p++ = "0123456789abcdef"[(fmt >> k) & 15];
-        *p = 0;
-        w9xu_logf("GetGlyphOutlineW-failed ch,fmt", d, GetLastError());
+    {
+        static LONG ncall;
+        LONG c = InterlockedIncrement(&ncall);
+        LONG f = r == GDI_ERROR ? InterlockedIncrement(&nfail) : nfail;
+        if ((r == GDI_ERROR && (f <= 15 || f % 500 == 0)) || c <= 15) {
+            char d[300], face[40] = "";
+            GetTextFaceA(hdc, sizeof face, face);
+            snprintf(d, sizeof d, "r=%ld call=%ld fails=%ld ch=%x fmt=%x cb=%lu face='%s' mm=%d m=[%d.%u %d.%u %d.%u %d.%u]",
+                     (long)r, c, f, orig, fmt, cb, face, GetMapMode(hdc),
+                     m ? m->eM11.value : -999, m ? m->eM11.fract : 0, m ? m->eM12.value : 0, m ? m->eM12.fract : 0,
+                     m ? m->eM21.value : 0, m ? m->eM21.fract : 0, m ? m->eM22.value : 0, m ? m->eM22.fract : 0);
+            w9xu_logf("GetGlyphOutlineW", d, GetLastError());
+        }
     }
     return r;
 }
