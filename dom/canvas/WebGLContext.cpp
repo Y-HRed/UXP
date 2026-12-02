@@ -849,12 +849,15 @@ WebGLContext::InitializeWithDrawTarget(nsIDocShell*, NotNull<gfx::DrawTarget*>)
 }
 
 #if defined(__MINGW32__) && defined(__i386__)
-// GCC decorates the this-adjusting thunk's call target as @8 while the
-// function is emitted as @12 (NotNull<> passed by value). The thunk leaves
-// the stack untouched, so aliasing the two names is safe.
-__asm__(".globl __ZN7mozilla12WebGLContext24InitializeWithDrawTargetEP11nsIDocShellNS_7NotNullIPNS_3gfx10DrawTargetEEE@8\n"
-        ".set __ZN7mozilla12WebGLContext24InitializeWithDrawTargetEP11nsIDocShellNS_7NotNullIPNS_3gfx10DrawTargetEEE@8,"
-        "__ZN7mozilla12WebGLContext24InitializeWithDrawTargetEP11nsIDocShellNS_7NotNullIPNS_3gfx10DrawTargetEEE@12\n");
+// GCC 13 (i686 MinGW) disagrees with itself about the stdcall size of this
+// method: callers and the vtable use @12 (this + two pointers), but the
+// out-of-line definition is emitted as @8. Provide the @12 entry point by
+// hand so callers' stack cleanup matches: return NS_ERROR_NOT_IMPLEMENTED.
+__asm__(".text\n"
+        ".globl __ZN7mozilla12WebGLContext24InitializeWithDrawTargetEP11nsIDocShellNS_7NotNullIPNS_3gfx10DrawTargetEEE@12\n"
+        "__ZN7mozilla12WebGLContext24InitializeWithDrawTargetEP11nsIDocShellNS_7NotNullIPNS_3gfx10DrawTargetEEE@12:\n"
+        "  movl $0x80004001, %eax\n"
+        "  ret $12\n");
 #endif
 
 NS_IMETHODIMP
