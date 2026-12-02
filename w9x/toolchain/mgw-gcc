@@ -7,6 +7,8 @@ link=1
 for a in "$@"; do case "$a" in -c|-E|-S|-M|-MM) link=0;; esac; done
 extra=()
 [ $link = 1 ] && [ -z "$W9X_NOCOMPAT" ] && extra=(-L/home/claude/src/w9x/out/lib)
+# msvcrt printf has no %zu etc.; do not let format warnings fail the build
+extra+=(-Wno-error=format -Wno-error=format-extra-args)
 for a in "$@"; do [ "$prev" = "-o" ] && out="$a"; prev="$a"; done
 /usr/bin/i686-w64-mingw32-gcc-posix "$@" "${extra[@]}" || exit $?
 if [ -n "$out" ] && [ "${out##*/}" = "${out##*/}" ] && [[ "${out##*/}" != *.* ]] && [ -f "$out.exe" ]; then cp -f "$out.exe" "$out"; fi
