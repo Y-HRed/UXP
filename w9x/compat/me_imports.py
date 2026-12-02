@@ -23,12 +23,8 @@ EnumResourceLanguagesW EnumResourceNamesW EnumResourceTypesW ExtTextOutW
 FindResourceExW FindResourceW GetCharWidthW GetCommandLineW
 GetTextExtentExPointW GetTextExtentPoint32W GetTextExtentPointW
 lstrlenW MessageBoxExW MessageBoxW MultiByteToWideChar TextOutW
-WideCharToMultiByte GetCharABCWidthsW GetGlyphOutlineW GetKerningPairsW
-GetOutlineTextMetricsW GetTextFaceW GetTextMetricsW CreateFontIndirectW
-CreateFontW EnumFontFamiliesExW lstrcpyW lstrcpynW lstrcatW lstrcmpW lstrcmpiW
-GetStringTypeW GetStringTypeExW LCMapStringW CompareStringW GetLocaleInfoW
-SysAllocString SysFreeString SysStringLen
-'''.split())
+WideCharToMultiByte
+'''.split())  # the Unicode APIs Microsoft documents as implemented on 9x
 
 SYS = set(EXPORTS)
 # Present on Me but outside our extracted list; treat as fine

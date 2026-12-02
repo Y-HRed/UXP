@@ -15,8 +15,17 @@ cp -rL /home/claude/src/obj-mingw/dist/bin/. $S/
 cd $S
 for f in *.dll *.exe; do i686-w64-mingw32-strip -s "$f"; done
 cp /home/claude/mevm/cd/t1/UNICOWS.DLL $S/unicows.dll
-printf '@echo off\r\nset W9XCOMPAT_LOG=1\r\nif not exist C:\\NMPROF\\NUL md C:\\NMPROF\r\nD:\r\ncd \\NM\r\nif exist w9xcompat.log del w9xcompat.log\r\nstart /w palemoon.exe -no-remote -profile C:\\NMPROF\r\ntype w9xcompat.log\r\n' > /home/claude/stage/x/RUN.BAT
+printf '@echo off\r\nset W9XCOMPAT_LOG=1\r\nset W9XCOMPAT_STDIO=C:\\NMOUT.TXT\r\nif not exist C:\\NMPROF\\NUL md C:\\NMPROF\r\ncopy D:\\USER.JS C:\\NMPROF\\USER.JS > NUL\r\nD:\r\ncd \\NM\r\nif exist w9xcompat.log del w9xcompat.log\r\nstart palemoon.exe -no-remote -profile C:\\NMPROF\r\n' > /home/claude/stage/x/RUN.BAT
+cat > /home/claude/stage/x/USER.JS <<'JS'
+user_pref("browser.dom.window.dump.enabled", true);
+user_pref("javascript.options.showInConsole", true);
+user_pref("browser.startup.homepage", "about:blank");
+user_pref("browser.shell.checkDefaultBrowser", false);
+user_pref("toolkit.startup.max_resumed_crashes", -1);
+JS
+sed -i 's/$/\r/' /home/claude/stage/x/USER.JS
 /home/claude/src/tc/mgw-gcc -O2 -o $S/loadtest.exe /home/claude/src/w9x/tools/loadtest.c
+i686-w64-mingw32-gcc -O2 -o /home/claude/stage/x/WININFO.EXE /home/claude/src/w9x/tools/wininfo.c
 printf '@echo off\r\nD:\r\ncd \\NM\r\nloadtest.exe > C:\\LT.TXT\r\ntype C:\\LT.TXT\r\n' > /home/claude/stage/x/LT.BAT
 /home/claude/mevm/mkxfer.sh /home/claude/stage/x | tail -1
 echo STAGED

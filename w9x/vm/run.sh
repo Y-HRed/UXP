@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start the Windows Me VM on the work.qcow2 overlay (base: me-clean.img, read-only).
+# Start the Windows Me VM on the work.qcow2 overlay (base: me-pci.img, read-only).
 # Reset to a clean install: ./reset.sh   Usage: run.sh [floppy]
 cd "$(dirname "$0")"
 rm -f mon.sock
@@ -7,7 +7,7 @@ FLOPPY=()
 BOOT="c"
 if [ "${1:-}" = "floppy" ]; then FLOPPY=(-drive file=bootnojo.img,format=raw,if=floppy); BOOT="a"; fi
 exec qemu-system-i386 \
-  -M pc -cpu pentium3,-apic -m 256 -smp 1 \
+  -M pc -cpu pentium3,+sse2,-apic -m 256 -smp 1 \
   -drive file=work.qcow2,format=qcow2,if=ide,index=0 \
   -drive file=xfer.img,format=raw,if=ide,index=1 \
   -cdrom "${CD:-winme.iso}" "${FLOPPY[@]}" -boot order=$BOOT \

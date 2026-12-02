@@ -153,7 +153,7 @@ user32     SetPropW                    u
 user32     SetWindowLongW              u
 user32     SetWindowTextW              u
 user32     SetWindowsHookExW           u
-user32     SystemParametersInfoW       u
+user32     SystemParametersInfoW       F
 user32     UnregisterClassW            u
 winmm      PlaySoundW                  u
 # --- second pass: full build ---
@@ -263,3 +263,26 @@ msvcrt     _wgetdcwd                   F
 msvcrt     _wopen                      F
 msvcrt     _wsopen                     F
 msvcrt     _wstat                      F
+gdi32      CreateFontIndirectW         u
+gdi32      EnumFontFamiliesExW         u
+gdi32      GetCharABCWidthsW           u
+gdi32      GetGlyphOutlineW            u
+gdi32      GetOutlineTextMetricsW      u
+gdi32      GetTextFaceW                u
+gdi32      GetTextMetricsW             u
+kernel32   CompareStringW              u
+kernel32   GetLocaleInfoW              u
+kernel32   LCMapStringW                u
+kernel32   lstrcatW                    u
+kernel32   lstrcmpiW                   u
+# unicows also wraps these so its Unicode window procedures stay consistent
+user32     EnableWindow                u
+user32     GetClipboardData            u
+user32     GetWindowLongA              u
+user32     IsClipboardFormatAvailable  u
+user32     SetWindowLongA              u
+# GDI world transforms (no GM_ADVANCED on 9x): emulated with MM_ANISOTROPIC
+gdi32      SetGraphicsMode             F
+gdi32      SetWorldTransform           F
+gdi32      GetWorldTransform           F
+gdi32      ModifyWorldTransform        F

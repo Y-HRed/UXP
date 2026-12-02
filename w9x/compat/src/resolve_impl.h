@@ -69,11 +69,228 @@ static void w9x_log(const char *what, const char *name)
     }
 }
 
+
+/* ---- crash log (Win9x only) ----
+   Win9x's crash dialog shows only EIP. On an unhandled exception, write
+   w9xcrash.txt in the current directory with the faulting module/offset and
+   every stack value that points into a loaded module, for symbolizing. */
+typedef HANDLE (WINAPI *W9X_CF)(LPCSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);
+typedef BOOL (WINAPI *W9X_WF)(HANDLE, LPCVOID, DWORD, LPDWORD, LPOVERLAPPED);
+static HANDLE g_crash_h;
+static W9X_WF g_crash_wf;
+
+static void cw(const char *s)
+{
+    DWORD n = 0, w;
+    while (s[n]) n++;
+    g_crash_wf(g_crash_h, s, n, &w, 0);
+}
+
+static void cwhex(DWORD v)
+{
+    char b[11];
+    int i;
+    b[0] = '0'; b[1] = 'x';
+    for (i = 0; i < 8; i++) b[2 + i] = "0123456789abcdef"[(v >> (28 - 4 * i)) & 15];
+    b[10] = 0;
+    cw(b);
+}
+
+/* module base containing addr, or 0 */
+static DWORD mod_of(DWORD addr)
+{
+    MEMORY_BASIC_INFORMATION m;
+    DWORD base;
+    if (!VirtualQuery((LPCVOID)addr, &m, sizeof m) || m.State != MEM_COMMIT)
+        return 0;
+    base = (DWORD)m.AllocationBase;
+    if (!base || IsBadReadPtr((void *)base, 0x40) || *(WORD *)base != 0x5A4D)
+        return 0;
+    return base;
+}
+
+static void cwaddr(DWORD a)
+{
+    char name[MAX_PATH];
+    DWORD base = mod_of(a);
+    cwhex(a);
+    if (base && GetModuleFileNameA((HMODULE)base, name, MAX_PATH)) {
+        char *p = name, *q;
+        for (q = name; *q; q++) if (*q == '\\') p = q + 1;
+        cw(" ");
+        cw(p);
+        cw("+");
+        cwhex(a - base);
+    }
+}
+
+static LONG WINAPI w9x_crash_filter(EXCEPTION_POINTERS *ep)
+{
+    W9X_CF cf = (W9X_CF)w9x_real("kernel32.dll", "CreateFileA");
+    CONTEXT *c = ep->ContextRecord;
+    DWORD sp, i, v, top;
+    MEMORY_BASIC_INFORMATION m;
+    g_crash_wf = (W9X_WF)w9x_real("kernel32.dll", "WriteFile");
+    if (!cf || !g_crash_wf)
+        return EXCEPTION_CONTINUE_SEARCH;
+    g_crash_h = cf("C:\\w9xcrash.txt", GENERIC_WRITE, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0);
+    if (g_crash_h != INVALID_HANDLE_VALUE)
+        SetFilePointer(g_crash_h, 0, 0, FILE_END);   /* append: several processes may crash */
+    if (g_crash_h == INVALID_HANDLE_VALUE)
+        return EXCEPTION_CONTINUE_SEARCH;
+    cw("==== pid "); cwhex(GetCurrentProcessId());
+    cw("\r\nexception "); cwhex(ep->ExceptionRecord->ExceptionCode);
+    cw(" at "); cwaddr(c->Eip);
+    if (ep->ExceptionRecord->NumberParameters >= 2) {
+        cw(" access "); cwhex(ep->ExceptionRecord->ExceptionInformation[1]);
+    }
+    cw("\r\neax="); cwhex(c->Eax); cw(" ebx="); cwhex(c->Ebx); cw(" ecx="); cwhex(c->Ecx);
+    cw(" edx="); cwhex(c->Edx); cw(" esi="); cwhex(c->Esi); cw(" edi="); cwhex(c->Edi);
+    cw("\r\nebp="); cwhex(c->Ebp); cw(" esp="); cwhex(c->Esp);
+    cw("\r\nstack:\r\n");
+    sp = c->Esp;
+    top = sp + 0x10000;
+    if (VirtualQuery((LPCVOID)sp, &m, sizeof m))
+        top = (DWORD)m.BaseAddress + m.RegionSize;
+    if (top > sp + 0x10000) top = sp + 0x10000;
+    for (i = sp; i + 4 <= top; i += 4) {
+        if (IsBadReadPtr((void *)i, 4)) break;
+        v = *(DWORD *)i;
+        if (v > 0x10000 && mod_of(v)) {
+            cw("  esp+"); cwhex(i - sp); cw(" "); cwaddr(v); cw("\r\n");
+        }
+    }
+    /* printable strings near the top of the stack (abort messages etc.) */
+    cw("strings:\r\n");
+    {
+        char run[128];
+        int rn = 0;
+        for (i = sp; i < sp + 0x800 && i < top; i++) {
+            char ch;
+            if (IsBadReadPtr((void *)i, 1)) break;
+            ch = *(char *)i;
+            if (ch >= 32 && ch < 127 && rn < 120) {
+                run[rn++] = ch;
+            } else {
+                if (rn >= 6) { run[rn] = 0; cw("  "); cw(run); cw("\r\n"); }
+                rn = 0;
+            }
+        }
+    }
+    CloseHandle(g_crash_h);
+    return EXCEPTION_CONTINUE_SEARCH;
+}
+
+
+/* ---- sampler (Win9x, W9XCOMPAT_SAMPLE=1): every 20 s, append the main
+   thread's EIP and the module addresses on its stack to C:\w9xsample.txt.
+   For finding where a hung or slow process is. ---- */
+static HANDLE g_main_thread;
+
+static DWORD WINAPI w9x_sampler(LPVOID unused)
+{
+    W9X_CF cf = (W9X_CF)w9x_real("kernel32.dll", "CreateFileA");
+    (void)unused;
+    g_crash_wf = (W9X_WF)w9x_real("kernel32.dll", "WriteFile");
+    for (;;) {
+        CONTEXT c;
+        DWORD i, n, sp, v;
+        Sleep(20000);
+        if (SuspendThread(g_main_thread) == (DWORD)-1)
+            return 0;
+        c.ContextFlags = CONTEXT_CONTROL | CONTEXT_INTEGER;
+        if (GetThreadContext(g_main_thread, &c)) {
+            HANDLE h = cf("C:\\w9xsample.txt", GENERIC_WRITE, FILE_SHARE_READ, 0, OPEN_ALWAYS, 0, 0);
+            if (h != INVALID_HANDLE_VALUE) {
+                SetFilePointer(h, 0, 0, FILE_END);
+                g_crash_h = h;
+                cw("==== sample pid "); cwhex(GetCurrentProcessId()); cw(" t="); cwhex(GetTickCount());
+                cw("\r\nat "); cwaddr(c.Eip); cw("\r\n");
+                sp = c.Esp;
+                for (i = 0, n = 0; i < 0x4000 && n < 24; i += 4) {
+                    if (IsBadReadPtr((void *)(sp + i), 4)) break;
+                    v = *(DWORD *)(sp + i);
+                    if (v > 0x10000 && mod_of(v)) {
+                        cw("  esp+"); cwhex(i); cw(" "); cwaddr(v); cw("\r\n");
+                        n++;
+                    }
+                }
+                CloseHandle(h);
+            }
+        }
+        ResumeThread(g_main_thread);
+    }
+}
+
+static void w9x_start_sampler(void)
+{
+    char v[4];
+    DWORD tid;
+    if (!GetEnvironmentVariableA("W9XCOMPAT_SAMPLE", v, sizeof v))
+        return;
+    if (!DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(),
+                         &g_main_thread, 0, FALSE, DUPLICATE_SAME_ACCESS))
+        return;
+    {
+        typedef HANDLE (WINAPI *CT)(LPSECURITY_ATTRIBUTES, SIZE_T, LPTHREAD_START_ROUTINE, LPVOID, DWORD, LPDWORD);
+        CT ct = (CT)w9x_real("kernel32.dll", "CreateThread");
+        if (ct) CloseHandle(ct(0, 0, w9x_sampler, 0, 0, &tid));
+    }
+}
+
+
+/* W9XCOMPAT_STDIO=<file>: send msvcrt's stdout and stderr to a file, so
+   Mozilla's printf_stderr / MOZ_LOG / dump() output is visible from a GUI
+   process on 9x. Done through GetProcAddress (this may be a kernel32-only
+   library). */
+static void w9x_redirect_stdio(void)
+{
+    typedef void *(__cdecl *FREOPEN)(const char *, const char *, void *);
+    typedef int (__cdecl *SETVBUF)(void *, char *, int, size_t);
+    char path[MAX_PATH];
+    HMODULE crt;
+    FREOPEN fre;
+    SETVBUF svb;
+    char *iob;
+    if (!GetEnvironmentVariableA("W9XCOMPAT_STDIO", path, sizeof path))
+        return;
+    crt = GetModuleHandleA("msvcrt.dll");
+    if (!crt) return;
+    fre = (FREOPEN)GetProcAddress(crt, "freopen");
+    svb = (SETVBUF)GetProcAddress(crt, "setvbuf");
+    iob = (char *)GetProcAddress(crt, "_iob");      /* FILE _iob[]: 32 bytes each */
+    if (!fre || !svb || !iob) return;
+    if (fre(path, "a", iob + 32 * 1)) svb(iob + 32 * 1, 0, 4 /* _IONBF */, 0);
+    if (fre(path, "a", iob + 32 * 2)) svb(iob + 32 * 2, 0, 4, 0);
+}
+
+static void w9x_install_crash_log(void)
+{
+    /* One filter per process: the variable holds the owning process id, so
+       a child process (which inherits the environment) installs its own. */
+    char v[16], me[16];
+    DWORD pid = GetCurrentProcessId();
+    int i;
+    for (i = 0; i < 8; i++) me[i] = "0123456789abcdef"[(pid >> (28 - 4 * i)) & 15];
+    me[8] = 0;
+    if (GetEnvironmentVariableA("W9XCOMPAT_CRASHLOG", v, sizeof v) && !lstrcmpA(v, me))
+        return;                     /* another library's copy already did it */
+    SetEnvironmentVariableA("W9XCOMPAT_CRASHLOG", me);
+    SetUnhandledExceptionFilter(w9x_crash_filter);
+    w9x_redirect_stdio();
+    w9x_start_sampler();
+}
+
 static void *w9x_resolve_one(const struct w9x_api *a)
 {
     void *p = 0;
     const char *how = "real";
     int nine = w9x_is9x();
+    static int crash_init;
+    if (nine && !crash_init) {
+        crash_init = 1;
+        w9x_install_crash_log();
+    }
 
     if (nine && a->mode == 'u') {
         p = (void *)from_unicows(a->name);
