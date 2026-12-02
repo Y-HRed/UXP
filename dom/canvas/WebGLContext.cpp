@@ -843,6 +843,21 @@ WebGLContext::ThrowEvent_WebGLContextCreationError(const nsACString& text)
 }
 
 NS_IMETHODIMP
+WebGLContext::InitializeWithDrawTarget(nsIDocShell*, NotNull<gfx::DrawTarget*>)
+{
+    return NS_ERROR_NOT_IMPLEMENTED;
+}
+
+#if defined(__MINGW32__) && defined(__i386__)
+// GCC decorates the this-adjusting thunk's call target as @8 while the
+// function is emitted as @12 (NotNull<> passed by value). The thunk leaves
+// the stack untouched, so aliasing the two names is safe.
+__asm__(".globl __ZN7mozilla12WebGLContext24InitializeWithDrawTargetEP11nsIDocShellNS_7NotNullIPNS_3gfx10DrawTargetEEE@8\n"
+        ".set __ZN7mozilla12WebGLContext24InitializeWithDrawTargetEP11nsIDocShellNS_7NotNullIPNS_3gfx10DrawTargetEEE@8,"
+        "__ZN7mozilla12WebGLContext24InitializeWithDrawTargetEP11nsIDocShellNS_7NotNullIPNS_3gfx10DrawTargetEEE@12\n");
+#endif
+
+NS_IMETHODIMP
 WebGLContext::SetDimensions(int32_t signedWidth, int32_t signedHeight)
 {
     if (signedWidth < 0 || signedHeight < 0) {

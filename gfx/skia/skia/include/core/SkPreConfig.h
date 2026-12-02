@@ -211,7 +211,7 @@
 
 #if !defined(SK_API)
     #if defined(SKIA_DLL)
-        #if defined(_MSC_VER)
+        #if defined(_MSC_VER) || defined(_WIN32)  /* MinGW needs dllexport too */
             #if SKIA_IMPLEMENTATION
                 #define SK_API __declspec(dllexport)
             #else
