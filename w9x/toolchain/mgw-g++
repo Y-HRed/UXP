@@ -1,0 +1,13 @@
+#!/bin/bash
+# MinGW wrapper: autoconf 2.13 expects "-o conftest" to produce "conftest",
+# but MinGW gcc writes conftest.exe. Copy it back when that happens.
+out=""; prev=""
+# Link against the w9xcompat import libraries (Win9x API fallbacks) first.
+link=1
+for a in "$@"; do case "$a" in -c|-E|-S|-M|-MM) link=0;; esac; done
+extra=()
+[ $link = 1 ] && [ -z "$W9X_NOCOMPAT" ] && extra=(-L/home/claude/src/w9x/out/lib)
+for a in "$@"; do [ "$prev" = "-o" ] && out="$a"; prev="$a"; done
+/usr/bin/i686-w64-mingw32-g++-posix "$@" "${extra[@]}" || exit $?
+if [ -n "$out" ] && [ "${out##*/}" = "${out##*/}" ] && [[ "${out##*/}" != *.* ]] && [ -f "$out.exe" ]; then cp -f "$out.exe" "$out"; fi
+exit 0
