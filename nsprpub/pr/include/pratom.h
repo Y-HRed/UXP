@@ -79,7 +79,9 @@ NSPR_API(PRInt32)   PR_AtomicAdd(PRInt32 *ptr, PRInt32 val);
 **    interchangeably.
 */
 #if defined(_WIN32) && !defined(_WIN32_WCE) && \
-    (!defined(_MSC_VER) || (_MSC_VER >= 1310))
+    defined(_MSC_VER) && (_MSC_VER >= 1310)
+/* (MinGW GCC uses the __sync builtins below: <intrin.h> must not be
+   included inside the extern "C" block this header is in.) */
 
 #include <intrin.h>
 

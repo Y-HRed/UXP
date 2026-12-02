@@ -162,7 +162,8 @@ DEFINES['EGLAPI'] = ""
 
 
 # Only build libEGL/libGLESv2 on Windows
-if CONFIG['MOZ_WIDGET_TOOLKIT'] == 'windows':
+# (MinGW builds have no ANGLE renderer; see old-configure.in.)
+if CONFIG['MOZ_WIDGET_TOOLKIT'] == 'windows' and CONFIG['MOZ_ANGLE_RENDERER']:
     DIRS += [ 'src/libANGLE', 'src/libGLESv2', 'src/libEGL' ]
 
 DEFINES['ANGLE_ENABLE_HLSL'] = "1"
