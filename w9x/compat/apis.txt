@@ -37,7 +37,7 @@ msvcrt     _wcstoi64                   f
 msvcrt     _vscwprintf                 f
 msvcrt     _vsnwprintf_s               f
 msvcrt     fopen_s                     f
-msvcrt     _wfopen_s                   f
+msvcrt     _wfopen_s                   F
 msvcrt     strcpy_s                    f
 msvcrt     wcstok_s                    f
 msvcrt     _wsplitpath_s               f
@@ -78,7 +78,6 @@ kernel32   CopyFileW                   u
 kernel32   CreateDirectoryW            u
 kernel32   CreateEventW                u
 kernel32   CreateFileMappingW          u
-kernel32   CreateFileW                 u
 kernel32   CreateMutexW                u
 kernel32   CreateNamedPipeW            u
 kernel32   CreateProcessW              u
@@ -246,3 +245,21 @@ version    GetFileVersionInfoW         u
 version    VerQueryValueW              u
 winspool   DocumentPropertiesW         u
 winspool   OpenPrinterW                u
+kernel32   InitializeCriticalSectionAndSpinCount F
+# exist on 9x but behave differently from NT
+kernel32   CreateThread                F
+kernel32   CreateFileA                 F
+kernel32   CreateFileW                 F
+kernel32   ReadFile                    F
+kernel32   WriteFile                   F
+kernel32   ExitProcess                 F
+kernel32   DeleteCriticalSection       F
+msvcrt     _waccess                    F
+msvcrt     _wchmod                     F
+msvcrt     _wfopen                     F
+msvcrt     _wfullpath                  F
+msvcrt     _wgetcwd                    F
+msvcrt     _wgetdcwd                   F
+msvcrt     _wopen                      F
+msvcrt     _wsopen                     F
+msvcrt     _wstat                      F

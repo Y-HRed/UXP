@@ -4,7 +4,7 @@
   vm.py cmd "<hmp command>"      run a monitor command, print the reply
   vm.py shot [name]              screenshot -> shots/<name>.png (prints path)
   vm.py text                     print the text-mode screen
-  vm.py type "text"              type text (\\n = Enter); ASCII only
+  vm.py type "text"              type text ({ENTER} = Enter); ASCII only
   vm.py keys k1 k2 ...           send key combos, e.g. ret, alt-f4, ctrl-alt-delete
   vm.py mouse dx dy [btn]        relative mouse move, optional click (1=left, 2=right)
 """
@@ -99,7 +99,7 @@ def main():
         while rows and not rows[-1]: rows.pop()
         print("\n".join(rows))
     elif a[0] == "type":
-        text = " ".join(a[1:]).replace("\\n", "\n")
+        text = " ".join(a[1:]).replace("{ENTER}", "\n")
         for ch in text:
             hmp("sendkey " + key_for(ch), wait=0.05)
             time.sleep(0.04)

@@ -51,12 +51,21 @@ static void w9x_log(const char *what, const char *name)
     for (s = name; *s && n < 250; s++) buf[n++] = *s;
     buf[n++] = '\r';
     buf[n++] = '\n';
-    h = CreateFileA("w9xcompat.log", GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE,
-                    0, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
-    if (h != INVALID_HANDLE_VALUE) {
-        SetFilePointer(h, 0, 0, FILE_END);
-        WriteFile(h, buf, n, &w, 0);
-        CloseHandle(h);
+    {
+        /* through GetProcAddress: CreateFileA/WriteFile may be thunked */
+        typedef HANDLE (WINAPI *CF)(LPCSTR, DWORD, DWORD, LPSECURITY_ATTRIBUTES, DWORD, DWORD, HANDLE);
+        typedef BOOL (WINAPI *WF)(HANDLE, LPCVOID, DWORD, LPDWORD, LPOVERLAPPED);
+        CF cf = (CF)w9x_real("kernel32.dll", "CreateFileA");
+        WF wf = (WF)w9x_real("kernel32.dll", "WriteFile");
+        if (!cf || !wf)
+            return;
+        h = cf("w9xcompat.log", GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE,
+               0, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, 0);
+        if (h != INVALID_HANDLE_VALUE) {
+            SetFilePointer(h, 0, 0, FILE_END);
+            wf(h, buf, n, &w, 0);
+            CloseHandle(h);
+        }
     }
 }
 

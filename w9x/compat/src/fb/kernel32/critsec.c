@@ -55,3 +55,12 @@ BOOL WINAPI w9x_TryEnterCriticalSection(LPCRITICAL_SECTION cs)
         RaiseException(STATUS_ACCESS_VIOLATION, 0, 0, 0);
     return try_enter(w->crit);
 }
+
+/* On 95/98/Me this export exists but returns nothing (VOID), so callers that
+   check for TRUE fail. Spin counts don't matter on single-CPU 9x. */
+BOOL WINAPI w9x_InitializeCriticalSectionAndSpinCount(LPCRITICAL_SECTION cs, DWORD spin)
+{
+    (void)spin;
+    InitializeCriticalSection(cs);
+    return TRUE;
+}
