@@ -23,7 +23,7 @@ HFONT WINAPI w9x_CreateFontIndirectW(const LOGFONTW *w)
         a.lfFaceName[0] = 0;
     a.lfFaceName[LF_FACESIZE - 1] = 0;
     f = CreateFontIndirectA(&a);
-    if (f && nfont < 300) {
+    if (f && nfont < 300 && w9xu_logging()) {
         /* log each face once, with the face GDI actually picked */
         static char seen[64][LF_FACESIZE];
         static int nseen;
@@ -90,7 +90,7 @@ BOOL WINAPI w9x_ExtTextOutW(HDC dc, int x, int y, UINT opts, const RECT *rc, LPC
     } else {
         r = real(dc, x, y, opts, rc, s, n, dx);
     }
-    if (ntext < 100 && InterlockedIncrement(&ntext) <= 100) {
+    if (ntext < 100 && w9xu_logging() && InterlockedIncrement(&ntext) <= 100) {
         TEXTMETRICA tm;
         char face[64], d[300];
         int k, o;

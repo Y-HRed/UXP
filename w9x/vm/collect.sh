@@ -14,6 +14,8 @@ qemu-img convert -O raw work.qcow2 /tmp/work.raw
 mcopy -o -i /tmp/work.raw@@32256 ::/W9XCRASH.TXT /tmp/w9xcrash.txt 2>/dev/null
 rm -f /tmp/w9xsample.txt; mcopy -o -i /tmp/work.raw@@32256 ::/w9xsample.txt /tmp/w9xsample.txt 2>/dev/null
 rm -f /tmp/nmout.txt; mcopy -o -i /tmp/work.raw@@32256 ::/NMOUT.TXT /tmp/nmout.txt 2>/dev/null
+rm -f /tmp/nmout2.txt; mcopy -o -i /tmp/work.raw@@32256 ::/NMOUT2.TXT /tmp/nmout2.txt 2>/dev/null
+rm -f /tmp/nssdbg.txt; mcopy -o -i /tmp/work.raw@@32256 ::/NSSDBG.TXT /tmp/nssdbg.txt 2>/dev/null
 rm -f /tmp/glyph.txt; mcopy -o -i /tmp/work.raw@@32256 ::/GLYPH.TXT /tmp/glyph.txt 2>/dev/null
 rm -f /tmp/work.raw
 mcopy -o -i xfer.img@@32256 ::/NM/W9XCOMPAT.LOG /tmp/w9xcompat.log 2>/dev/null

@@ -1,0 +1,60 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>crypto self-test</title>
+<style>body{font:16px Arial} .ok{color:green} .bad{color:red}</style>
+<h3>WebCrypto self-test</h3>
+<pre id="o"></pre>
+<script>
+var o = document.getElementById('o');
+function log(name, ok, extra) {
+  var s = document.createElement('span');
+  s.className = ok ? 'ok' : 'bad';
+  s.textContent = (ok ? 'PASS ' : 'FAIL ') + name + (extra ? '  ' + extra : '') + '\n';
+  o.appendChild(s);
+}
+function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); }
+function bytes(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
+var S = crypto.subtle, enc = new TextEncoder();
+async function run() {
+  try {
+    var d = hex(await S.digest('SHA-256', enc.encode('abc')));
+    log('SHA-256', d == 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad', d);
+    d = hex(await S.digest('SHA-384', enc.encode('abc')));
+    log('SHA-384', d.indexOf('cb00753f45a35e8b') == 0, d.slice(0, 16));
+    var hk = await S.importKey('raw', enc.encode('key'), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
+    d = hex(await S.sign('HMAC', hk, enc.encode('The quick brown fox jumps over the lazy dog')));
+    log('HMAC-SHA256', d == 'f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8', d);
+    // AES-128-GCM, NIST test case 2 (zero key, zero IV, one zero block)
+    var ak = await S.importKey('raw', new Uint8Array(16), 'AES-GCM', false, ['encrypt', 'decrypt']);
+    d = hex(await S.encrypt({name: 'AES-GCM', iv: new Uint8Array(12)}, ak, new Uint8Array(16)));
+    log('AES-128-GCM', d == '0388dace60b6a392f328c2b971b2fe78ab6e47d42cec13bdf53a67b21257bddf', d);
+    var ck = await S.importKey('raw', new Uint8Array(16), 'AES-CBC', false, ['encrypt']);
+    d = hex(await S.encrypt({name: 'AES-CBC', iv: new Uint8Array(16)}, ck, new Uint8Array(16)));
+    log('AES-128-CBC', d.indexOf('66e94bd4ef8a2c3b884cfa59ca342b2e') == 0, d.slice(0, 32));
+    for (var curve of ['P-256', 'P-384', 'P-521']) {
+      var a = await S.generateKey({name: 'ECDH', namedCurve: curve}, false, ['deriveBits']);
+      var b = await S.generateKey({name: 'ECDH', namedCurve: curve}, false, ['deriveBits']);
+      var bits = curve == 'P-521' ? 528 : curve == 'P-384' ? 384 : 256;
+      var x = hex(await S.deriveBits({name: 'ECDH', public: b.publicKey}, a.privateKey, bits));
+      var y = hex(await S.deriveBits({name: 'ECDH', public: a.publicKey}, b.privateKey, bits));
+      log('ECDH ' + curve, x == y && x != '', x.slice(0, 16));
+    }
+    var ek = await S.generateKey({name: 'ECDSA', namedCurve: 'P-256'}, false, ['sign', 'verify']);
+    var sig = await S.sign({name: 'ECDSA', hash: 'SHA-256'}, ek.privateKey, enc.encode('hi'));
+    log('ECDSA P-256', await S.verify({name: 'ECDSA', hash: 'SHA-256'}, ek.publicKey, sig, enc.encode('hi')));
+    var rk = await S.generateKey({name: 'RSASSA-PKCS1-v1_5', modulusLength: 1024, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256'}, false, ['sign', 'verify']);
+    sig = await S.sign('RSASSA-PKCS1-v1_5', rk.privateKey, enc.encode('hi'));
+    log('RSA-1024 sign/verify', await S.verify('RSASSA-PKCS1-v1_5', rk.publicKey, sig, enc.encode('hi')));
+    var pk = await S.importKey('raw', enc.encode('password'), 'PBKDF2', false, ['deriveBits']);
+    d = hex(await S.deriveBits({name: 'PBKDF2', salt: enc.encode('salt'), iterations: 1, hash: 'SHA-256'}, pk, 256));
+    log('PBKDF2-SHA256', d == '120fb6cffcf8b32c43e7225256c4f837a86548c92ccc35480805987cb70be17b', d);
+    var hkdf = await S.importKey('raw', bytes('0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b'), 'HKDF', false, ['deriveBits']);
+    d = hex(await S.deriveBits({name: 'HKDF', hash: 'SHA-256', salt: bytes('000102030405060708090a0b0c'), info: bytes('f0f1f2f3f4f5f6f7f8f9')}, hkdf, 336));
+    log('HKDF-SHA256', d.indexOf('3cb25f25faacd57a90434f64d0362f2a') == 0, d.slice(0, 32));
+  } catch (e) {
+    log('exception', false, String(e));
+  }
+  log('done', true);
+}
+run();
+</script>

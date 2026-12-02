@@ -190,7 +190,7 @@ DWORD WINAPI w9x_GetGlyphOutlineW(HDC hdc, UINT ch, UINT fmt, LPGLYPHMETRICS gm,
         static LONG ncall;
         LONG c = InterlockedIncrement(&ncall);
         LONG f = r == GDI_ERROR ? InterlockedIncrement(&nfail) : nfail;
-        if ((r == GDI_ERROR && (f <= 15 || f % 500 == 0)) || c <= 15) {
+        if (w9xu_logging() && ((r == GDI_ERROR && (f <= 15 || f % 500 == 0)) || c <= 15)) {
             char d[300], face[40] = "";
             GetTextFaceA(hdc, sizeof face, face);
             snprintf(d, sizeof d, "r=%ld call=%ld fails=%ld ch=%x fmt=%x cb=%lu face='%s' mm=%d m=[%d.%u %d.%u %d.%u %d.%u]",

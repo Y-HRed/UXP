@@ -14,6 +14,16 @@ static inline FARPROC w9xu_real(const char *dll, const char *name)
     return m ? GetProcAddress(m, name) : 0;
 }
 
+/* Nonzero when W9XCOMPAT_LOG is set (checked once). */
+static inline int w9xu_logging(void)
+{
+    static int v = -1;
+    char b[4];
+    if (v < 0)
+        v = GetEnvironmentVariableA("W9XCOMPAT_LOG", b, sizeof b) != 0;
+    return v;
+}
+
 /* Append "<what> <detail> err=<n>" to w9xcompat.log when W9XCOMPAT_LOG is set.
    Uses GetProcAddress so it never goes through thunked file functions. */
 static inline void w9xu_logf(const char *what, const char *detail, DWORD err)
