@@ -49,7 +49,9 @@
 @RESPATH@/browser/@PREF_DIR@/palemoon-l10n.js
 @RESPATH@/browser/searchplugins/*
 #ifdef XP_WIN32
+#ifndef CROSS_COMPILE
 @BINPATH@/uninstall/helper.exe
+#endif
 #endif
 #ifdef MOZ_UPDATER
 @RESPATH@/updater.ini
