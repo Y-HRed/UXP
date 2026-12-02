@@ -348,7 +348,25 @@ Library::Declare(JSContext* cx, unsigned argc, Value* vp)
     // that instead, so ctypes users like OS.File work.
     if (fnptr && (::GetVersion() & 0x80000000)) {
       size_t len = strlen(symbol.begin());
-      if (len > 1 && symbol.begin()[len - 1] == 'W') {
+      // Functions the w9xcompat import libraries fix on 9x (share modes,
+      // NT-only flags): hand out our own import, which goes through the fix.
+      static const struct { const char* name; PRFuncPtr fn; } fixed[] = {
+        { "CreateFileW", reinterpret_cast<PRFuncPtr>(&::CreateFileW) },
+        { "MoveFileExW", reinterpret_cast<PRFuncPtr>(&::MoveFileExW) },
+        { "ReadFile", reinterpret_cast<PRFuncPtr>(&::ReadFile) },
+        { "WriteFile", reinterpret_cast<PRFuncPtr>(&::WriteFile) },
+        { "LockFileEx", reinterpret_cast<PRFuncPtr>(&::LockFileEx) },
+        { "UnlockFileEx", reinterpret_cast<PRFuncPtr>(&::UnlockFileEx) },
+      };
+      bool done = false;
+      for (const auto& f : fixed) {
+        if (!strcmp(symbol.begin(), f.name)) {
+          fnptr = f.fn;
+          done = true;
+          break;
+        }
+      }
+      if (!done && len > 1 && symbol.begin()[len - 1] == 'W') {
         static HMODULE unicows = ::LoadLibraryA("unicows.dll");
         if (unicows) {
           FARPROC alt = ::GetProcAddress(unicows, symbol.begin());

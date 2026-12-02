@@ -219,7 +219,7 @@ advapi32   SetEntriesInAclW            u:120
 advapi32   SetNamedSecurityInfoW       u:120
 gdi32      GetICMProfileW              u
 gdi32      StartDocW                   u
-kernel32   CopyFileExW                 u
+kernel32   CopyFileExW                 F
 kernel32   FindFirstFileW              u
 kernel32   FindNextFileW               u
 kernel32   GetComputerNameW            u
@@ -263,7 +263,7 @@ msvcrt     _wgetdcwd                   F
 msvcrt     _wopen                      F
 msvcrt     _wsopen                     F
 msvcrt     _wstat                      F
-gdi32      CreateFontIndirectW         u
+gdi32      CreateFontIndirectW         F
 gdi32      EnumFontFamiliesExW         u
 gdi32      GetCharABCWidthsW           u
 gdi32      GetGlyphOutlineW            u
@@ -286,3 +286,6 @@ gdi32      SetGraphicsMode             F
 gdi32      SetWorldTransform           F
 gdi32      GetWorldTransform           F
 gdi32      ModifyWorldTransform        F
+kernel32   LockFileEx                  F
+kernel32   UnlockFileEx                F
+gdi32      ExtTextOutW                 F

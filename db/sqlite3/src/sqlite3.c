@@ -53298,6 +53298,22 @@ static const sqlite3_io_methods winIoNolockMethod = {
   winUnfetch                      /* xUnfetch */
 };
 
+/*
+** Windows 9x: memory-mapped files on FAT read back stale or fail with an
+** in-page error, so offer no shared memory (WAL then needs exclusive locking
+** and callers fall back to a rollback journal) and no memory-mapped I/O.
+*/
+static const sqlite3_io_methods winIoMethod9x = {
+  1, winClose, winRead, winWrite, winTruncate, winSync, winFileSize,
+  winLock, winUnlock, winCheckReservedLock, winFileControl, winSectorSize,
+  winDeviceCharacteristics, 0, 0, 0, 0, 0, 0
+};
+static const sqlite3_io_methods winIoNolockMethod9x = {
+  1, winClose, winRead, winWrite, winTruncate, winSync, winFileSize,
+  winNolockLock, winNolockUnlock, winNolockCheckReservedLock, winFileControl,
+  winSectorSize, winDeviceCharacteristics, 0, 0, 0, 0, 0, 0
+};
+
 static winVfsAppData winAppData = {
   &winIoMethod,       /* pMethod */
   0,                  /* pAppData */
@@ -53774,6 +53790,10 @@ static int winOpen(
   sqlite3_free(zConverted);
   sqlite3_free(zTmpname);
   id->pMethods = pAppData ? pAppData->pMethod : &winIoMethod;
+  if( GetVersion() & 0x80000000 ){
+    if( id->pMethods==&winIoMethod ) id->pMethods = &winIoMethod9x;
+    else if( id->pMethods==&winIoNolockMethod ) id->pMethods = &winIoNolockMethod9x;
+  }
   pFile->pVfs = pVfs;
   pFile->h = h;
   if( isReadonly ){

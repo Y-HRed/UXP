@@ -64,9 +64,19 @@ HANDLE WINAPI w9x_CreateFileW(LPCWSTR name, DWORD access, DWORD share, LPSECURIT
         return INVALID_HANDLE_VALUE;
     }
     /* "\\?\C:\..." long-path prefix isn't understood by 9x */
-    if (a[0] == '\\' && a[1] == '\\' && a[2] == '?' && a[3] == '\\')
-        return w9x_CreateFileA(a + 4, access, share, sa, disp, flags, tmpl);
-    return w9x_CreateFileA(a, access, share, sa, disp, flags, tmpl);
+    {
+        HANDLE h;
+        char *p = a;
+        if (a[0] == '\\' && a[1] == '\\' && a[2] == '?' && a[3] == '\\')
+            p = a + 4;
+        h = w9x_CreateFileA(p, access, share, sa, disp, flags, tmpl);
+        if (h == INVALID_HANDLE_VALUE) {
+            DWORD e = GetLastError();
+            w9xu_logf("CreateFileW-failed", p, e);
+            SetLastError(e);
+        }
+        return h;
+    }
 }
 
 /* 9x can't do overlapped I/O on disk files: do it synchronously at the
@@ -160,4 +170,26 @@ BOOL WINAPI w9x_GetDiskFreeSpaceExA(LPCSTR root, PULARGE_INTEGER avail, PULARGE_
         root = r;
     }
     return GetDiskFreeSpaceExA(root, avail, total, freeb);
+}
+
+/* CopyFileExW: unicows maps it to CopyFileExA, which 9x lacks. Copy with
+   CopyFileA; progress callbacks and cancellation aren't supported. */
+BOOL WINAPI w9x_CopyFileExW(LPCWSTR from, LPCWSTR to, LPPROGRESS_ROUTINE prog, LPVOID data,
+                            LPBOOL cancel, DWORD flags)
+{
+    char a[MAX_PATH * 2], b[MAX_PATH * 2];
+    BOOL r;
+    (void)prog; (void)data; (void)cancel;
+    if (!from || !to || !WideCharToMultiByte(CP_ACP, 0, from, -1, a, sizeof a, 0, 0) ||
+        !WideCharToMultiByte(CP_ACP, 0, to, -1, b, sizeof b, 0, 0)) {
+        SetLastError(ERROR_INVALID_PARAMETER);
+        return FALSE;
+    }
+    r = CopyFileA(a, b, (flags & COPY_FILE_FAIL_IF_EXISTS) != 0);
+    if (!r) {
+        DWORD e = GetLastError();
+        w9xu_logf("CopyFileExW-failed", a, e);
+        SetLastError(e);
+    }
+    return r;
 }

@@ -245,23 +245,53 @@ static void w9x_start_sampler(void)
    library). */
 static void w9x_redirect_stdio(void)
 {
-    typedef void *(__cdecl *FREOPEN)(const char *, const char *, void *);
+    /* Put the file at descriptors 1 and 2: GUI processes start with them
+       closed, and Mozilla's printf_stderr writes to _fdopen(_dup(2)). */
+    typedef int (__cdecl *OPEN)(const char *, int, ...);
+    typedef int (__cdecl *DUP2)(int, int);
+    typedef int (__cdecl *CLOSE)(int);
     typedef int (__cdecl *SETVBUF)(void *, char *, int, size_t);
     char path[MAX_PATH];
     HMODULE crt;
-    FREOPEN fre;
+    OPEN op;
+    DUP2 d2;
+    CLOSE cl;
     SETVBUF svb;
     char *iob;
+    int fd;
     if (!GetEnvironmentVariableA("W9XCOMPAT_STDIO", path, sizeof path))
         return;
     crt = GetModuleHandleA("msvcrt.dll");
     if (!crt) return;
-    fre = (FREOPEN)GetProcAddress(crt, "freopen");
+    op = (OPEN)GetProcAddress(crt, "_open");
+    d2 = (DUP2)GetProcAddress(crt, "_dup2");
+    cl = (CLOSE)GetProcAddress(crt, "_close");
     svb = (SETVBUF)GetProcAddress(crt, "setvbuf");
     iob = (char *)GetProcAddress(crt, "_iob");      /* FILE _iob[]: 32 bytes each */
-    if (!fre || !svb || !iob) return;
-    if (fre(path, "a", iob + 32 * 1)) svb(iob + 32 * 1, 0, 4 /* _IONBF */, 0);
-    if (fre(path, "a", iob + 32 * 2)) svb(iob + 32 * 2, 0, 4, 0);
+    if (!op || !d2 || !cl) return;
+    fd = op(path, 0x0001 | 0x0008 | 0x0100 | 0x8000 /* WRONLY|APPEND|CREAT|BINARY */, 0x0180);
+    if (fd < 0) return;
+    d2(fd, 1);
+    d2(fd, 2);
+    if (fd > 2) cl(fd);
+    {
+        typedef int (__cdecl *WRITE)(int, const void *, unsigned);
+        WRITE wr = (WRITE)GetProcAddress(crt, "_write");
+        if (wr) wr(2, "[w9xcompat] stderr redirected\r\n", 32);
+    }
+    /* The stdout/stderr FILEs of a GUI process aren't bound to 1/2: reopen. */
+    {
+        typedef void *(__cdecl *FREOPEN)(const char *, const char *, void *);
+        FREOPEN fre = (FREOPEN)GetProcAddress(crt, "freopen");
+        if (fre && iob) {
+            fre(path, "a", iob + 32 * 1);
+            fre(path, "a", iob + 32 * 2);
+        }
+    }
+    if (svb && iob) {
+        svb(iob + 32 * 1, 0, 4 /* _IONBF */, 0);
+        svb(iob + 32 * 2, 0, 4, 0);
+    }
 }
 
 static void w9x_install_crash_log(void)

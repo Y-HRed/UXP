@@ -2,6 +2,11 @@
 # After cycle.sh: stop the VM, pull C:\W9XCRASH.TXT out of the disk overlay and
 # D:\NM\W9XCOMPAT.LOG from the transfer disk, and symbolize the crash log.
 cd "$(dirname "$0")"
+# ask New Moon to close so its open files get their final size on disk
+./vm.py keys ctrl-esc; sleep 1; ./vm.py keys r; sleep 3
+./vm.py type 'd:\wininfo.exe close{ENTER}'; sleep 45
+./vm.py keys ctrl-esc; sleep 1; ./vm.py keys r; sleep 3
+./vm.py type 'd:\wininfo.exe kill{ENTER}'; sleep 20
 ./vm.py cmd quit >/dev/null 2>&1; sleep 3
 export MTOOLS_SKIP_CHECK=1
 rm -f /tmp/w9xcrash.txt /tmp/w9xcompat.log /tmp/work.raw
