@@ -107,9 +107,12 @@ _GetAddrInfoInit_Windows()
     return NS_ERROR_ALREADY_INITIALIZED;
   }
 
+  // Dnsapi.dll is only used for TTL lookups and doesn't exist before
+  // Windows 2000. Without it, carry on without TTLs instead of failing the
+  // whole DNS service (which takes the IO service down with it on Win9x).
   HMODULE library = LoadLibraryA("Dnsapi.dll");
-  if (NS_WARN_IF(!library)) {
-    return NS_ERROR_FAILURE;
+  if (!library) {
+    return NS_OK;
   }
 
   FARPROC dnsQueryFunc = GetProcAddress(library, "DnsQuery_A");
@@ -117,7 +120,7 @@ _GetAddrInfoInit_Windows()
   if (NS_WARN_IF(!dnsQueryFunc) || NS_WARN_IF(!dnsFreeFunc)) {
     DebugOnly<BOOL> rv = FreeLibrary(library);
     NS_WARNING_ASSERTION(rv, "Failed to free Dnsapi.dll.");
-    return NS_ERROR_FAILURE;
+    return NS_OK;
   }
 
   DnsapiInfo* info = new DnsapiInfo;
@@ -134,9 +137,8 @@ _GetAddrInfoShutdown_Windows()
 {
   OffTheBooksMutexAutoLock lock(*gDnsapiInfoLock);
 
-  if (NS_WARN_IF(!gDnsapiInfo) || NS_WARN_IF(!gDnsapiInfoLock)) {
-    MOZ_ASSERT_UNREACHABLE("GetAddrInfo not initialized!");
-    return NS_ERROR_NOT_INITIALIZED;
+  if (!gDnsapiInfo) {
+    return NS_OK;  // no Dnsapi.dll (Win9x)
   }
 
   gDnsapiInfo = nullptr;
