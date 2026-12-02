@@ -21,8 +21,12 @@
 #define UMUTEX_H
 
 #include <atomic>
-#include <condition_variable>
 #include <mutex>
+#if defined(__MINGW32__) && !defined(__GTHREAD_HAS_COND)
+#include "umutex_w9xcv.h"
+#else
+#include <condition_variable>
+#endif
 #include <type_traits>
 
 #include "unicode/utypes.h"

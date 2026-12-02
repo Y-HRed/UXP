@@ -12,9 +12,16 @@ def is_windows(target):
     return target.kernel == 'WINNT'
 
 
+# MinGW (GCC) builds use the toolchain's own headers and libraries, so the
+# MSVC/Windows SDK discovery below only applies to MSVC-style compilers.
+@depends(target, c_compiler)
+def is_windows_msvc(target, c_compiler):
+    return target.kernel == 'WINNT' and c_compiler.type in ('msvc', 'clang-cl')
+
+
 @template
 def depends_win(*args):
-    return depends_when(*args, when=is_windows)
+    return depends_when(*args, when=is_windows_msvc)
 
 
 @depends_win('--with-windows-version')

@@ -382,8 +382,9 @@ def check_compiler(compiler, language, target):
     # Note: this is a strict version check because we used to always add
     # -std=gnu++11.
     if info.language == 'C++':
-        if info.type in ('clang', 'gcc') and info.language_version != 201103:
-            append_flag('-std=gnu++11')
+        # ICU 78 needs C++17 (std::u16string_view).
+        if info.type in ('clang', 'gcc') and info.language_version != 201703:
+            append_flag('-std=gnu++17')
         # MSVC 2015 headers include C++14 features, but don't guard them
         # with appropriate checks.
         if info.type == 'clang-cl' and info.language_version != 201402:

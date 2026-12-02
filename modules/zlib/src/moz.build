@@ -18,7 +18,9 @@ if CONFIG['CPU_ARCH'] == 'arm':
         'inflate_simd.c',
     ]
 
-if CONFIG['INTEL_ARCHITECTURE']:
+# MinGW builds target pre-SSE2 CPUs (Win9x machines), so skip the SIMD paths,
+# which assume SSE2 is always present.
+if CONFIG['INTEL_ARCHITECTURE'] and not CONFIG['GNU_CC']:
     DEFINES['ADLER32_SIMD_SSSE3'] = True
     DEFINES['INFLATE_CHUNK_SIMD_SSE2'] = True
     DEFINES['CRC32_SIMD_SSE42_PCLMUL'] = True
@@ -36,7 +38,7 @@ else:
         'simd_stub.c',
     ]
 
-if CONFIG['CPU_ARCH'] != 'arm' and not CONFIG['INTEL_ARCHITECTURE']:
+if CONFIG['CPU_ARCH'] != 'arm' and (not CONFIG['INTEL_ARCHITECTURE'] or CONFIG['GNU_CC']):
     SOURCES += [
         'inflate.c',
     ]

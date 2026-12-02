@@ -10,6 +10,10 @@
 #include <algorithm>
 #include <string.h>
 
+#ifndef E_NOT_VALID_STATE  // missing from MinGW headers
+#define E_NOT_VALID_STATE HRESULT_FROM_WIN32(ERROR_INVALID_STATE)
+#endif
+
 // VP9 DXVA2 GUID: {463707F8-A1D0-4585-876D-83AA6D60B89E}
 // its the VP9_VLD_Profile0.
 static const GUID sVP9DecoderGUID = {

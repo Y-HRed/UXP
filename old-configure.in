@@ -3044,7 +3044,10 @@ MOZ_D3DCOMPILER_XP_CAB=
 if test "$COMPILE_ENVIRONMENT" ; then
 case "$target_os" in
 *mingw*)
-    MOZ_ANGLE_RENDERER=1
+    dnl ANGLE needs the Windows SDK's D3D compiler; MinGW builds go without.
+    if test -z "$GNU_CC"; then
+        MOZ_ANGLE_RENDERER=1
+    fi
     ;;
 esac
 

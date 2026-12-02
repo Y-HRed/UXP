@@ -8,6 +8,10 @@
 #include "prerror.h"
 #include "prlink.h"
 
+#ifdef XP_WIN
+#include <windows.h>
+#endif
+
 #include "ctypes/CTypes.h"
 
 namespace js {
@@ -338,6 +342,23 @@ Library::Declare(JSContext* cx, unsigned argc, Value* vp)
 
     // Look up the function symbol.
     fnptr = PR_FindFunctionSymbol(library, symbol.begin());
+#ifdef XP_WIN
+    // Windows 9x: Unicode ("...W") system APIs are stubs that fail. If the
+    // Microsoft Layer for Unicode (unicows.dll) implements the function, use
+    // that instead, so ctypes users like OS.File work.
+    if (fnptr && (::GetVersion() & 0x80000000)) {
+      size_t len = strlen(symbol.begin());
+      if (len > 1 && symbol.begin()[len - 1] == 'W') {
+        static HMODULE unicows = ::LoadLibraryA("unicows.dll");
+        if (unicows) {
+          FARPROC alt = ::GetProcAddress(unicows, symbol.begin());
+          if (alt) {
+            fnptr = reinterpret_cast<PRFuncPtr>(alt);
+          }
+        }
+      }
+    }
+#endif
     if (!fnptr) {
       JS_ReportErrorASCII(cx, "couldn't find function symbol in library");
       return false;

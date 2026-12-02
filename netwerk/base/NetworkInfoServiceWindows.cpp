@@ -3,6 +3,11 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+// MinGW: pull in the C++ library before the Windows headers, which include
+// <stdlib.h> inside extern "C" blocks.
+#include "mozilla/UniquePtr.h"
+#include <cstdlib>
+
 #include <winsock2.h>
 #include <ws2ipdef.h>
 #include <iphlpapi.h>
