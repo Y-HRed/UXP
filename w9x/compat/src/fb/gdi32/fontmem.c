@@ -59,6 +59,14 @@ HANDLE WINAPI w9x_AddFontMemResourceEx(PVOID data, DWORD len, PVOID reserved, DW
         return 0;
     }
     added = AddFontResourceA(f->path);
+    {
+        char d[40], *q = d;
+        DWORD v = len;
+        int k;
+        for (k = 28; k >= 0; k -= 4) *q++ = "0123456789abcdef"[(v >> k) & 15];
+        *q++ = ' '; *q++ = (char)('0' + (added > 9 ? 9 : added < 0 ? 0 : added)); *q = 0;
+        w9xu_logf("AddFontMemResourceEx len,added", d, GetLastError());
+    }
     if (added <= 0) {
         DeleteFileA(f->path);
         HeapFree(GetProcessHeap(), 0, f);

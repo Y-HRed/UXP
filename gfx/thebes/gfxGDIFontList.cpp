@@ -593,14 +593,13 @@ gfxGDIFontList::GetFontSubstitutes()
     WCHAR aliasName[MAX_VALUE_NAME];
     WCHAR actualName[MAX_VALUE_DATA];
 
-    if (RegOpenKeyExW(HKEY_LOCAL_MACHINE, 
+    // Windows 9x has no FontSubstitutes key; carry on with the built-in ones.
+    bool haveKey = RegOpenKeyExW(HKEY_LOCAL_MACHINE,
           L"SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\FontSubstitutes",
-          0, KEY_READ, &hKey) != ERROR_SUCCESS)
-    {
-        return NS_ERROR_FAILURE;
-    }
+          0, KEY_READ, &hKey) == ERROR_SUCCESS;
 
-    for (i = 0, rv = ERROR_SUCCESS; rv != ERROR_NO_MORE_ITEMS; i++) {
+    for (i = 0, rv = haveKey ? ERROR_SUCCESS : ERROR_NO_MORE_ITEMS;
+         rv != ERROR_NO_MORE_ITEMS; i++) {
         aliasName[0] = 0;
         lenAlias = ArrayLength(aliasName);
         actualName[0] = 0;
@@ -633,18 +632,37 @@ gfxGDIFontList::GetFontSubstitutes()
 
     // "Courier" on a default Windows install is an ugly bitmap font.
     // If there is no substitution for Courier in the registry
-    // substitute "Courier" with "Courier New".
-    nsAutoString substituteName;
-    substituteName.AssignLiteral("Courier");
-    BuildKeyNameFromFontName(substituteName);
-    if (!mFontSubstitutes.GetWeak(substituteName)) {
-        gfxFontFamily *ff;
-        nsAutoString actualFontName;
-        actualFontName.AssignLiteral("Courier New");
-        BuildKeyNameFromFontName(actualFontName);
-        ff = mFontFamilies.GetWeak(actualFontName);
-        if (ff) {
-            mFontSubstitutes.Put(substituteName, ff);
+    // substitute "Courier" with "Courier New". On Windows 9x, where only
+    // TrueType fonts are listed, map the other bitmap fonts too.
+    static const char* const kBuiltinSubstitutes[][2] = {
+        { "Courier", "Courier New" },
+        { "MS Sans Serif", "Tahoma" },
+        { "MS Shell Dlg", "Tahoma" },
+        { "MS Shell Dlg 2", "Tahoma" },
+        { "MS Serif", "Times New Roman" },
+        { "System", "Tahoma" },
+        { "Small Fonts", "Tahoma" },
+        { "Helv", "Arial" },
+        { "Tms Rmn", "Times New Roman" },
+        { "Fixedsys", "Courier New" },
+        { "Terminal", "Courier New" },
+    };
+    size_t nBuiltin = (::GetVersion() & 0x80000000) ?
+        ArrayLength(kBuiltinSubstitutes) : 1;
+    for (size_t k = 0; k < nBuiltin; k++) {
+        nsAutoString substituteName;
+        substituteName.AssignASCII(kBuiltinSubstitutes[k][0]);
+        BuildKeyNameFromFontName(substituteName);
+        if (!mFontSubstitutes.GetWeak(substituteName)) {
+            gfxFontFamily *ff;
+            nsAutoString actualFontName;
+            actualFontName.AssignASCII(kBuiltinSubstitutes[k][1]);
+            BuildKeyNameFromFontName(actualFontName);
+            ff = mFontFamilies.GetWeak(actualFontName);
+            if (ff) {
+                mFontSubstitutes.Put(substituteName, ff);
+                mNonExistingFonts.RemoveElement(substituteName);
+            }
         }
     }
     return NS_OK;
@@ -682,6 +700,12 @@ gfxGDIFontList::EnumFontFamExProc(ENUMLOGFONTEXW *lpelfe,
     const LOGFONTW& lf = lpelfe->elfLogFont;
 
     if (lf.lfFaceName[0] == '@') {
+        return 1;
+    }
+
+    // Windows 9x draws glyph indices with raster and vector fonts as if they
+    // were character codes, so only offer TrueType fonts there.
+    if (!(fontType & TRUETYPE_FONTTYPE) && (::GetVersion() & 0x80000000)) {
         return 1;
     }
 

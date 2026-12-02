@@ -59,6 +59,21 @@ static LRESULT CALLBACK wp(HWND h, UINT msg, WPARAM w, LPARAM l)
         TextOutA(dc, 5, 110, "4 ExtTextOutA idx words n*2:", 28); r = ExtTextOutA(dc, 300, 110, ETO_GLYPH_INDEX, 0, (LPCSTR)g, 10, 0);
         TextOutA(dc, 5, 145, "5 ExtTextOutW chars:", 20); ExtTextOutW(dc, 260, 145, 0, 0, L"Hello \x0414\x0436", 8, 0);
         probe(dc);
+        {
+            MAT2 m = {{0,1},{0,0},{0,0},{0,1}}; GLYPHMETRICS gm; DWORD r;
+            HMODULE uc = LoadLibraryA("unicows.dll");
+            GGOW uni = uc ? (GGOW)GetProcAddress(uc, "GetGlyphOutlineW") : 0;
+            UINT idx[3] = {72, 300, 600};
+            int k;
+            for (k = 0; k < 3; k++) {
+                r = GetGlyphOutlineA(dc, idx[k], GGO_GLYPH_INDEX | GGO_NATIVE, &gm, 0, 0, &m);
+                fprintf(out, "A native idx %u: %ld\n", idx[k], (long)r);
+                if (uni) { r = uni(dc, idx[k], GGO_GLYPH_INDEX | GGO_NATIVE, &gm, 0, 0, &m);
+                    fprintf(out, "unicows native idx %u: %ld\n", idx[k], (long)r); }
+            }
+        }
+        fclose(out); out = fopen("NUL", "w");
+        PostQuitMessage(0);
         SelectObject(dc, of); DeleteObject(f);
         EndPaint(h, &ps);
         return 0;

@@ -125,7 +125,7 @@ public:
             feType = GFX_FONT_TYPE_PS_OPENTYPE;
         else if (metrics.ntmFlags & NTM_TT_OPENTYPE)
             feType = GFX_FONT_TYPE_TT_OPENTYPE;
-        else if (fontType == TRUETYPE_FONTTYPE)
+        else if (fontType & TRUETYPE_FONTTYPE)
             feType = GFX_FONT_TYPE_TRUETYPE;
         else if (fontType == RASTER_FONTTYPE)
             feType = GFX_FONT_TYPE_RASTER;

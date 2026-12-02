@@ -266,7 +266,7 @@ msvcrt     _wstat                      F
 gdi32      CreateFontIndirectW         F
 gdi32      EnumFontFamiliesExW         u
 gdi32      GetCharABCWidthsW           u
-gdi32      GetGlyphOutlineW            u
+gdi32      GetGlyphOutlineW            F
 gdi32      GetOutlineTextMetricsW      u
 gdi32      GetTextFaceW                u
 gdi32      GetTextMetricsW             u
