@@ -15,7 +15,7 @@ cp -rL /home/claude/src/obj-mingw/dist/bin/. $S/
 cd $S
 for f in *.dll *.exe; do i686-w64-mingw32-strip -s "$f"; done
 cp /home/claude/mevm/cd/t1/UNICOWS.DLL $S/unicows.dll
-printf '@echo off\r\nset W9XCOMPAT_LOG=1\r\nset W9XCOMPAT_STDIO=C:\\NMOUT.TXT\r\nset MOZ_LOG=nsJarProtocol:4,nsIOService:4,DocLoader:4\r\nif not exist C:\\NMPROF\\NUL md C:\\NMPROF\r\ncopy D:\\USER.JS C:\\NMPROF\\USER.JS > NUL\r\nD:\r\ncd \\NM\r\nif exist w9xcompat.log del w9xcompat.log\r\nstart palemoon.exe -no-remote -profile C:\\NMPROF\r\n' > /home/claude/stage/x/RUN.BAT
+printf '@echo off\r\nset W9XCOMPAT_LOG=1\r\nset W9XCOMPAT_STDIO=C:\\NMOUT.TXT\r\nset MOZ_LOG=pipnss:5,nsHostResolver:4\r\nif not exist C:\\NMPROF\\NUL md C:\\NMPROF\r\ncopy D:\\USER.JS C:\\NMPROF\\USER.JS > NUL\r\nD:\r\ncd \\NM\r\nif exist w9xcompat.log del w9xcompat.log\r\nstart palemoon.exe -no-remote -profile C:\\NMPROF\r\n' > /home/claude/stage/x/RUN.BAT
 cat > /home/claude/stage/x/USER.JS <<'JS'
 user_pref("browser.dom.window.dump.enabled", true);
 user_pref("javascript.options.showInConsole", true);

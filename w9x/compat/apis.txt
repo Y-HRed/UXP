@@ -57,7 +57,7 @@ uxtheme    IsAppThemed                 s
 uxtheme    IsThemeBackgroundPartiallyTransparent s
 uxtheme    OpenThemeData               s
 # Unicode APIs that are stubs on 9x: route through unicows.dll
-advapi32   CryptAcquireContextW        u
+advapi32   CryptAcquireContextW        F
 advapi32   RegCreateKeyExW             u
 advapi32   RegDeleteKeyW               u
 advapi32   RegDeleteValueW             u
