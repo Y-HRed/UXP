@@ -83,3 +83,51 @@ BOOL WINAPI w9x_VerifyVersionInfoA(LPOSVERSIONINFOEXA vi, DWORD type, DWORDLONG 
                   vi->wServicePackMinor, vi->dwPlatformId, vi->dwBuildNumber,
                   vi->wProductType, type, mask);
 }
+
+BOOL WINAPI w9x_IsWow64Process(HANDLE h, PBOOL wow)
+{
+    (void)h;
+    if (wow) *wow = FALSE;
+    return TRUE;
+}
+
+/* No DLL search path changes on 9x; succeed so callers carry on. */
+BOOL WINAPI w9x_SetDllDirectoryW(LPCWSTR dir)
+{
+    (void)dir;
+    return TRUE;
+}
+
+/* The volume of a path on 9x is its drive root (no mount points). */
+BOOL WINAPI w9x_GetVolumePathNameW(LPCWSTR path, LPWSTR out, DWORD len)
+{
+    if (!path || !out || len < 4) {
+        SetLastError(ERROR_INVALID_PARAMETER);
+        return FALSE;
+    }
+    if (path[0] && path[1] == L':') {
+        out[0] = path[0]; out[1] = L':'; out[2] = L'\\'; out[3] = 0;
+        return TRUE;
+    }
+    if (path[0] == L'\\' && path[1] == L'\\') {   /* \\server\share\ */
+        DWORD i = 2, n = 0;
+        while (path[i] && n < 2 && i < len - 2) {
+            if (path[i] == L'\\') n++;
+            if (n < 2) out[i] = path[i];
+            i++;
+        }
+        out[0] = out[1] = L'\\';
+        if (n < 2) out[i++] = L'\\';
+        else out[i - 1] = L'\\';
+        out[i] = 0;
+        return TRUE;
+    }
+    {
+        WCHAR cur[MAX_PATH];
+        char a[MAX_PATH];
+        if (!GetCurrentDirectoryA(MAX_PATH, a) || !MultiByteToWideChar(CP_ACP, 0, a, -1, cur, MAX_PATH))
+            return FALSE;
+        out[0] = cur[0]; out[1] = L':'; out[2] = L'\\'; out[3] = 0;
+        return TRUE;
+    }
+}

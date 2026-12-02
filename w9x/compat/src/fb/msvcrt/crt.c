@@ -182,3 +182,115 @@ int w9x__wsplitpath_s(const wchar_t *path, wchar_t *drive, size_t ndrive, wchar_
     r |= copy_part(ext, next, dot, q - dot);
     return r ? ERANGE : 0;
 }
+
+void *w9x__aligned_realloc(void *p, size_t size, size_t align)
+{
+    void *n;
+    size_t old;
+    if (!p) return w9x__aligned_malloc(size, align);
+    if (!size) { w9x__aligned_free(p); return 0; }
+    n = w9x__aligned_malloc(size, align);
+    if (!n) return 0;
+    /* Copy what the old block can hold: its usable size from the raw block. */
+    old = _msize(((void **)p)[-1]) - ((char *)p - (char *)((void **)p)[-1]);
+    memcpy(n, p, old < size ? old : size);
+    w9x__aligned_free(p);
+    return n;
+}
+
+unsigned __int64 w9x__strtoui64(const char *s, char **end, int base)
+{
+    int neg;
+    unsigned __int64 v = parse_u64(s, 0, (const void **)end, base, &neg);
+    return neg ? (unsigned __int64)(-(__int64)v) : v;
+}
+
+int w9x__vsnprintf_s(char *buf, size_t size, size_t count, const char *fmt, va_list ap)
+{
+    size_t max;
+    int n;
+    if (!buf || !size || !fmt) { errno = EINVAL; return -1; }
+    max = size - 1;
+    if (count != (size_t)-1 && count < max) max = count;
+    n = _vsnprintf(buf, max, fmt, ap);
+    if (n < 0 || (size_t)n >= max) {
+        buf[max] = 0;
+        return (n < 0 || count == (size_t)-1) ? -1 : n;
+    }
+    buf[n] = 0;
+    return n;
+}
+
+int w9x__snprintf_s(char *buf, size_t size, size_t count, const char *fmt, ...)
+{
+    va_list ap;
+    int r;
+    va_start(ap, fmt);
+    r = w9x__vsnprintf_s(buf, size, count, fmt, ap);
+    va_end(ap);
+    return r;
+}
+
+int w9x__snwprintf_s(wchar_t *buf, size_t size, size_t count, const wchar_t *fmt, ...)
+{
+    va_list ap;
+    int r;
+    va_start(ap, fmt);
+    r = w9x__vsnwprintf_s(buf, size, count, fmt, ap);
+    va_end(ap);
+    return r;
+}
+
+int w9x_swprintf_s(wchar_t *buf, size_t size, const wchar_t *fmt, ...)
+{
+    va_list ap;
+    int r;
+    va_start(ap, fmt);
+    r = w9x__vsnwprintf_s(buf, size, (size_t)-1, fmt, ap);
+    va_end(ap);
+    return r < 0 ? -1 : r;
+}
+
+int w9x_wcscpy_s(wchar_t *dst, size_t size, const wchar_t *src)
+{
+    size_t n;
+    if (!dst || !size) return EINVAL;
+    if (!src) { dst[0] = 0; return EINVAL; }
+    n = wcslen(src);
+    if (n >= size) { dst[0] = 0; return ERANGE; }
+    memcpy(dst, src, (n + 1) * sizeof(wchar_t));
+    return 0;
+}
+
+int w9x_wcsncpy_s(wchar_t *dst, size_t size, const wchar_t *src, size_t count)
+{
+    size_t n = 0;
+    if (!dst || !size) return EINVAL;
+    if (!src) { dst[0] = 0; return EINVAL; }
+    while (n < count && src[n] && count != 0) n++;
+    if (count == (size_t)-1 /* _TRUNCATE */) {
+        n = wcslen(src);
+        if (n >= size) n = size - 1;
+    } else if (n >= size) { dst[0] = 0; return ERANGE; }
+    memcpy(dst, src, n * sizeof(wchar_t));
+    dst[n] = 0;
+    return 0;
+}
+
+int w9x_mbstowcs_s(size_t *conv, wchar_t *dst, size_t size, const char *src, size_t count)
+{
+    size_t n;
+    if (!src) return EINVAL;
+    if (!dst) {
+        n = mbstowcs(0, src, 0);
+        if (conv) *conv = n == (size_t)-1 ? 0 : n + 1;
+        return n == (size_t)-1 ? EILSEQ : 0;
+    }
+    if (!size) return EINVAL;
+    if (count != (size_t)-1 && count < size - 1) size = count + 1;
+    n = mbstowcs(dst, src, size - 1);
+    if (n == (size_t)-1) { dst[0] = 0; if (conv) *conv = 0; return EILSEQ; }
+    dst[n] = 0;
+    if (conv) *conv = n + 1;
+    return 0;
+}
