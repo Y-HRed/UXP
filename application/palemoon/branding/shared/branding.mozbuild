@@ -11,8 +11,9 @@ def ApplicationBranding():
     ]
 
     if CONFIG['MOZ_WIDGET_TOOLKIT'] == 'windows':
+        # Windows looks for <exe name>.VisualElementsManifest.xml
         FINAL_TARGET_FILES['..'] += [
-            'palemoon.VisualElementsManifest.xml',
+            '%s.VisualElementsManifest.xml' % CONFIG['MOZ_APP_NAME'],
         ]
         FINAL_TARGET_FILES.VisualElements += [
             'VisualElements_150.png',
