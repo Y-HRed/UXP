@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><title>media test</title>
+<style>body{font:13px monospace;margin:8px} video{width:320px;height:180px;background:#000}</style>
+</head><body>
+<h3>Darkside media test</h3>
+<video id="v" muted="false"></video>
+<pre id="out"></pre>
+<script>
+var out = document.getElementById("out"), v = document.getElementById("v");
+function log(m) {
+  out.textContent += m + "\n";
+  var x = new XMLHttpRequest();
+  x.open("GET", "/log?" + encodeURIComponent(m) + "&" + Math.random(), true);
+  x.send();
+}
+var types = ['video/mp4; codecs="avc1.4d401e, mp4a.40.2"', 'video/mp4; codecs="avc1.42e01e"',
+             'audio/mp4; codecs="mp4a.40.2"', 'video/webm; codecs="vp8, vorbis"',
+             'video/webm; codecs="vp9, opus"', 'audio/mpeg'];
+for (var i = 0; i < types.length; i++) log("canPlayType " + types[i] + " -> '" + v.canPlayType(types[i]) + "'");
+log("MSE " + (window.MediaSource ? "yes" : "no") +
+    (window.MediaSource ? " mp4:" + MediaSource.isTypeSupported('video/mp4; codecs="avc1.4d401e"') +
+     " webm-vp9:" + MediaSource.isTypeSupported('video/webm; codecs="vp9"') : ""));
+var clips = ["h264.mp4", "vp8.webm", "vp9.webm", "tone.mp3"], n = 0;
+function stats(tag) {
+  var e = v.error ? " error=" + v.error.code + (v.error.message ? " " + v.error.message : "") : "";
+  log(tag + " t=" + v.currentTime.toFixed(2) + " rs=" + v.readyState + " paused=" + v.paused +
+      " decoded=" + v.mozDecodedFrames + " presented=" + v.mozPresentedFrames +
+      " painted=" + v.mozPaintedFrames + " delay=" + (v.mozFrameDelay || 0).toFixed(3) +
+      " size=" + v.videoWidth + "x" + v.videoHeight + e);
+}
+function next() {
+  if (n >= clips.length) { log("done"); return; }
+  var c = clips[n++], t0 = Date.now(), timer;
+  v.onerror = function () { stats(c + " ERROR"); clearInterval(timer); setTimeout(next, 1000); v.onerror = null; };
+  v.src = c; v.load();
+  var p = v.play(); if (p && p.catch) p.catch(function (e) { log(c + " play() rejected: " + e); });
+  var ticks = 0;
+  timer = setInterval(function () {
+    ticks++;
+    stats(c + " +" + Math.round((Date.now() - t0) / 1000) + "s");
+    if (ticks >= 6) { clearInterval(timer); v.onerror = null; v.pause(); setTimeout(next, 1000); }
+  }, 5000);
+}
+setTimeout(next, 2000);
+</script>
+</body></html>

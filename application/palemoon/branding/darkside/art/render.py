@@ -221,20 +221,32 @@ def write_ico(path, images):
         a = rgba[..., 3:4] / 255
         if bpp == 32:
             px = rgba.astype(np.uint8)
+            px[rgba[..., 3] < 128] = 0
             bgra = px[..., [2, 1, 0, 3]][::-1]
             xor = bgra.tobytes()
             palette = b""
         else:
-            # composite edges onto the classic 9x face colour, then quantize
-            face = np.array([192, 192, 192], float)
+            # composite edges onto a mid grey, then quantize
+            face = np.array([128, 128, 128], float)  # between title-bar blue and 3D face grey
             rgb = (rgba[..., :3] * a + face * (1 - a)).astype(np.uint8)
-            q = Image.fromarray(rgb, "RGB").quantize(colors=16 if bpp == 4 else 256,
+            q = Image.fromarray(rgb, "RGB").quantize(colors=15 if bpp == 4 else 255,
                                                      method=Image.MEDIANCUT, dither=Image.NONE)
             pal = q.getpalette()[: (16 if bpp == 4 else 256) * 3]
             pal += [0] * ((16 if bpp == 4 else 256) * 3 - len(pal))
             palette = b"".join(bytes([pal[i * 3 + 2], pal[i * 3 + 1], pal[i * 3], 0])
                                for i in range(len(pal) // 3))
-            idx = np.asarray(q)[::-1]
+            idx = np.asarray(q).copy()
+            # 9x draws icons as (screen AND mask) XOR colour, so a pixel the
+            # mask makes transparent must have colour 0 (black) or it shows
+            # as a box. Reserve the last palette slot for black.
+            n = 16 if bpp == 4 else 256
+            used = len(set(idx.flatten().tolist()))
+            black = n - 1 if used < n else int(np.argmin(np.asarray(pal).reshape(-1, 3).sum(1)))
+            pal[black * 3:black * 3 + 3] = [0, 0, 0]
+            palette = b"".join(bytes([pal[i * 3 + 2], pal[i * 3 + 1], pal[i * 3], 0])
+                               for i in range(len(pal) // 3))
+            idx[rgba[..., 3] < 128] = black
+            idx = idx[::-1]
             rows = []
             for r in idx:
                 if bpp == 8:
