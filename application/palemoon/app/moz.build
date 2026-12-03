@@ -45,6 +45,11 @@ if CONFIG['_MSC_VER']:
 if CONFIG['OS_ARCH'] == 'WINNT':
     RCINCLUDE = 'splash.rc'
     DEFINES['MOZ_PHOENIX'] = True
+    # Start-up splash screen, for brandings that ship splash.bmp
+    if CONFIG['MOZ_BRANDING_DIRECTORY'].endswith('/darkside'):
+        SOURCES += ['darksideSplash.cpp']
+        DEFINES['DARKSIDE_SPLASH'] = True
+        DEFINES['DS_REMOTE_CLASS'] = '"%sMessageWindow"' % CONFIG['MOZ_APP_REMOTINGNAME']
 
 # Control the default heap size.
 # This is the heap returned by GetProcessHeap().

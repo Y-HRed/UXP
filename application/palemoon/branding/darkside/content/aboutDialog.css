@@ -1,0 +1,40 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+#aboutPMDialogContainer {
+  background-image: url("chrome://branding/content/about-background.png");
+  background-repeat: no-repeat;
+  background-color: #000;
+  color: #dfe4f5;
+}
+
+/* the wordmark is part of the background; versions sit under it */
+#aboutVersionBox {
+  margin-top: 150px;
+  margin-left: 40px;
+}
+
+#aboutVersion {
+  text-align: start !important;
+  font-size: 14px !important;
+  color: #aab6dc;
+}
+
+#aboutTextBox {
+  color: #dfe4f5 !important;
+  background-color: rgba(8, 12, 30, .72) !important;
+  border: 1px solid rgba(110, 130, 200, .35);
+}
+
+#aboutTextBox .text-link {
+  color: #9fc0ff;
+}
+
+#aboutLinkBox {
+  padding: 15px 10px 20px;
+}
+
+#aboutLinkBox .text-link {
+  color: #9fc0ff;
+}

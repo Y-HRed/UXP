@@ -1,8 +1,10 @@
-# New Moon (palemoon, unbranded) cross-compiled with MinGW-w64 for Win9x experiments
+# Darkside (Pale Moon UXP application, Darkside branding) cross-compiled with MinGW-w64 for Win9x
 mk_add_options MOZ_OBJDIR=/home/claude/src/obj-mingw
 mk_add_options MOZ_MAKE_FLAGS="-j2 -k"
 mk_add_options AUTOCLOBBER=1
 ac_add_options --enable-application=palemoon
+ac_add_options --with-app-name=darkside
+ac_add_options --with-branding=application/palemoon/branding/darkside
 ac_add_options --target=i686-w64-mingw32
 ac_add_options --host=x86_64-pc-linux-gnu
 ac_add_options --enable-optimize="-O2"

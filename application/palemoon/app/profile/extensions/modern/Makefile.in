@@ -1,0 +1,12 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+THEME_SRC = $(topsrcdir)/application/palemoon/themes/modern
+THEME_XPI = $(FINAL_TARGET)/extensions/modern@darkside.xpi
+
+libs:: $(THEME_XPI)
+
+$(THEME_XPI): $(shell find $(THEME_SRC) -type f)
+	$(NSINSTALL) -D $(FINAL_TARGET)/extensions
+	$(PYTHON) $(srcdir)/make_xpi.py $(THEME_SRC) $@

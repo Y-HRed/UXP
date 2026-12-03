@@ -23,6 +23,9 @@
 #include "nsIFile.h"
 #include "nsStringGlue.h"
 
+#ifdef DARKSIDE_SPLASH
+#include "darksideSplash.h"
+#endif
 #ifdef XP_WIN
 #ifdef MOZ_ASAN
 // ASAN requires palemoon.exe to be built with -MD, and it's OK if we don't
@@ -353,6 +356,11 @@ int main(int argc, char* argv[], char* envp[])
   }
 #endif
 
+
+#ifdef DARKSIDE_SPLASH
+  // Before loading xul.dll, which alone takes a while on old machines
+  DarksideShowSplash(argc, argv, DS_REMOTE_CLASS);
+#endif
 
   nsIFile *xreDirectory;
 

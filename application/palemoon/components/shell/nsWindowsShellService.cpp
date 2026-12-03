@@ -101,18 +101,18 @@ OpenKeyForReading(HKEY aKeyRoot, const nsAString& aKeyName, HKEY* aKey)
 //    .htm .html .shtml .xht .xhtml 
 //   are mapped like so:
 //
-//   HKCU\SOFTWARE\Classes\.<ext>\      (default)         REG_SZ     PaleMoonHTML
+//   HKCU\SOFTWARE\Classes\.<ext>\      (default)         REG_SZ     DarksideHTML
 //
 //   as aliases to the class:
 //
-//   HKCU\SOFTWARE\Classes\PaleMoonHTML\
+//   HKCU\SOFTWARE\Classes\DarksideHTML\
 //     DefaultIcon                      (default)         REG_SZ     <apppath>,1
 //     shell\open\command               (default)         REG_SZ     <apppath> -osint -url "%1"
 //     shell\open\ddeexec               (default)         REG_SZ     <empty string>
 //
 // - Windows Vista and above Protocol Handler
 //
-//   HKCU\SOFTWARE\Classes\PaleMoonURL\  (default)         REG_SZ     <appname> URL
+//   HKCU\SOFTWARE\Classes\DarksideURL\  (default)         REG_SZ     <appname> URL
 //                                      EditFlags         REG_DWORD  2
 //                                      FriendlyTypeName  REG_SZ     <appname> URL
 //     DefaultIcon                      (default)         REG_SZ     <apppath>,1
@@ -182,10 +182,10 @@ static SETTING gSettings[] = {
   // File Handler Class
   // ***keep this as the first entry because when aForAllTypes is not set below
   // it will skip over this check.***
-  { MAKE_KEY_NAME1("PaleMoonHTML", SOC), VAL_OPEN, OLD_VAL_OPEN },
+  { MAKE_KEY_NAME1("DarksideHTML", SOC), VAL_OPEN, OLD_VAL_OPEN },
 
   // Protocol Handler Class - for Vista and above
-  { MAKE_KEY_NAME1("PaleMoonURL", SOC), VAL_OPEN, OLD_VAL_OPEN },
+  { MAKE_KEY_NAME1("DarksideURL", SOC), VAL_OPEN, OLD_VAL_OPEN },
 
   // Protocol Handlers
   { MAKE_KEY_NAME1("HTTP", DI), VAL_FILE_ICON },
@@ -199,10 +199,10 @@ static SETTING gSettings[] = {
 // are incorrect they are fixed without notifying the user.
 static SETTING gDDESettings[] = {
   // File Handler Class
-  { MAKE_KEY_NAME1("Software\\Classes\\PaleMoonHTML", SOD) },
+  { MAKE_KEY_NAME1("Software\\Classes\\DarksideHTML", SOD) },
 
   // Protocol Handler Class - for Vista and above
-  { MAKE_KEY_NAME1("Software\\Classes\\PaleMoonURL", SOD) },
+  { MAKE_KEY_NAME1("Software\\Classes\\DarksideURL", SOD) },
 
   // Protocol Handlers
   { MAKE_KEY_NAME1("Software\\Classes\\FTP", SOD) },
@@ -339,7 +339,7 @@ IsAARDefault(const RefPtr<IApplicationAssociationRegistration>& pAAR,
     return false;
   }
 
-  LPCWSTR progID = isProtocol ? L"PaleMoonURL" : L"PaleMoonHTML";
+  LPCWSTR progID = isProtocol ? L"DarksideURL" : L"DarksideHTML";
   bool isDefault = !wcsicmp(registeredApp, progID);
   CoTaskMemFree(registeredApp);
 
@@ -371,8 +371,8 @@ IsDefaultBrowserWin8(bool aCheckAllTypes, bool* aIsDefaultBrowser)
 
 /*
  * Query's the AAR for the default status.
- * This only checks for PaleMoonURL and if aCheckAllTypes is set, then
- * it also checks for PaleMoonHTML.  Note that those ProgIDs are shared
+ * This only checks for DarksideURL and if aCheckAllTypes is set, then
+ * it also checks for DarksideHTML.  Note that those ProgIDs are shared
  * by all PaleMoon browsers.
 */
 bool
@@ -444,14 +444,14 @@ SetDefaultBrowser9x(bool aClaimAllTypes)
   snprintf(icon, sizeof icon, "%s,1", exe);
 
   bool ok = true;
-  static const char* const kClasses[] = { "PaleMoonHTML", "PaleMoonURL" };
+  static const char* const kClasses[] = { "DarksideHTML", "DarksideURL" };
   static const char* const kProtocols[] = { "http", "https", "ftp" };
 
   for (const char* cls : kClasses) {
-    bool url = !strcmp(cls, "PaleMoonURL");
-    ok &= SetRegString9x(cls, "", url ? "New Moon URL" : "New Moon Document");
+    bool url = !strcmp(cls, "DarksideURL");
+    ok &= SetRegString9x(cls, "", url ? "Darkside URL" : "Darkside Document");
     ok &= SetRegString9x(cls, "FriendlyTypeName",
-                         url ? "New Moon URL" : "New Moon Document");
+                         url ? "Darkside URL" : "Darkside Document");
     if (url) {
       ok &= SetRegString9x(cls, "URL Protocol", "");
     }
@@ -486,7 +486,7 @@ SetDefaultBrowser9x(bool aClaimAllTypes)
     static const char* const kExts[] = { ".htm", ".html", ".shtml", ".xht",
                                          ".xhtml" };
     for (const char* ext : kExts) {
-      ok &= SetRegString9x(ext, "", "PaleMoonHTML");
+      ok &= SetRegString9x(ext, "", "DarksideHTML");
     }
   }
 
@@ -496,12 +496,12 @@ SetDefaultBrowser9x(bool aClaimAllTypes)
                         "Software\\Clients\\StartMenuInternet", 0, nullptr,
                         REG_OPTION_NON_VOLATILE, KEY_SET_VALUE, nullptr, &hk,
                         nullptr) == ERROR_SUCCESS) {
-    const char* name = "PALEMOON.EXE";
+    const char* name = "DARKSIDE.EXE";
     ::RegSetValueExA(hk, "", 0, REG_SZ, (const BYTE*)name, strlen(name) + 1);
     ::RegCloseKey(hk);
   }
   if (::RegCreateKeyExA(HKEY_LOCAL_MACHINE,
-                        "Software\\Clients\\StartMenuInternet\\PALEMOON.EXE\\shell\\open\\command",
+                        "Software\\Clients\\StartMenuInternet\\DARKSIDE.EXE\\shell\\open\\command",
                         0, nullptr, REG_OPTION_NON_VOLATILE, KEY_SET_VALUE,
                         nullptr, &hk, nullptr) == ERROR_SUCCESS) {
     char cmd[MAX_PATH + 4];

@@ -73,6 +73,7 @@ const PREF_EM_DSS_ENABLED             = "extensions.dss.enabled";
 const PREF_DSS_SWITCHPENDING          = "extensions.dss.switchPending";
 const PREF_DSS_SKIN_TO_SELECT         = "extensions.lastSelectedSkin";
 const PREF_GENERAL_SKINS_SELECTEDSKIN = "general.skins.selectedSkin";
+const PREF_EM_INITIAL_SKIN             = "extensions.initialSkin";
 const PREF_EM_UPDATE_URL              = "extensions.update.url";
 const PREF_EM_UPDATE_BACKGROUND_URL   = "extensions.update.background.url";
 const PREF_EM_ENABLED_ADDONS          = "extensions.enabledAddons";
@@ -2027,6 +2028,18 @@ this.XPIProvider = {
       }
 
       let defaultPrefs = new Preferences({ defaultBranch: true });
+
+      // A new profile starts with the application's preferred complete theme
+      // (extensions.initialSkin) if it ships one. The default theme stays
+      // classic/1.0, which is what safe mode falls back to.
+      let initialSkin = Preferences.get(PREF_EM_INITIAL_SKIN, "");
+      if (initialSkin && !Services.appinfo.inSafeMode &&
+          !Services.prefs.prefHasUserValue(PREF_GENERAL_SKINS_SELECTEDSKIN) &&
+          !Preferences.get(PREF_EM_INITIAL_SKIN + ".applied", false)) {
+        Services.prefs.setCharPref(PREF_GENERAL_SKINS_SELECTEDSKIN, initialSkin);
+        Services.prefs.setBoolPref(PREF_EM_INITIAL_SKIN + ".applied", true);
+      }
+
       this.defaultSkin = defaultPrefs.get(PREF_GENERAL_SKINS_SELECTEDSKIN,
                                           "classic/1.0");
       this.currentSkin = Preferences.get(PREF_GENERAL_SKINS_SELECTEDSKIN,
@@ -3160,8 +3173,12 @@ this.XPIProvider = {
                               aOldPlatformVersion);
       }
 
-      // The default theme is never a foreign install
-      if (newAddon.type == "theme" && newAddon.internalName == XPIProvider.defaultSkin)
+      // The default theme is never a foreign install, nor is the theme the
+      // application ships as its initial one
+      if (newAddon.type == "theme" &&
+          (newAddon.internalName == XPIProvider.defaultSkin ||
+           (aInstallLocation.name == KEY_APP_GLOBAL &&
+            newAddon.internalName == Preferences.get(PREF_EM_INITIAL_SKIN, ""))))
         newAddon.foreignInstall = false;
 
       if (isDetectedInstall && newAddon.foreignInstall) {

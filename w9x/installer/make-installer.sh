@@ -8,18 +8,20 @@ OBJ=$1; UNICOWS=$2; OUT=$3
 [ -n "$OUT" ] || { echo "usage: $0 <objdir> <unicows.dll> <outdir>"; exit 1; }
 SRC=$(cd "$HERE/../.." && pwd)
 VER=$(sed -n 's/^Version=//p' "$OBJ/dist/bin/application.ini" | tr -d '\r')
-PKG=$(ls "$OBJ"/dist/palemoon-*.win32.7z | head -1)
+PKG=$(ls "$OBJ"/dist/darkside-*.win32.7z | head -1)
+BR="$SRC/application/palemoon/branding/darkside"
 W=$(mktemp -d)
 7z x -y -o"$W" "$PKG" > /dev/null
-mv "$W/palemoon" "$W/newmoon"
-cp "$UNICOWS" "$W/newmoon/unicows.dll"
-sed 's/$/\r/' "$HERE/README-W9X.TXT" > "$W/newmoon/README-W9X.TXT"
-{ cat "$HERE/license-header.txt"; echo; cat "$SRC/nsprpub/LICENSE"; } | sed 's/$/\r/' > "$W/newmoon/LICENSE.TXT"
-cp "$HERE/setup.ico" "$W/newmoon/setup.ico"
+cp "$UNICOWS" "$W/darkside/unicows.dll"
+sed 's/$/\r/' "$HERE/README-W9X.TXT" > "$W/darkside/README-W9X.TXT"
+{ cat "$HERE/license-header.txt"; echo; cat "$SRC/nsprpub/LICENSE"; } | sed 's/$/\r/' > "$W/darkside/LICENSE.TXT"
+cp "$BR/firefox.ico" "$W/darkside/setup.ico"
+cp "$BR/wizWatermark.bmp" "$W/darkside/setup-side.bmp"
+cp "$BR/wizHeader.bmp" "$W/darkside/setup-header.bmp"
 mkdir -p "$OUT"
-makensis -V2 -DSRCDIR="$W/newmoon" -DVERSION="$VER" \
-  -DOUTFILE="$OUT/newmoon-$VER-w9x-setup.exe" "$HERE/newmoon-w9x.nsi"
-rm "$W/newmoon/setup.ico"
-(cd "$W" && rm -f "$OUT/newmoon-$VER-w9x.zip" && zip -qr -9 "$OUT/newmoon-$VER-w9x.zip" newmoon)
+makensis -V2 -DSRCDIR="$W/darkside" -DVERSION="$VER" \
+  -DOUTFILE="$OUT/darkside-$VER-setup.exe" "$HERE/darkside-w9x.nsi"
+rm "$W/darkside/setup.ico" "$W/darkside/setup-side.bmp" "$W/darkside/setup-header.bmp"
+(cd "$W" && rm -f "$OUT/darkside-$VER.zip" && zip -qr -9 "$OUT/darkside-$VER.zip" darkside)
 rm -rf "$W"
 ls -la "$OUT"

@@ -8,9 +8,9 @@
 # These values where appropriate are hardcoded in application.ini
 # to "Pale Moon" and "Moonchild Productions" respectively for
 # Pale Moon
-MOZ_APP_BASENAME=Palemoon 
-MOZ_APP_VENDOR=Moonchild
-MOZ_APP_UA_NAME=PaleMoon
+MOZ_APP_BASENAME=Darkside
+MOZ_APP_VENDOR=Darkside
+MOZ_APP_UA_NAME=Darkside
 
 # Application Version
 # MOZ_APP_VERSION is read from ./config/version.txt
@@ -20,6 +20,7 @@ MOZ_APP_VERSION=`cat ${_topsrcdir}/$MOZ_BUILD_APP/config/version.txt`
 MOZ_APP_VERSION_DISPLAY=$MOZ_APP_VERSION
 
 # Application ID
+# Darkside keeps Pale Moon's ID so Pale Moon themes and extensions install.
 # This is a unique identifier used for the application
 # Most frequently the AppID is used for targetApplication
 # in extensions and for chrome manifests
@@ -34,7 +35,7 @@ MOZ_APP_STATIC_INI=1
 # Changing MOZ_*BRANDING_DIRECTORY requires a clobber because branding
 # dependencies are broken.
 # MOZ_APP_DISPLAYNAME will be set by [branding]/configure.sh
-MOZ_BRANDING_DIRECTORY=$MOZ_BUILD_APP/branding/unofficial
+MOZ_BRANDING_DIRECTORY=$MOZ_BUILD_APP/branding/darkside
 MOZ_OFFICIAL_BRANDING_DIRECTORY=$MOZ_BUILD_APP/branding/official
 
 # Enables conditional code in the platform for Pale Moon only

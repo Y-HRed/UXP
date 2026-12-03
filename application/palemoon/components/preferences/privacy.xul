@@ -275,7 +275,7 @@
                     preference="privacy.GPCheader.enabled"/>
           <separator class="thin"/>
           <label class="text-link" id="GPCInfo"
-                 href="https://www.palemoon.org/support/global-privacy-control"
+                 href="https://globalprivacycontrol.org/"
                  value="&GPCInfo.label;"/>
 
         </hbox>

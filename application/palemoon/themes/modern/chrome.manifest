@@ -1,0 +1,13 @@
+skin 	browser 	darkside-modern chrome/browser/
+skin 	communicator 	darkside-modern chrome/communicator/
+skin 	global 	darkside-modern chrome/global/
+skin 	mozapps 	darkside-modern chrome/mozapps/
+skin 	inspector 	darkside-modern chrome/inspector/
+skin 	addons 	darkside-modern chrome/addons/
+skin 	os 	darkside-modern chrome/os/linux/
+skin 	os 	darkside-modern chrome/os/winnt/ os=WINNT
+skin 	os 	darkside-modern chrome/os/darwin/ os=Darwin
+
+override chrome://browser/skin/autocomplete.css chrome://global/skin/autocomplete.css
+override chrome://devtools/skin/floating-scrollbars-dark-theme.css chrome://global/skin/devtools/floating-scrollbars.css
+override chrome://devtools/skin/floating-scrollbars-responsive-design.css chrome://global/skin/devtools/floating-scrollbars-light.css

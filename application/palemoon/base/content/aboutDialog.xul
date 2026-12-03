@@ -55,10 +55,10 @@
           or getting involved in our development by tackling some of the issues found in our GitHub issue tracker.
 #endif
 #else
-          &brandFullName; is released by &vendorShortName;.
+          &brandFullName; is a web browser for Windows 98 and Windows Me, built from the UXP platform and the Pale Moon source code.
         </description>
         <description class="text-credits">
-          This is an unofficial build of Pale Moon. For official builds, please go to <label class="text-link" href="http://www.palemoon.org/">the Pale Moon website</label>.
+          It is an independent project and is not affiliated with or supported by Moonchild Productions. Source code, downloads and bug reports are on <label class="text-link" href="https://github.com/Y-HRed/UXP/tree/darkside">GitHub</label>.
 #endif
         </description>    
     </vbox>

@@ -3675,7 +3675,8 @@ XREMain::XRE_mainRun()
           // For Basilisk and Pale Moon:
           // Hard-code MOZ_APP_NAME to firefox because of hard-coded type in migrator.
           aKey = (((MOZ_APP_NAME == "basilisk")
-                     || (MOZ_APP_NAME == "palemoon"))
+                     || (MOZ_APP_NAME == "palemoon")
+                     || (MOZ_APP_NAME == "darkside"))
                   ? "firefox" : MOZ_APP_NAME);
 
         }
