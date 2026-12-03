@@ -11,6 +11,7 @@ exec qemu-system-i386 \
   -drive file=work.qcow2,format=qcow2,if=ide,index=0 \
   -drive file=xfer.img,format=raw,if=ide,index=1 \
   -cdrom "${CD:-winme.iso}" "${FLOPPY[@]}" -boot order=$BOOT \
+  -audiodev none,id=snd0 -device ES1370,audiodev=snd0 \
   -vga cirrus -nic user,model=pcnet -rtc base=localtime \
   -monitor unix:mon.sock,server,nowait \
   -display none
