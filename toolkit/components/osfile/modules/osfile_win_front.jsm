@@ -983,12 +983,33 @@
       * @return {File.Information}
       */
      File.stat = function stat(path) {
-       let file = File.open(path, FILE_STAT_MODE, FILE_STAT_OPTIONS);
+       let file;
+       try {
+         file = File.open(path, FILE_STAT_MODE, FILE_STAT_OPTIONS);
+       } catch (ex if ex instanceof File.Error &&
+                ex.winLastError == Const.ERROR_ACCESS_DENIED) {
+         // Windows 9x can't open directories (no FILE_FLAG_BACKUP_SEMANTICS).
+         // FindFirstFile on the bare path describes the entry itself.
+         let info = statWithFindFirstFile(path);
+         if (info) {
+           return info;
+         }
+         throw ex;
+       }
        try {
          return file.stat();
        } finally {
          file.close();
        }
+     };
+     let statWithFindFirstFile = function statWithFindFirstFile(path) {
+       let data = new Type.FindData.implementation();
+       let handle = WinFile.FindFirstFile(path, data.address());
+       if (handle == Const.INVALID_HANDLE_VALUE) {
+         return null;
+       }
+       WinFile.FindClose(handle);
+       return new File.Info(data, path);
      };
      // All of the following is required to ensure that File.stat
      // also works on directories.

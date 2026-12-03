@@ -402,6 +402,118 @@ nsWindowsShellService::IsDefaultBrowserVista(bool aCheckAllTypes,
   return true;
 }
 
+// Windows 9x: there is no helper.exe (no NSIS uninstaller in the 9x build) and
+// no per-user classes (HKCU\Software\Classes); HKEY_CLASSES_ROOT is the
+// machine-wide HKLM\Software\Classes. Register the handlers there directly.
+static bool
+IsWin9x()
+{
+  return (::GetVersion() & 0x80000000) != 0;
+}
+
+static bool
+SetRegString9x(const char* aKey, const char* aName, const char* aValue)
+{
+  HKEY key;
+  if (::RegCreateKeyExA(HKEY_CLASSES_ROOT, aKey, 0, nullptr,
+                        REG_OPTION_NON_VOLATILE, KEY_SET_VALUE, nullptr,
+                        &key, nullptr) != ERROR_SUCCESS) {
+    return false;
+  }
+  LONG res = ::RegSetValueExA(key, aName, 0, REG_SZ, (const BYTE*)aValue,
+                              strlen(aValue) + 1);
+  ::RegCloseKey(key);
+  return res == ERROR_SUCCESS;
+}
+
+static nsresult
+SetDefaultBrowser9x(bool aClaimAllTypes)
+{
+  char exe[MAX_PATH];
+  if (!::GetModuleFileNameA(nullptr, exe, sizeof exe)) {
+    return NS_ERROR_FAILURE;
+  }
+  // IsDefaultBrowser compares against the long path
+  char longExe[MAX_PATH];
+  if (::GetLongPathNameA(exe, longExe, sizeof longExe)) {
+    strcpy(exe, longExe);
+  }
+
+  char open[MAX_PATH + 32], icon[MAX_PATH + 8], key[64];
+  snprintf(open, sizeof open, "\"%s\" -osint -url \"%%1\"", exe);
+  snprintf(icon, sizeof icon, "%s,1", exe);
+
+  bool ok = true;
+  static const char* const kClasses[] = { "PaleMoonHTML", "PaleMoonURL" };
+  static const char* const kProtocols[] = { "http", "https", "ftp" };
+
+  for (const char* cls : kClasses) {
+    bool url = !strcmp(cls, "PaleMoonURL");
+    ok &= SetRegString9x(cls, "", url ? "New Moon URL" : "New Moon Document");
+    ok &= SetRegString9x(cls, "FriendlyTypeName",
+                         url ? "New Moon URL" : "New Moon Document");
+    if (url) {
+      ok &= SetRegString9x(cls, "URL Protocol", "");
+    }
+    snprintf(key, sizeof key, "%s\\DefaultIcon", cls);
+    ok &= SetRegString9x(key, "", icon);
+    snprintf(key, sizeof key, "%s\\shell", cls);
+    ok &= SetRegString9x(key, "", "open");
+    snprintf(key, sizeof key, "%s\\shell\\open\\command", cls);
+    ok &= SetRegString9x(key, "", open);
+    // no DDE: Explorer would otherwise talk to whatever served it last
+    snprintf(key, sizeof key, "%s\\shell\\open\\ddeexec", cls);
+    ::RegDeleteKeyA(HKEY_CLASSES_ROOT, key);
+  }
+
+  for (const char* proto : kProtocols) {
+    if (!aClaimAllTypes && !strcmp(proto, "ftp")) {
+      continue;
+    }
+    ok &= SetRegString9x(proto, "URL Protocol", "");
+    snprintf(key, sizeof key, "%s\\DefaultIcon", proto);
+    ok &= SetRegString9x(key, "", icon);
+    snprintf(key, sizeof key, "%s\\shell", proto);
+    ok &= SetRegString9x(key, "", "open");
+    snprintf(key, sizeof key, "%s\\shell\\open\\command", proto);
+    ok &= SetRegString9x(key, "", open);
+    // 9x RegDeleteKey removes subkeys too
+    snprintf(key, sizeof key, "%s\\shell\\open\\ddeexec", proto);
+    ::RegDeleteKeyA(HKEY_CLASSES_ROOT, key);
+  }
+
+  if (aClaimAllTypes) {
+    static const char* const kExts[] = { ".htm", ".html", ".shtml", ".xht",
+                                         ".xhtml" };
+    for (const char* ext : kExts) {
+      ok &= SetRegString9x(ext, "", "PaleMoonHTML");
+    }
+  }
+
+  // Start menu "Internet" entry and the Internet Options default
+  HKEY hk;
+  if (::RegCreateKeyExA(HKEY_LOCAL_MACHINE,
+                        "Software\\Clients\\StartMenuInternet", 0, nullptr,
+                        REG_OPTION_NON_VOLATILE, KEY_SET_VALUE, nullptr, &hk,
+                        nullptr) == ERROR_SUCCESS) {
+    const char* name = "PALEMOON.EXE";
+    ::RegSetValueExA(hk, "", 0, REG_SZ, (const BYTE*)name, strlen(name) + 1);
+    ::RegCloseKey(hk);
+  }
+  if (::RegCreateKeyExA(HKEY_LOCAL_MACHINE,
+                        "Software\\Clients\\StartMenuInternet\\PALEMOON.EXE\\shell\\open\\command",
+                        0, nullptr, REG_OPTION_NON_VOLATILE, KEY_SET_VALUE,
+                        nullptr, &hk, nullptr) == ERROR_SUCCESS) {
+    char cmd[MAX_PATH + 4];
+    snprintf(cmd, sizeof cmd, "\"%s\"", exe);
+    ::RegSetValueExA(hk, "", 0, REG_SZ, (const BYTE*)cmd, strlen(cmd) + 1);
+    ::RegCloseKey(hk);
+  }
+
+  ::SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
+  return ok ? NS_OK : NS_ERROR_FAILURE;
+}
+
 NS_IMETHODIMP
 nsWindowsShellService::IsDefaultBrowser(bool aStartupCheck,
                                         bool aForAllTypes,
@@ -503,7 +615,7 @@ nsWindowsShellService::IsDefaultBrowser(bool aStartupCheck,
   // default browser and if dde is disabled for each handler
   // and if it isn't disable it. When PaleMoon is not the default browser the
   // helper application will disable dde for each handler.
-  if (*aIsDefaultBrowser && aForAllTypes) {
+  if (*aIsDefaultBrowser && aForAllTypes && !IsWin9x()) {
     // Check ftp settings
 
     end = gDDESettings + sizeof(gDDESettings) / sizeof(SETTING);
@@ -806,6 +918,16 @@ nsWindowsShellService::LaunchHTTPHandlerPane()
 NS_IMETHODIMP
 nsWindowsShellService::SetDefaultBrowser(bool aClaimAllTypes, bool aForAllUsers)
 {
+  if (IsWin9x()) {
+    nsresult rv9x = SetDefaultBrowser9x(aClaimAllTypes);
+    nsCOMPtr<nsIPrefBranch> prefs9x(do_GetService(NS_PREFSERVICE_CONTRACTID));
+    if (prefs9x) {
+      (void) prefs9x->SetBoolPref(PREF_CHECKDEFAULTBROWSER, true);
+      (void) prefs9x->SetIntPref(PREF_DEFAULTBROWSERCHECKCOUNT, 0);
+    }
+    return rv9x;
+  }
+
   nsAutoString appHelperPath;
   if (NS_FAILED(GetHelperPath(appHelperPath)))
     return NS_ERROR_FAILURE;
