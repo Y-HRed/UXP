@@ -38,3 +38,16 @@
 #aboutLinkBox .text-link {
   color: #9fc0ff;
 }
+
+/* bottom links: dark pills instead of the light grey ones */
+#aboutLinkBox .bottom-link,
+#aboutLinkBox .bottom-link:focus {
+  color: #dfe4f5;
+  background-color: rgba(30, 40, 80, .85);
+  border: 1px solid rgba(110, 130, 200, .45);
+}
+
+#aboutLinkBox .bottom-link:hover {
+  color: #fff;
+  background-color: rgba(50, 66, 130, .95);
+}

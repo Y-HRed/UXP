@@ -15,6 +15,8 @@ def log(msg):
         f.write('%.3f %s\n' % (time.time(), msg))
 
 class H(http.server.SimpleHTTPRequestHandler):
+    extensions_map = dict(http.server.SimpleHTTPRequestHandler.extensions_map,
+                          **{'.xpi': 'application/x-xpinstall'})
     def __init__(self, *a, **k):
         super().__init__(*a, directory=ROOT, **k)
     def log_message(self, *a):
