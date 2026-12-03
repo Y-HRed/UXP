@@ -27,7 +27,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         p = urllib.parse.urlparse(self.path)
         if p.path == '/log':
-            log(urllib.parse.unquote(p.query))
+            log(urllib.parse.unquote(p.query.split('&')[0]))  # drop the cache-buster
             self.send_response(204)
             self.end_headers()
             return
