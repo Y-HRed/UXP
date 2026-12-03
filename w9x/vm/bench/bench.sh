@@ -19,6 +19,12 @@ user_pref("browser.shell.checkDefaultBrowser", false);
 user_pref("browser.sessionstore.resume_from_crash", false);
 P
   [ -n "$EXTRA" ] && tr -d '\r' < "$EXTRA" | grep '^user_pref'
+  # the harness quits with File > Exit; no quit prompts whatever the set says
+  cat <<'P'
+user_pref("browser.showQuitWarning", false);
+user_pref("browser.warnOnQuit", false);
+user_pref("browser.tabs.warnOnClose", false);
+P
 } | sed 's/$/\r/' > /tmp/USER.JS
 MTOOLS_SKIP_CHECK=1 mcopy -o -i $VM/xfer.img@@32256 /tmp/USER.JS ::USER.JS
 
