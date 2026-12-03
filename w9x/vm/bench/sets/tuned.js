@@ -1,0 +1,11 @@
+user_pref("browser.sessionstore.interval", 60000);
+user_pref("browser.sessionhistory.max_total_viewers", 0);
+user_pref("general.smoothScroll", false);
+user_pref("browser.tabs.animate", false);
+user_pref("browser.fullscreen.animate", false);
+user_pref("gfx.color_management.mode", 0);
+user_pref("network.http.max-connections", 48);
+user_pref("network.http.max-persistent-connections-per-server", 6);
+user_pref("browser.cache.disk.smart_size.enabled", false);
+user_pref("browser.cache.disk.capacity", 51200);
+user_pref("image.multithreaded_decoding.limit", 1);

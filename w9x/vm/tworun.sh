@@ -12,13 +12,14 @@ start() {
   ./vm.py keys ctrl-esc; sleep 1; ./vm.py keys r; sleep 3
   ./vm.py type 'd:\run.bat{ENTER}'; sleep 300
 }
-./vm.py keys ctrl-l; sleep 2
+sleep 60
+./vm.py keys ctrl-l; sleep 3
 ./vm.py type 'https://en.wikipedia.org/wiki/Windows_Me{ENTER}'; sleep 150
 ./vm.py shot r1 >/dev/null
 quit r1
 start
 ./vm.py shot r2a >/dev/null
-./vm.py keys ret; sleep 20
+./vm.py keys ret; sleep 30
 ./vm.py keys ctrl-l; sleep 2
 ./vm.py type 'https://example.com/{ENTER}'; sleep 120
 ./vm.py shot r2 >/dev/null

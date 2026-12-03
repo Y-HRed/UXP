@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>bench</title></head>
+<body><h3>Darkside benchmark</h3><pre id="o"></pre><iframe id="f" width="780" height="420"></iframe>
+<script>
+var tests=["text.html","images.html","dom.html"],runs=3,res=[],o=document.getElementById("o");
+function log(m){o.textContent+=m+"\n";var i=new Image();i.src="/log?"+encodeURIComponent(m)+"&"+Math.random()}
+function one(url,cb){var f=document.getElementById("f"),t0=performance.now();
+ f.onload=function(){requestAnimationFrame(function(){requestAnimationFrame(function(){cb(performance.now()-t0)})})};
+ f.src=url+"?"+Math.random()}
+function scroll(cb){var f=document.getElementById("f");f.onload=function(){var w=f.contentWindow,n=0,t0=performance.now();
+ function step(){w.scrollBy(0,120);if(++n<60)requestAnimationFrame(step);else cb(performance.now()-t0)}requestAnimationFrame(step)};f.src="text.html?s"}
+var i=0;
+function next(){if(i>=tests.length*runs){scroll(function(ms){log("scroll60 "+Math.round(ms));log("done")});return}
+ var t=tests[Math.floor(i/runs)],run=i%runs;i++;one(t,function(ms){log("load "+t+" "+run+" "+Math.round(ms));setTimeout(next,500)})}
+window.onload=function(){log("onload");setTimeout(next,3000)};
+</script></body></html>

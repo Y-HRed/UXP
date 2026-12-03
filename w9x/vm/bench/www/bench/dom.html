@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>dom</title>
+<style>.grid{display:flex;flex-wrap:wrap}.card{width:150px;margin:3px;padding:4px;border:1px solid #aab;border-radius:4px;box-shadow:1px 1px 3px #888;font:12px sans-serif}.card b{color:#335}</style></head>
+<body><div class="grid" id="g"></div><script>
+var words="moon night side light browser window system memory render layout table image page text network cache style font glyph paint frame script element document storage season orbit crater shadow signal archive history vintage machine keyboard monitor".split(" "),g=document.getElementById("g"),seed=1;
+function r(n){seed=(seed*16807)%2147483647;return seed%n}
+var html=[];for(var i=0;i<1500;i++){var t=[];for(var j=0;j<8;j++)t.push(words[r(words.length)]);html.push('<div class="card"><b>'+i+'</b> '+t.join(" ")+'</div>')}
+g.innerHTML=html.join("");
+var s=0;for(var k=0;k<200000;k++){s+=Math.sqrt(k)*Math.sin(k)}
+document.title="dom "+Math.round(s);
+</script></body></html>
