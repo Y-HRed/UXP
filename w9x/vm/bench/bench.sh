@@ -28,6 +28,9 @@ waitfor() {   # waitfor <count of "done"> <timeout s>
 }
 mark() { echo "$(date +%s.%N | cut -c1-14) $*" >> $LOG; }
 launch() {
+  # wake the display first: Windows powers the monitor off after a while and
+  # swallows the first key
+  $VM/vm.py keys shift; sleep 5
   $VM/vm.py keys ctrl-esc; sleep 1; $VM/vm.py keys r; sleep 3
   mark "launch $1"
   $VM/vm.py type 'd:\run.bat{ENTER}'
