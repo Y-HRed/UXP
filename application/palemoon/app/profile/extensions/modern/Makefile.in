@@ -2,11 +2,10 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
+# Rebuilt on every "libs" pass; it only takes a moment. Paths are expanded in
+# the recipe, after config.mk has defined FINAL_TARGET.
 THEME_SRC = $(topsrcdir)/application/palemoon/themes/modern
-THEME_XPI = $(FINAL_TARGET)/extensions/modern@darkside.xpi
 
-libs:: $(THEME_XPI)
-
-$(THEME_XPI): $(shell find $(THEME_SRC) -type f)
+libs::
 	$(NSINSTALL) -D $(FINAL_TARGET)/extensions
-	$(PYTHON) $(srcdir)/make_xpi.py $(THEME_SRC) $@
+	$(PYTHON) $(srcdir)/make_xpi.py $(THEME_SRC) $(FINAL_TARGET)/extensions/modern@darkside.xpi
