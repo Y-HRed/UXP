@@ -9,6 +9,7 @@
 #define WINVER 0x0501
 #undef WIN32_LEAN_AND_MEAN
 
+#include <errno.h>
 #include <malloc.h>
 #include <windows.h>
 #include <mmreg.h>
@@ -345,8 +346,12 @@ winmm_init(cubeb ** context, char const * context_name)
   *context = NULL;
 
   /* Don't initialize a context if there are no devices available. */
-  if (waveOutGetNumDevs() == 0) {
-    return CUBEB_ERROR;
+  {
+    UINT devs = waveOutGetNumDevs();
+    ds_audio_log("winmm_init devices=%u", devs);
+    if (devs == 0) {
+      return CUBEB_ERROR;
+    }
   }
 
   ctx = calloc(1, sizeof(*ctx));
@@ -355,17 +360,26 @@ winmm_init(cubeb ** context, char const * context_name)
   ctx->ops = &winmm_ops;
 
   ctx->work = _aligned_malloc(sizeof(*ctx->work), MEMORY_ALLOCATION_ALIGNMENT);
+  if (!ctx->work) {
+    ds_audio_log("winmm_init _aligned_malloc failed");
+  }
   XASSERT(ctx->work);
   InitializeSListHead(ctx->work);
 
-  ctx->event = CreateEvent(NULL, FALSE, FALSE, NULL);
+  ctx->event = CreateEventA(NULL, FALSE, FALSE, NULL);
   if (!ctx->event) {
+    ds_audio_log("winmm_init CreateEvent failed, error %lu", GetLastError());
     winmm_destroy(ctx);
     return CUBEB_ERROR;
   }
 
-  ctx->thread = (HANDLE) _beginthreadex(NULL, 256 * 1024, winmm_buffer_thread, ctx, STACK_SIZE_PARAM_IS_A_RESERVATION, NULL);
+  /* STACK_SIZE_PARAM_IS_A_RESERVATION is NT-only; some 9x setups refuse
+     the thread when it is passed. */
+  ctx->thread = (HANDLE) _beginthreadex(NULL, 256 * 1024, winmm_buffer_thread, ctx,
+                                        (GetVersion() & 0x80000000) ? 0 : STACK_SIZE_PARAM_IS_A_RESERVATION,
+                                        NULL);
   if (!ctx->thread) {
+    ds_audio_log("winmm_init _beginthreadex failed, errno %d, error %lu", errno, GetLastError());
     winmm_destroy(ctx);
     return CUBEB_ERROR;
   }
