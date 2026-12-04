@@ -541,6 +541,9 @@ winmm_stream_init(cubeb * context, cubeb_stream ** stream, char const * stream_n
     ds_audio_log("winmm using 16-bit PCM output");
     /* No float output on this device: open it as 16-bit PCM and convert. */
     wfx.Format.wFormatTag = output_stream_params->channels > 2 ? WAVE_FORMAT_EXTENSIBLE : WAVE_FORMAT_PCM;
+    if (wfx.Format.wFormatTag == WAVE_FORMAT_PCM) {
+      wfx.Format.cbSize = 0;   /* plain PCMWAVEFORMAT; some old drivers check */
+    }
     wfx.SubFormat = KSDATAFORMAT_SUBTYPE_PCM;
     wfx.Format.wBitsPerSample = 16;
     wfx.Samples.wValidBitsPerSample = 16;
@@ -561,7 +564,8 @@ winmm_stream_init(cubeb * context, cubeb_stream ** stream, char const * stream_n
   r = waveOutOpen(&stm->waveout, WAVE_MAPPER, &wfx.Format,
                   (DWORD_PTR) winmm_buffer_callback, (DWORD_PTR) stm,
                   CALLBACK_FUNCTION);
-  ds_audio_log("winmm waveOutOpen -> %u", r);
+  ds_audio_log("winmm waveOutOpen -> %u (rate=%lu ch=%u cbSize=%u)", r,
+               (unsigned long) wfx.Format.nSamplesPerSec, wfx.Format.nChannels, wfx.Format.cbSize);
   if (r != MMSYSERR_NOERROR) {
     winmm_stream_destroy(stm);
     return CUBEB_ERROR;

@@ -16,6 +16,7 @@
 #include "mozilla/Logging.h"
 #include "nsThreadUtils.h"
 #include "CubebUtils.h"
+#include "w9x/DarksideTrace.h"
 #include "nsAutoRef.h"
 #include "prdtoa.h"
 
@@ -214,6 +215,9 @@ cubeb* GetCubebContextUnlocked()
 {
   sMutex.AssertCurrentThreadOwns();
   if (sCubebState != CubebState::Uninitialized) {
+    if (!sCubebContext) {
+      DS_ATRACE("CubebUtils no context, state=%d", (int)sCubebState);
+    }
     // If we have already passed the initialization point (below), just return
     // the current context, which may be null (e.g., after error or shutdown.)
     return sCubebContext;
@@ -227,6 +231,7 @@ cubeb* GetCubebContextUnlocked()
   }
 
   int rv = cubeb_init(&sCubebContext, sBrandName);
+  DS_ATRACE("CubebUtils cubeb_init -> %d", rv);
   NS_WARNING_ASSERTION(rv == CUBEB_OK, "Could not get a cubeb context.");
   sCubebState = (rv == CUBEB_OK) ? CubebState::Initialized : CubebState::Uninitialized;
 

@@ -422,7 +422,7 @@ VideoSink::UpdateRenderedVideoFrames()
   {
     static int sN;
     if (sN++ < 400) {
-      DS_TRACE("VideoSink update clock=%lld queue=%u", (long long)clockTime,
+      DS_TRACE("VideoSink update clock=%ld queue=%u", (long)clockTime,
                (unsigned)VideoQueue().GetSize());
     }
   }
@@ -469,8 +469,8 @@ VideoSink::UpdateRenderedVideoFrames()
   {
     static int sN;
     if (sN++ < 400) {
-      DS_TRACE("VideoSink schedule next=%lld delta_us=%lld", (long long)nextFrameTime,
-               (long long)delta);
+      DS_TRACE("VideoSink schedule next=%ld delta_us=%ld", (long)nextFrameTime,
+               (long)delta);
     }
   }
   RefPtr<VideoSink> self = this;

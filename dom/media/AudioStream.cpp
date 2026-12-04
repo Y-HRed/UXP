@@ -8,6 +8,7 @@
 #include "mozilla/Logging.h"
 #include "prdtoa.h"
 #include "AudioStream.h"
+#include "w9x/DarksideTrace.h"
 #include "VideoUtils.h"
 #include "mozilla/Monitor.h"
 #include "mozilla/Mutex.h"
@@ -335,6 +336,8 @@ AudioStream::Init(uint32_t aNumChannels, uint32_t aRate,
   mAudioClock.Init(aRate);
 
   cubeb* cubebContext = CubebUtils::GetCubebContext();
+  DS_ATRACE("AudioStream::Init channels=%d rate=%d context=%p", aNumChannels, aRate,
+            (void*)cubebContext);
   if (!cubebContext) {
     NS_WARNING("Can't get cubeb context!");
     return NS_ERROR_DOM_MEDIA_CUBEB_INITIALIZATION_ERR;
@@ -357,8 +360,10 @@ AudioStream::OpenCubeb(cubeb* aContext, cubeb_stream_params& aParams,
                         nullptr, nullptr, nullptr, &aParams,
                         latency_frames,
                         DataCallback_S, StateCallback_S, this) == CUBEB_OK) {
+    DS_ATRACE("AudioStream cubeb_stream_init ok (latency_frames=%u)", latency_frames);
     mCubebStream.reset(stream);
   } else {
+    DS_ATRACE("AudioStream cubeb_stream_init FAILED (latency_frames=%u)", latency_frames);
     NS_WARNING(nsPrintfCString("AudioStream::OpenCubeb() %p failed to init cubeb", this).get());
     return NS_ERROR_FAILURE;
   }
@@ -387,6 +392,7 @@ AudioStream::Start()
   MOZ_ASSERT(mState == INITIALIZED);
   mState = STARTED;
   auto r = InvokeCubeb(cubeb_stream_start);
+  DS_ATRACE("AudioStream cubeb_stream_start -> %d", r);
   if (r != CUBEB_OK) {
     mState = ERRORED;
   }
@@ -628,6 +634,7 @@ AudioStream::StateCallback(cubeb_state aState)
   MonitorAutoLock mon(mMonitor);
   MOZ_ASSERT(mState != SHUTDOWN, "No state callback after shutdown");
   LOG("StateCallback, mState=%d cubeb_state=%d", mState, aState);
+  DS_ATRACE("AudioStream state callback cubeb_state=%d", (int)aState);
   if (aState == CUBEB_STATE_DRAINED) {
     mState = DRAINED;
     mDataSource.Drained();
