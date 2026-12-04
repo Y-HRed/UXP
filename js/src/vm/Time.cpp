@@ -160,6 +160,28 @@ PRMJ_Now()
         return int64_t(FileTimeToUnixMicroseconds(ft));
     }
 
+    // Windows 9x: the system clock ticks every 55 ms and every
+    // GetSystemTimeAsFileTime call is a trip into the VMM, so the skew check
+    // below (tuned for NT's 15.6 ms tick) fails all the time and each call
+    // spins in NowCalibrate for up to a tick. Use the performance counter
+    // and compare against the system clock at most twice a second.
+    static const bool sWin9x = (GetVersion() & 0x80000000) != 0;
+    static DWORD sLastSkewCheck = 0;
+    if (sWin9x && calibration.calibrated) {
+        DWORD tick = GetTickCount();
+        if (tick - sLastSkewCheck < 500) {
+            LARGE_INTEGER now;
+            QueryPerformanceCounter(&now);
+            MUTEX_LOCK(&calibration.data_lock);
+            double t = calibration.offset +
+                PRMJ_USEC_PER_SEC * (double(now.QuadPart) - calibration.timer_offset) /
+                calibration.freq;
+            MUTEX_UNLOCK(&calibration.data_lock);
+            return int64_t(t);
+        }
+        sLastSkewCheck = tick;
+    }
+
     bool calibrated = false;
     bool needsCalibration = !calibration.calibrated;
     double cachedOffset = 0.0;
@@ -205,7 +227,8 @@ PRMJ_Now()
         // API), but 15.6 ms seems to be the max possible value. Hardcoding 15.6
         // means we'll recalibrate if the highres and lowres timers diverge by
         // more than 30 ms.
-        static const double KernelTickInMicroseconds = 15625.25;
+        // (55 ms on Windows 9x.)
+        const double KernelTickInMicroseconds = sWin9x ? 55000.0 : 15625.25;
 
         // Check for clock skew.
         double diff = lowresTime - highresTime;
