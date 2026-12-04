@@ -294,3 +294,4 @@ kernel32   LoadLibraryExA              F
 kernel32   CreateIoCompletionPort      F
 kernel32   GetQueuedCompletionStatus   F
 kernel32   PostQueuedCompletionStatus  F
+msvcrt     _beginthreadex              F

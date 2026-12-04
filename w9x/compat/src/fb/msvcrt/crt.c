@@ -8,6 +8,7 @@
 #include <wchar.h>
 #include <errno.h>
 #include <time.h>
+#include "w9xutil.h"
 
 void *w9x__aligned_malloc(size_t size, size_t align)
 {
@@ -293,4 +294,20 @@ int w9x_mbstowcs_s(size_t *conv, wchar_t *dst, size_t size, const char *src, siz
     dst[n] = 0;
     if (conv) *conv = n + 1;
     return 0;
+}
+
+/* msvcrt's _beginthreadex hands its thread-id pointer straight to
+   CreateThread, which on Windows 9x fails with ERROR_INVALID_PARAMETER when
+   that pointer is NULL (libvpx, FFmpeg, libwebp, dav1d and cubeb all pass
+   NULL), and STACK_SIZE_PARAM_IS_A_RESERVATION is NT-only. */
+uintptr_t w9x__beginthreadex(void *sec, unsigned stack, unsigned (__stdcall *fn)(void *),
+                             void *arg, unsigned flags, unsigned *tid)
+{
+    typedef uintptr_t (__cdecl *fn_t)(void *, unsigned, unsigned (__stdcall *)(void *),
+                                      void *, unsigned, unsigned *);
+    static fn_t real;
+    unsigned dummy;
+    if (!real)
+        real = (fn_t)w9xu_real("msvcrt.dll", "_beginthreadex");
+    return real(sec, stack, fn, arg, flags & ~0x00010000u, tid ? tid : &dummy);
 }
