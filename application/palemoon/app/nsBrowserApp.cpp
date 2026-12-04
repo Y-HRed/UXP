@@ -24,6 +24,7 @@
 #include "nsStringGlue.h"
 
 #ifdef DARKSIDE_SPLASH
+#include "darksideProfiler.h"
 #include "darksideSplash.h"
 #endif
 #ifdef XP_WIN
@@ -358,6 +359,7 @@ int main(int argc, char* argv[], char* envp[])
 
 
 #ifdef DARKSIDE_SPLASH
+  DarksideStartProfiler();
   // Before loading xul.dll, which alone takes a while on old machines
   DarksideShowSplash(argc, argv, DS_REMOTE_CLASS);
 #endif

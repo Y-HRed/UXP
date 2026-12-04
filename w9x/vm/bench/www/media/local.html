@@ -21,9 +21,10 @@ log(navigator.userAgent);
 var types = ['video/mp4; codecs="avc1.4d401e, mp4a.40.2"', 'audio/mp4; codecs="mp4a.40.2"',
              'video/webm; codecs="vp8, vorbis"', 'video/webm; codecs="vp9, opus"', 'audio/mpeg'];
 for (var i = 0; i < types.length; i++) log("canPlayType " + types[i] + " -> '" + v.canPlayType(types[i]) + "'");
-var clips = ["tone.mp3", "h264-noaudio.mp4", "h264.mp4", "vp8.webm", "vp9.webm"], n = 0;
+var clips = location.hash == "#mp3" ? ["tone.mp3"] :
+            ["tone.mp3", "h264-noaudio.mp4", "h264.mp4", "vp8.webm", "vp9.webm"], n = 0;
 function stats(tag) {
-  var e = v.error ? " ERROR code " + v.error.code : "";
+  var e = v.error ? " ERROR code " + v.error.code + (v.error.message ? " (" + v.error.message + ")" : "") : "";
   log(tag + " time=" + v.currentTime.toFixed(2) + " decoded=" + v.mozDecodedFrames +
       " presented=" + v.mozPresentedFrames + " painted=" + v.mozPaintedFrames +
       " dropped=" + (v.mozDecodedFrames - v.mozPresentedFrames) + e);
