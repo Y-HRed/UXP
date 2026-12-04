@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include "cubeb/cubeb.h"
 #include "cubeb-internal.h"
+#include "cubeb_w9xlog.h"
 
 #define NELEMS(x) ((int) (sizeof(x) / sizeof(x[0])))
 
@@ -155,7 +156,9 @@ cubeb_init(cubeb ** context, char const * context_name)
   }
 
   for (i = 0; i < NELEMS(init); ++i) {
-    if (init[i](context, context_name) == CUBEB_OK) {
+    int ok = init[i](context, context_name) == CUBEB_OK;
+    ds_audio_log("cubeb_init backend %d -> %s", (int) i, ok ? "ok" : "failed");
+    if (ok) {
       /* Assert that the minimal API is implemented. */
 #define OK(fn) assert((* context)->ops->fn)
       OK(get_backend_id);

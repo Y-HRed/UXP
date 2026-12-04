@@ -19,6 +19,7 @@
 #include <math.h>
 #include "cubeb/cubeb.h"
 #include "cubeb-internal.h"
+#include "cubeb_w9xlog.h"
 
 /* This is missing from the MinGW headers. Use a safe fallback. */
 #if !defined(MEMORY_ALLOCATION_ALIGNMENT)
@@ -188,6 +189,12 @@ winmm_refill_stream(cubeb_stream * stm)
   /* It is assumed that the caller is holding this lock.  It must be dropped
      during the callback to avoid deadlocks. */
   LeaveCriticalSection(&stm->lock);
+  {
+    static int n;
+    if (n++ < 12 || n % 200 == 0) {
+      ds_audio_log("winmm refill #%d wanted=%ld free=%d", n, wanted, stm->free_buffers);
+    }
+  }
   got = stm->data_callback(stm, stm->user_ptr, NULL,
                            stm->float_to_s16 ? (void *) stm->convert_buffer : hdr->lpData,
                            wanted);
@@ -523,8 +530,15 @@ winmm_stream_init(cubeb * context, cubeb_stream ** stream, char const * stream_n
 
   stm->soft_volume = -1.0;
 
+  ds_audio_log("winmm stream_init rate=%u ch=%u fmt=%d latency_ms=%u bufsz=%u",
+               (unsigned) output_stream_params->rate, (unsigned) output_stream_params->channels,
+               (int) output_stream_params->format, (unsigned) latency_ms, (unsigned) bufsz);
+  /* On Windows 9x always use 16-bit PCM: VxD drivers have no float format,
+     and the WDM mixer can accept a float stream and then never play it. */
   if (output_stream_params->format == CUBEB_SAMPLE_FLOAT32LE &&
-      waveOutOpen(NULL, WAVE_MAPPER, &wfx.Format, 0, 0, WAVE_FORMAT_QUERY) != MMSYSERR_NOERROR) {
+      ((GetVersion() & 0x80000000) ||
+       waveOutOpen(NULL, WAVE_MAPPER, &wfx.Format, 0, 0, WAVE_FORMAT_QUERY) != MMSYSERR_NOERROR)) {
+    ds_audio_log("winmm using 16-bit PCM output");
     /* No float output on this device: open it as 16-bit PCM and convert. */
     wfx.Format.wFormatTag = output_stream_params->channels > 2 ? WAVE_FORMAT_EXTENSIBLE : WAVE_FORMAT_PCM;
     wfx.SubFormat = KSDATAFORMAT_SUBTYPE_PCM;
@@ -543,9 +557,11 @@ winmm_stream_init(cubeb * context, cubeb_stream ** stream, char const * stream_n
 
   /* winmm_buffer_callback will be called during waveOutOpen, so all
      other initialization must be complete before calling it. */
+  ds_audio_log("winmm waveOutOpen tag=%u bits=%u ...", wfx.Format.wFormatTag, wfx.Format.wBitsPerSample);
   r = waveOutOpen(&stm->waveout, WAVE_MAPPER, &wfx.Format,
                   (DWORD_PTR) winmm_buffer_callback, (DWORD_PTR) stm,
                   CALLBACK_FUNCTION);
+  ds_audio_log("winmm waveOutOpen -> %u", r);
   if (r != MMSYSERR_NOERROR) {
     winmm_stream_destroy(stm);
     return CUBEB_ERROR;
@@ -576,6 +592,7 @@ winmm_stream_init(cubeb * context, cubeb_stream ** stream, char const * stream_n
   }
 
   /* bytes per frame as the device counts them (position is in device bytes) */
+  ds_audio_log("winmm stream_init done");
   stm->frame_size = stm->float_to_s16 ? stm->params.channels * sizeof(short)
                                       : bytes_per_frame(stm->params);
   stm->prev_pos_lo_dword = 0;
@@ -704,6 +721,7 @@ winmm_stream_start(cubeb_stream * stm)
   EnterCriticalSection(&stm->lock);
   r = waveOutRestart(stm->waveout);
   LeaveCriticalSection(&stm->lock);
+  ds_audio_log("winmm stream_start waveOutRestart -> %u", r);
 
   if (r != MMSYSERR_NOERROR) {
     return CUBEB_ERROR;
@@ -794,6 +812,13 @@ winmm_stream_get_position(cubeb_stream * stm, uint64_t * position)
   /* See the long comment above for why not just use TIME_SAMPLES here. */
   time.wType = TIME_BYTES;
   r = waveOutGetPosition(stm->waveout, &time, sizeof(time));
+  {
+    static int n;
+    if (n++ < 12 || n % 200 == 0) {
+      ds_audio_log("winmm get_position #%d r=%u type=%u bytes=%lu", n, r, time.wType,
+                   (unsigned long) time.u.cb);
+    }
+  }
 
   if (r != MMSYSERR_NOERROR || time.wType != TIME_BYTES) {
     LeaveCriticalSection(&stm->lock);
