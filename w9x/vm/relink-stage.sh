@@ -14,6 +14,7 @@ rm -rf /home/claude/stage/x; mkdir -p $S
 cp -rL /home/claude/src/obj-mingw/dist/bin/. $S/
 cd $S
 for f in *.dll *.exe; do i686-w64-mingw32-strip -s "$f"; done
+python3 /home/claude/src/uxp/w9x/tools/rebase.py $S > /dev/null  # fixed DLL bases (see rebase.py)
 cp /home/claude/mevm/cd/t1/UNICOWS.DLL $S/unicows.dll
 printf '@echo off\r\nset W9XCOMPAT_LOG=1\r\nset W9XCOMPAT_STDIO=C:\\NMOUT.TXT\r\nif not exist C:\\NMPROF\\NUL md C:\\NMPROF\r\nif exist D:\\TESTDB\\CERT8.DB if not exist C:\\NMPROF\\CERT8.DB copy D:\\TESTDB\\*.* C:\\NMPROF > NUL\r\ncopy D:\\USER.JS C:\\NMPROF\\USER.JS > NUL\r\nD:\r\ncd \\NM\r\nset APP=palemoon.exe\r\nif exist darkside.exe set APP=darkside.exe\r\nif exist w9xcompat.log del w9xcompat.log\r\nstart %%APP%% -no-remote -profile C:\\NMPROF\r\n' > /home/claude/stage/x/RUN.BAT
 cat > /home/claude/stage/x/USER.JS <<'JS'
