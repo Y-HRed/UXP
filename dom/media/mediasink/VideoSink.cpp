@@ -6,6 +6,7 @@
 #include "MediaStreamGraph.h"
 #include "MediaQueue.h"
 #include "VideoSink.h"
+#include "../w9x/DarksideTrace.h"
 #include "MediaPrefs.h"
 #include "nsPrintfCString.h"
 
@@ -306,6 +307,13 @@ VideoSink::Redraw(const VideoInfo& aInfo)
 void
 VideoSink::TryUpdateRenderedVideoFrames()
 {
+  {
+    static int sN;
+    if (sN++ < 400) {
+      DS_TRACE("VideoSink try: scheduled=%d queue=%u", mUpdateScheduler.IsScheduled(),
+               (unsigned)VideoQueue().GetSize());
+    }
+  }
   AssertOwnerThread();
   if (!mUpdateScheduler.IsScheduled() && VideoQueue().GetSize() >= 1 &&
       mAudioSink->IsPlaying()) {
@@ -316,6 +324,7 @@ VideoSink::TryUpdateRenderedVideoFrames()
 void
 VideoSink::UpdateRenderedVideoFramesByTimer()
 {
+  DS_TRACE("VideoSink timer fired");
   AssertOwnerThread();
   mUpdateScheduler.CompleteRequest();
   UpdateRenderedVideoFrames();
@@ -410,6 +419,13 @@ VideoSink::UpdateRenderedVideoFrames()
   const int64_t clockTime = mAudioSink->GetPosition(&nowTime);
   NS_ASSERTION(clockTime >= 0, "Should have positive clock time.");
 
+  {
+    static int sN;
+    if (sN++ < 400) {
+      DS_TRACE("VideoSink update clock=%lld queue=%u", (long long)clockTime,
+               (unsigned)VideoQueue().GetSize());
+    }
+  }
   // Skip frames up to the playback position.
   int64_t lastFrameEndTime = 0;
   while (VideoQueue().GetSize() > mMinVideoQueueSize &&
@@ -450,6 +466,13 @@ VideoSink::UpdateRenderedVideoFrames()
   TimeStamp target = nowTime + TimeDuration::FromMicroseconds(
      delta / mAudioSink->GetPlaybackParams().mPlaybackRate);
 
+  {
+    static int sN;
+    if (sN++ < 400) {
+      DS_TRACE("VideoSink schedule next=%lld delta_us=%lld", (long long)nextFrameTime,
+               (long long)delta);
+    }
+  }
   RefPtr<VideoSink> self = this;
   mUpdateScheduler.Ensure(target, [self] () {
     self->UpdateRenderedVideoFramesByTimer();

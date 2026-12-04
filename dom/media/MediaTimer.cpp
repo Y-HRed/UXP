@@ -4,6 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 #include "MediaTimer.h"
+#include "w9x/DarksideTrace.h"
 
 #include <math.h>
 
@@ -120,6 +121,9 @@ MediaTimer::UpdateLocked()
 
   // Resolve all the promises whose time is up.
   TimeStamp now = TimeStamp::Now();
+  DS_TRACE("MediaTimer update entries=%u top-now=%.3f ms armed=%d", (unsigned)mEntries.size(),
+           mEntries.empty() ? 0.0 : (mEntries.top().mTimeStamp - now).ToMilliseconds(),
+           TimerIsArmed());
   while (!mEntries.empty() && mEntries.top().mTimeStamp <= now) {
     mEntries.top().mPromise->Resolve(true, __func__);
     DebugOnly<TimeStamp> poppedTimeStamp = mEntries.top().mTimeStamp;
@@ -158,6 +162,7 @@ MediaTimer::TimerFired()
 {
   MonitorAutoLock mon(mMonitor);
   MOZ_ASSERT(OnMediaTimerThread());
+  DS_TRACE("MediaTimer fired");
   mCurrentTimerTarget = TimeStamp();
   UpdateLocked();
 }
@@ -171,6 +176,7 @@ MediaTimer::ArmTimer(const TimeStamp& aTarget, const TimeStamp& aNow)
   // XPCOM timer resolution is in milliseconds. It's important to never resolve
   // a timer when mTarget might compare < now (even if very close), so round up.
   unsigned long delay = std::ceil((aTarget - aNow).ToMilliseconds());
+  DS_TRACE("MediaTimer arm delay=%lu (%.3f ms)", delay, (aTarget - aNow).ToMilliseconds());
   TIMER_LOG("MediaTimer::ArmTimer delay=%lu", delay);
   mCurrentTimerTarget = aTarget;
   nsresult rv = mTimer->InitWithNamedFuncCallback(&TimerCallback, this, delay,
