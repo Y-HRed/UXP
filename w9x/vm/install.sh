@@ -6,6 +6,6 @@ exec qemu-system-i386 -M pc -cpu pentium3,+sse2,-apic -m 256 -smp 1 \
   -drive file=me-pci.img,format=raw,if=ide,index=0 \
   -drive file=xfer.img,format=raw,if=ide,index=1 \
   -cdrom winme.iso -boot order=${BOOT:-dc} \
-  -audiodev none,id=snd0 -device ES1370,audiodev=snd0 \
+  -audiodev none,id=snd0 -device ${SOUNDDEV:-ES1370},audiodev=snd0 \
   -vga cirrus -nic user,model=pcnet -rtc base=localtime \
   -monitor unix:mon.sock,server,nowait -display none

@@ -113,6 +113,11 @@ struct cubeb_stream {
   size_t frame_size;
   DWORD prev_pos_lo_dword;
   DWORD pos_hi_dword;
+  /* Windows 9x drivers (and many old NT ones) take no IEEE float output.
+     Then the device gets 16-bit PCM and float data from the callback is
+     converted in convert_buffer. */
+  int float_to_s16;
+  float * convert_buffer;
 };
 
 static size_t
@@ -183,7 +188,9 @@ winmm_refill_stream(cubeb_stream * stm)
   /* It is assumed that the caller is holding this lock.  It must be dropped
      during the callback to avoid deadlocks. */
   LeaveCriticalSection(&stm->lock);
-  got = stm->data_callback(stm, stm->user_ptr, NULL, hdr->lpData, wanted);
+  got = stm->data_callback(stm, stm->user_ptr, NULL,
+                           stm->float_to_s16 ? (void *) stm->convert_buffer : hdr->lpData,
+                           wanted);
   EnterCriticalSection(&stm->lock);
   if (got < 0) {
     LeaveCriticalSection(&stm->lock);
@@ -200,7 +207,17 @@ winmm_refill_stream(cubeb_stream * stm)
   hdr->dwBufferLength = got * bytes_per_frame(stm->params);
   XASSERT(hdr->dwBufferLength <= stm->buffer_size);
 
-  if (stm->soft_volume != -1.0) {
+  if (stm->float_to_s16) {
+    float * in = stm->convert_buffer;
+    short * outp = (short *) hdr->lpData;
+    float vol = stm->soft_volume != -1.0 ? stm->soft_volume : 1.0f;
+    uint32_t i;
+    for (i = 0; i < got * stm->params.channels; i++) {
+      float v = in[i] * vol * 32768.0f;
+      outp[i] = v >= 32767.0f ? 32767 : v <= -32768.0f ? -32768 : (short) v;
+    }
+    hdr->dwBufferLength = got * stm->params.channels * sizeof(short);
+  } else if (stm->soft_volume != -1.0) {
     if (stm->params.format == CUBEB_SAMPLE_FLOAT32NE) {
       float * b = (float *) hdr->lpData;
       uint32_t i;
@@ -281,6 +298,12 @@ calculate_minimum_latency(void)
 {
   OSVERSIONINFOEX osvi;
   DWORDLONG mask;
+
+  /* Windows 9x: mmsystem runs the wave callbacks through a 16-bit thunk and
+     slow machines get scheduled late; give it a deeper queue. */
+  if (GetVersion() & 0x80000000) {
+    return 250;
+  }
 
   /* Running under Terminal Services results in underruns with low latency. */
   if (GetSystemMetrics(SM_REMOTESESSION) == TRUE) {
@@ -500,6 +523,24 @@ winmm_stream_init(cubeb * context, cubeb_stream ** stream, char const * stream_n
 
   stm->soft_volume = -1.0;
 
+  if (output_stream_params->format == CUBEB_SAMPLE_FLOAT32LE &&
+      waveOutOpen(NULL, WAVE_MAPPER, &wfx.Format, 0, 0, WAVE_FORMAT_QUERY) != MMSYSERR_NOERROR) {
+    /* No float output on this device: open it as 16-bit PCM and convert. */
+    wfx.Format.wFormatTag = output_stream_params->channels > 2 ? WAVE_FORMAT_EXTENSIBLE : WAVE_FORMAT_PCM;
+    wfx.SubFormat = KSDATAFORMAT_SUBTYPE_PCM;
+    wfx.Format.wBitsPerSample = 16;
+    wfx.Samples.wValidBitsPerSample = 16;
+    wfx.Format.nBlockAlign = (wfx.Format.wBitsPerSample * wfx.Format.nChannels) / 8;
+    wfx.Format.nAvgBytesPerSec = wfx.Format.nSamplesPerSec * wfx.Format.nBlockAlign;
+    stm->float_to_s16 = 1;
+    /* one buffer's worth of float frames for the data callback */
+    stm->convert_buffer = calloc(1, bufsz);
+    if (!stm->convert_buffer) {
+      winmm_stream_destroy(stm);
+      return CUBEB_ERROR;
+    }
+  }
+
   /* winmm_buffer_callback will be called during waveOutOpen, so all
      other initialization must be complete before calling it. */
   r = waveOutOpen(&stm->waveout, WAVE_MAPPER, &wfx.Format,
@@ -534,7 +575,9 @@ winmm_stream_init(cubeb * context, cubeb_stream ** stream, char const * stream_n
     winmm_refill_stream(stm);
   }
 
-  stm->frame_size = bytes_per_frame(stm->params);
+  /* bytes per frame as the device counts them (position is in device bytes) */
+  stm->frame_size = stm->float_to_s16 ? stm->params.channels * sizeof(short)
+                                      : bytes_per_frame(stm->params);
   stm->prev_pos_lo_dword = 0;
   stm->pos_hi_dword = 0;
 
@@ -600,6 +643,7 @@ winmm_stream_destroy(cubeb_stream * stm)
   for (i = 0; i < NBUFS; ++i) {
     free(stm->buffers[i].lpData);
   }
+  free(stm->convert_buffer);
 
   EnterCriticalSection(&stm->context->lock);
   XASSERT(stm->context->active_streams >= 1);
