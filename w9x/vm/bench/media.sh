@@ -23,6 +23,6 @@ $VM/vm.py keys ctrl-esc; sleep 1; $VM/vm.py keys r; sleep 3
 $VM/vm.py type 'd:\run.bat{ENTER}'
 s=0; i=0
 while ! grep -q " done$" $LOG && [ $s -lt 2400 ]; do
-  sleep 30; s=$((s+30)); i=$((i+1)); $VM/vm.py shot media-$i >/dev/null
+  sleep 15; s=$((s+15)); i=$((i+1)); $VM/vm.py shot media-$i >/dev/null
 done
 $VM/vm.py shot media-end >/dev/null
