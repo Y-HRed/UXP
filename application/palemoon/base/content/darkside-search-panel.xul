@@ -8,6 +8,7 @@
 
 <?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
 <?xml-stylesheet href="chrome://browser/skin/browser.css" type="text/css"?>
+<?xml-stylesheet href="chrome://browser/skin/suite/search-panel.css" type="text/css"?>
 
 <!DOCTYPE page SYSTEM "chrome://browser/locale/darkside.dtd">
 
@@ -45,6 +46,11 @@
           }
         }
       },
+      // like Netscape 7, Search is greyed out until there is text
+      updateButton: function() {
+        document.getElementById("search-go").disabled =
+          !document.getElementById("search-text").value.trim();
+      },
       search: function() {
         let text = document.getElementById("search-text").value.trim();
         let name = document.getElementById("engine-list").value;
@@ -68,8 +74,9 @@
   <vbox id="search-panel-box" flex="1">
     <hbox align="center">
       <textbox id="search-text" flex="1"
+               oninput="SearchPanel.updateButton();"
                onkeypress="if (event.keyCode == event.DOM_VK_RETURN) SearchPanel.search();"/>
-      <button id="search-go" label="&searchPanel.button;"
+      <button id="search-go" label="&searchPanel.button;" disabled="true"
               oncommand="SearchPanel.search();"/>
     </hbox>
     <hbox align="center">

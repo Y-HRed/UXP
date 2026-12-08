@@ -389,7 +389,7 @@ def branding(dest):
 
     # throbber for the browser UI (tab and toolbar), and the splash
     os.makedirs(j("content", "throbber"), exist_ok=True)
-    for s in (16, 32):
+    for s in (16, 32, 36):
         fr = throbber(s)
         fr[0].save(j("content", "throbber", f"throbber{s}.png"), save_all=True,
                    append_images=fr[1:], duration=70, loop=0)       # APNG

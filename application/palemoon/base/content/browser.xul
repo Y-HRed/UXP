@@ -895,7 +895,7 @@
       </sidebarheader>
       <vbox id="sidebar-panels-top"/>
       <browser id="sidebar" flex="1" autoscroll="false" disablehistory="true"
-                style="min-width: 14em; width: 14em; max-width: 36em;"/>
+                style="min-width: 10em; width: 161px; max-width: 36em;"/>
       <vbox id="sidebar-panels-bottom"/>
     </vbox>
 

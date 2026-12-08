@@ -209,7 +209,6 @@ var DarksideSidebar = {
       header.setAttribute("panel", id);
       let leftBox = document.createElement("hbox");
       leftBox.className = "sidebar-tab-left-box";
-      leftBox.setAttribute("flex", "1");
       let left = document.createElement("box");
       left.className = "sidebar-tab-left";
       leftBox.appendChild(left);
@@ -217,12 +216,12 @@ var DarksideSidebar = {
       label.className = "sidebar-tab-text";
       label.setAttribute("value", broadcaster.getAttribute("sidebartitle") ||
                                   broadcaster.getAttribute("label"));
-      label.setAttribute("flex", "1");
       label.setAttribute("crop", "end");
       leftBox.appendChild(label);
       header.appendChild(leftBox);
       let rightBox = document.createElement("vbox");
       rightBox.className = "sidebar-tab-right-box";
+      rightBox.setAttribute("flex", "1");
       let rightTop = document.createElement("hbox");
       rightTop.className = "sidebar-tab-right-top-box";
       let rightImg = document.createElement("image");
