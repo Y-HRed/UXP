@@ -291,7 +291,24 @@ InitXPCOMGlue(const char *argv0, nsIFile **xreDirectory)
   }
 
   // We do this because of data in bug 771745
+#ifdef XP_WIN
+  // Not on Windows 9x: the preload reads every byte of every DLL (over
+  // 100 MB) before loading them, while 9x pages our 4 KB-aligned DLLs in
+  // from the file as needed (w9x/tools/align4k.py). DARKSIDE_PRELOAD=0/1
+  // overrides, for measuring.
+  {
+    char pre[4];
+    bool preload = !(GetVersion() & 0x80000000);
+    if (GetEnvironmentVariableA("DARKSIDE_PRELOAD", pre, sizeof(pre)) == 1) {
+      preload = pre[0] == '1';
+    }
+    if (preload) {
+      XPCOMGlueEnablePreload();
+    }
+  }
+#else
   XPCOMGlueEnablePreload();
+#endif
 
   rv = XPCOMGlueStartup(exePath);
   if (NS_FAILED(rv)) {
