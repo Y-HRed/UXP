@@ -498,6 +498,7 @@ private:
     nsCString      mCompatFirefox;
     bool           mCompatFirefoxEnabled;
     nsCString      mCompatFirefoxVersion;
+    bool           mCompatPaleMoonEnabled;
     bool           mCompatPlatformEnabled;
     nsCString      mCompatPlatformVersion;
     bool           mCompatAppEnabled;

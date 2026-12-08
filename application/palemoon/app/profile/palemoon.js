@@ -235,10 +235,16 @@ pref("keyword.enabled", true);
 pref("general.useragent.locale", "@AB_CD@");
 pref("general.skins.selectedSkin", "classic/1.0");
 
-// Native UA mode by default for unbranded
-pref("general.useragent.compatMode", 0);
-pref("general.useragent.compatMode.gecko", false);
-pref("general.useragent.compatMode.firefox", false);
+// Darkside: Gecko, Firefox and Pale Moon compatibility tokens, like Pale
+// Moon's own default user agent, so sites that sniff for them work:
+//   Mozilla/5.0 (Win 9x 4.90; rv:128.0) Gecko/20100101 Goanna/6.7
+//   Firefox/128.0 PaleMoon/35.0.0 Darkside/35.0.0
+// (Preferences > Advanced > User agent mode; 2 = Firefox compatibility,
+// which turns on the .gecko and .firefox prefs)
+pref("general.useragent.compatMode", 2);
+pref("general.useragent.compatMode.gecko", true);
+pref("general.useragent.compatMode.firefox", true);
+pref("general.useragent.compatMode.palemoon", true);
 
 pref("general.smoothScroll", true);
 #ifdef UNIX_BUT_NOT_MAC

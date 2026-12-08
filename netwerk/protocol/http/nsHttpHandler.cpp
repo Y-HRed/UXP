@@ -175,6 +175,7 @@ nsHttpHandler::nsHttpHandler()
     , mAppBuildID("20200101")
     , mCompatFirefoxEnabled(false)
     , mCompatFirefoxVersion("68.9")
+    , mCompatPaleMoonEnabled(false)
     , mCompatPlatformEnabled(false)
     , mCompatPlatformVersion("6.6")
     , mCompatAppEnabled(false)
@@ -722,6 +723,7 @@ nsHttpHandler::BuildUserAgent()
                            mAppVersion.Length() +
                            mCompatFirefox.Length() +
                            mCompatGecko.Length() +
+                           (mCompatPaleMoonEnabled ? 10 + mAppVersion.Length() : 0) +
                            mCompatDevice.Length() +
                            mDeviceModelId.Length() +
                            14);
@@ -772,6 +774,12 @@ nsHttpHandler::BuildUserAgent()
         // Provide "Firefox/x.y" (compatibility) app token
         mUserAgent += ' ';
         mUserAgent += mCompatFirefox;
+    }
+    if (!isFirefox && mCompatPaleMoonEnabled &&
+        !mAppName.EqualsLiteral("PaleMoon")) {
+        // Provide "PaleMoon/x.y" (compatibility) token
+        mUserAgent.AppendLiteral(" PaleMoon/");
+        mUserAgent += mAppVersion;
     }
     if (!isFirefox) {
         // App portion
@@ -829,9 +837,16 @@ nsHttpHandler::InitUserAgentComponents()
           ? WNT_BASE "; WOW64"
           : WNT_BASE;
 #endif
-        char *buf = PR_smprintf(format,
-                                info.dwMajorVersion,
-                                info.dwMinorVersion);
+        char *buf;
+        if (info.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS) {
+            // Windows 95/98/Me: the tokens Mozilla browsers used there
+            buf = PR_smprintf("%s", info.dwMinorVersion >= 90 ? "Win 9x 4.90" :
+                                    info.dwMinorVersion >= 10 ? "Win98" : "Win95");
+        } else {
+            buf = PR_smprintf(format,
+                              info.dwMajorVersion,
+                              info.dwMinorVersion);
+        }
         if (buf) {
             mOscpu = buf;
             PR_smprintf_free(buf);
@@ -1067,6 +1082,12 @@ nsHttpHandler::PrefsChanged(nsIPrefBranch *prefs, const char *pref)
     // general.useragent.compatMode.version
     // This is the version number used in rv: for Gecko compatibility
     // and in the Firefox/nn.nn slice when compatMode.firefox is enabled.
+    if (PREF_CHANGED(UA_PREF("compatMode.palemoon"))) {
+        rv = prefs->GetBoolPref(UA_PREF("compatMode.palemoon"), &cVar);
+        mCompatPaleMoonEnabled = (NS_SUCCEEDED(rv) && cVar);
+        mUserAgentIsDirty = true;
+    }
+
     if (PREF_CHANGED(UA_PREF("compatMode.version"))) {
         prefs->GetCharPref(UA_PREF("compatMode.version"),
                            getter_Copies(mCompatFirefoxVersion));
