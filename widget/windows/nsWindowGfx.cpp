@@ -107,6 +107,15 @@ nsIntRegion nsWindow::GetRegionToPaint(bool aForceFullRepaint,
     return nsIntRegion(WinUtils::ToIntRect(paintRect));
   }
 
+  // Windows 9x: GetRandomRgn returns the region in window coordinates, not
+  // screen coordinates as on NT, so the offset below would move it by the
+  // window's position on screen and the area that really needs painting
+  // (under a menu that just closed, or uncovered by moving a window) would
+  // stay stale. The bounding rectangle of the update region is enough there.
+  if (::GetVersion() & 0x80000000) {
+    return nsIntRegion(WinUtils::ToIntRect(ps.rcPaint));
+  }
+
   HRGN paintRgn = ::CreateRectRgn(0, 0, 0, 0);
   if (paintRgn != nullptr) {
     int result = GetRandomRgn(aDC, paintRgn, SYSRGN);
