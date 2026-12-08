@@ -35,6 +35,9 @@
 <!ENTITY  jsOptionsWasm.accesskey     "y">
 
 <!ENTITY  video.label                 "Video">
+<!-- Darkside: skips H.264 deblocking; about twice as fast to decode, slightly blockier -->
+<!ENTITY  videoFastDecode.label       "Faster video decoding for slow computers (slightly lower quality)">
+<!ENTITY  videoFastDecode.accesskey   "F">
 <!ENTITY  videoMSE.label              "Enable Media Source Extensions (MSE)">
 <!ENTITY  videoMSE.accesskey          "M">
 <!ENTITY  videoMSEMP4.label           "Enable MSE for MP4 video">

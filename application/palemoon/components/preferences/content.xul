@@ -48,6 +48,7 @@
       <preference id="media.ogg.enabled"               name="media.ogg.enabled"               type="bool"/>
       <preference id="media.opus.enabled"              name="media.opus.enabled"              type="bool"/>
       <preference id="media.webm.enabled"              name="media.webm.enabled"              type="bool"/>
+      <preference id="media.ffmpeg.skip_loop_filter"   name="media.ffmpeg.skip_loop_filter"   type="bool"/>
 
     </preferences>
     
@@ -184,6 +185,8 @@
                  label="&videoMSEMP4.label;" accesskey="&videoMSEMP4.accesskey;"/>
        <checkbox class="indent" id="videoMSEWebM" preference="media.mediasource.webm.enabled"
                  label="&videoMSEWebM.label;" accesskey="&videoMSEWebM.accesskey;"/>
+       <checkbox id="videoFastDecode" preference="media.ffmpeg.skip_loop_filter"
+                 label="&videoFastDecode.label;" accesskey="&videoFastDecode.accesskey;"/>
      </groupbox>
 
     <!-- Media formats -->
