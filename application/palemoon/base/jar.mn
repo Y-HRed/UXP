@@ -54,6 +54,8 @@ browser.jar:
   content/browser/tabbrowser.css                (content/tabbrowser.css)
 * content/browser/tabbrowser.xml                (content/tabbrowser.xml)
   content/browser/urlbarBindings.xml            (content/urlbarBindings.xml)
+  content/browser/grippy.xml                    (content/grippy.xml)
+  content/browser/darkside-search-panel.xul     (content/darkside-search-panel.xul)
 * content/browser/utilityOverlay.js             (content/utilityOverlay.js)
   content/browser/web-panels.js                 (content/web-panels.js)
 * content/browser/web-panels.xul                (content/web-panels.xul)

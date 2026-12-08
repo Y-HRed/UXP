@@ -1304,7 +1304,7 @@ BrowserGlue.prototype = {
   },
 
   _migrateUI: function() {
-    const UI_VERSION = 26;
+    const UI_VERSION = 27;
     const BROWSER_DOCURL = "chrome://browser/content/browser.xul#";
     let currentUIVersion = 0;
     try {
@@ -1587,6 +1587,24 @@ BrowserGlue.prototype = {
       }
     }
     
+    if (currentUIVersion < 27) {
+      // Darkside: Netscape 7 layout. Drop customized toolbar sets so the new
+      // default navigation, personal, tab and status bars apply, and show the
+      // tab bar and status bar.
+      let currentsetResource = this._rdf.GetResource("currentset");
+      let collapsedResource = this._rdf.GetResource("collapsed");
+      for (let id of ["nav-bar", "PersonalToolbar", "TabsToolbar", "addon-bar"]) {
+        let toolbarResource = this._rdf.GetResource(BROWSER_DOCURL + id);
+        if (this._getPersist(toolbarResource, currentsetResource)) {
+          this._setPersist(toolbarResource, currentsetResource, null);
+        }
+        if (id != "PersonalToolbar" &&
+            this._getPersist(toolbarResource, collapsedResource) == "true") {
+          this._setPersist(toolbarResource, collapsedResource, "false");
+        }
+      }
+    }
+
     // Clear out dirty storage
     if (this._dirty) {
       this._dataSource.QueryInterface(Ci.nsIRDFRemoteDataSource).Flush();

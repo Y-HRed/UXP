@@ -1,0 +1,766 @@
+/* ***** BEGIN LICENSE BLOCK *****
+ * Version: NPL 1.1/GPL 2.0/LGPL 2.1
+ *
+ * The contents of this file are subject to the Netscape Public License
+ * Version 1.1 (the "License"); you may not use this file except in
+ * compliance with the License. You may obtain a copy of the License at
+ * http://www.mozilla.org/NPL/
+ *
+ * Software distributed under the License is distributed on an "AS IS" basis,
+ * WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License
+ * for the specific language governing rights and limitations under the
+ * License.
+ *
+ * The Original Code is mozilla.org code.
+ *
+ * The Initial Developer of the Original Code is
+ * Netscape Communications Corporation.
+ * Portions created by the Initial Developer are Copyright (C) 1998-2003
+ * the Initial Developer. All Rights Reserved.
+ *
+ * Contributor(s):
+ *   Joe Hewitt <hewitt@netscape.com>
+ *   Darkside contributors (adaptation to the UXP browser window)
+ *
+ * Alternatively, the contents of this file may be used under the terms of
+ * either the GNU General Public License Version 2 or later (the "GPL"), or
+ * the GNU Lesser General Public License Version 2.1 or later (the "LGPL"),
+ * in which case the provisions of the GPL or the LGPL are applicable instead
+ * of those above.
+ *
+ * ***** END LICENSE BLOCK ***** */
+
+/* ===== suite.css ======================================================
+   == The Darkside internet suite browser window in the Modern theme.
+   == Loaded by browser.xul after the theme's browser.css. Rules and
+   == images come from the Mozilla 1.4 Modern theme (themes/modern/
+   == navigator, communicator and global), so the window looks like the
+   == Mozilla Suite / Netscape 7 Navigator.
+   ====================================================================== */
+
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+/* ::::: toolbox ::::: */
+
+#navigator-toolbox {
+  border-bottom: none;
+}
+
+#navigator-toolbox > toolbar:not(:-moz-lwtheme) {
+  border-right: none !important;
+}
+
+/* ::::: grippies ::::: */
+
+/* The grippy is anonymous content of the toolbar (grippy.xml), so it is
+   matched by its grippyfor attribute (the toolbar's id) rather than with
+   a child selector. */
+toolbargrippy.toolbar-grippy {
+  min-height: 0;
+}
+
+toolbargrippy.toolbar-grippy:not([tbgrippy-collapsed="true"]) {
+  -moz-box-direction: normal;
+  -moz-box-pack: end;
+}
+
+toolbargrippy[grippyfor="toolbar-menubar"] {
+  border-top: 1px solid #EBF4FF;
+  border-right: 1px solid #B9BFC7;
+  border-bottom: 1px solid #B9BFC7;
+  border-left: 1px solid #F4FAFF;
+  background-color: #DDE3EB;
+  list-style-image: url("chrome://global/skin/toolbar/mbgrip-arrow.gif");
+}
+
+toolbargrippy[grippyfor="toolbar-menubar"]:hover:active {
+  border-color: #67737E;
+  background-color: #9DA9B6;
+  list-style-image: url("chrome://global/skin/toolbar/tbgrip-arrow-act.gif");
+}
+
+#toolbar-menubar:not(:-moz-lwtheme) {
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+/* the tall grippy of the primary (navigation) toolbar */
+toolbargrippy[grippyfor="nav-bar"] {
+  border: none;
+  width: 13px;
+  background: url("chrome://browser/skin/suite/prtb-grip-top.gif") no-repeat left top,
+              url("chrome://browser/skin/suite/prtb-grip-mid.gif") repeat-y left top;
+  list-style-image: url("chrome://browser/skin/suite/prtb-grip-btm.gif");
+}
+
+toolbargrippy[grippyfor="nav-bar"] > .toolbargrippy-arrow {
+  margin: 0;
+  width: 13px;
+  height: 10px;
+}
+
+toolbargrippy[grippyfor="nav-bar"]:hover:active {
+  border: none;
+  background: url("chrome://browser/skin/suite/prtb-grip-top-act.gif") no-repeat left top,
+              url("chrome://browser/skin/suite/prtb-grip-mid-act.gif") repeat-y left top;
+  list-style-image: url("chrome://browser/skin/suite/prtb-grip-btm-act.gif");
+}
+
+/* collapsed toolbars sit as tabs in the tray at the bottom of the toolbox */
+#collapsed-tray-holder {
+  border-top: 1px solid #EEF0F3;
+  border-bottom: 1px solid #86929E;
+}
+
+/* The tray tabs are document content, which the theme's global
+   toolbar.css (a binding stylesheet) does not reach, so they are styled
+   in full here. */
+#collapsed-tray > toolbargrippy {
+  -moz-box-orient: horizontal;
+  -moz-box-align: center;
+  -moz-box-pack: start;
+  width: 40px;
+  border-top: none;
+  border-right: 1px solid #86929E;
+  border-bottom: 1px solid #86929E;
+  border-left: 1px solid #EEF0F3;
+  background-color: #C7D0D9;
+  list-style-image: url("chrome://global/skin/toolbar/tbgrip-arrow-clps.gif");
+}
+
+#collapsed-tray > toolbargrippy > .toolbargrippy-arrow {
+  margin: 1px 0 1px 3px;
+  width: 5px;
+  height: 8px;
+}
+
+#collapsed-tray > toolbargrippy:hover:active {
+  border-color: #67737E;
+  background-color: #9DA9B6;
+  list-style-image: url("chrome://global/skin/toolbar/tbgrip-arrow-clps-act.gif");
+}
+
+#collapsed-tray-holder {
+  background-color: #C7D0D9;
+}
+
+/* ::::: navigation toolbar ::::: */
+
+#navigator-toolbox > #nav-bar {
+  -moz-box-align: stretch;
+  padding: 0;
+  min-height: 49px;
+  border-top: none !important;
+  border-bottom: 1px solid #95A0AD !important;
+  background: url("chrome://browser/skin/suite/prtb-bg-noline.gif") repeat-x left top #B1BDC9;
+}
+
+#nav-bar > toolbarpaletteitem,
+#nav-bar > toolbarbutton,
+#nav-bar > toolbaritem {
+  margin-top: 0;
+}
+
+/* ..... the round buttons ..... */
+
+#nav-bar #back-button,
+#nav-bar #forward-button,
+#nav-bar #reload-button,
+#nav-bar #stop-button,
+#nav-bar #print-button {
+  -moz-appearance: none !important;
+  -moz-box-align: start;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  min-width: 0 !important;
+  list-style-image: url("chrome://browser/skin/suite/nav-buttons.gif") !important;
+}
+
+#nav-bar #print-button {
+  list-style-image: url("chrome://browser/skin/suite/print-buttons.gif") !important;
+  margin: 2px 0 0 4px !important;
+}
+
+#nav-bar #reload-button {
+  margin-right: 3px !important; /* balance out the dropmarkers */
+}
+
+#nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-button {
+  -moz-box-pack: start !important;
+  -moz-appearance: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  min-width: 0 !important;
+}
+
+#nav-bar :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-icon {
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+#nav-bar :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-text {
+  display: none !important;
+}
+
+#nav-bar #back-button {
+  -moz-image-region: rect(0 41px 38px 0) !important;
+}
+#nav-bar #back-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover {
+  -moz-image-region: rect(0 83px 38px 42px) !important;
+}
+#nav-bar #back-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover:active,
+#nav-bar #back-button[open="true"] > .toolbarbutton-menubutton-button {
+  -moz-image-region: rect(0 125px 38px 84px) !important;
+}
+#nav-bar #back-button[disabled="true"] > .toolbarbutton-menubutton-button {
+  -moz-image-region: rect(0 167px 38px 126px) !important;
+}
+
+#nav-bar #forward-button {
+  -moz-image-region: rect(39px 41px 77px 0) !important;
+}
+#nav-bar #forward-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover {
+  -moz-image-region: rect(39px 83px 77px 42px) !important;
+}
+#nav-bar #forward-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover:active,
+#nav-bar #forward-button[open="true"] > .toolbarbutton-menubutton-button {
+  -moz-image-region: rect(39px 125px 77px 84px) !important;
+}
+#nav-bar #forward-button[disabled="true"] > .toolbarbutton-menubutton-button {
+  -moz-image-region: rect(39px 167px 77px 126px) !important;
+}
+
+#nav-bar #reload-button {
+  -moz-image-region: rect(78px 41px 116px 0) !important;
+}
+#nav-bar #reload-button:not([disabled="true"]):hover {
+  -moz-image-region: rect(78px 83px 116px 42px) !important;
+}
+#nav-bar #reload-button:not([disabled="true"]):hover:active {
+  -moz-image-region: rect(78px 125px 116px 84px) !important;
+}
+#nav-bar #reload-button[disabled="true"] {
+  -moz-image-region: rect(78px 167px 116px 126px) !important;
+}
+
+#nav-bar #stop-button {
+  -moz-image-region: rect(117px 41px 155px 0) !important;
+}
+#nav-bar #stop-button:not([disabled="true"]):hover {
+  -moz-image-region: rect(117px 83px 155px 42px) !important;
+}
+#nav-bar #stop-button:not([disabled="true"]):hover:active {
+  -moz-image-region: rect(117px 125px 155px 84px) !important;
+}
+#nav-bar #stop-button[disabled="true"] {
+  -moz-image-region: rect(117px 167px 155px 126px) !important;
+}
+
+#nav-bar #print-button {
+  -moz-image-region: rect(0 49px 33px 0) !important;
+}
+#nav-bar #print-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover {
+  -moz-image-region: rect(0 99px 33px 50px) !important;
+}
+#nav-bar #print-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover:active,
+#nav-bar #print-button[open="true"] > .toolbarbutton-menubutton-button {
+  -moz-image-region: rect(0 149px 33px 100px) !important;
+}
+#nav-bar #print-button[disabled="true"] > .toolbarbutton-menubutton-button {
+  -moz-image-region: rect(0 199px 33px 150px) !important;
+}
+
+/* ..... the round dropmarkers over the corner of Back, Forward and Print ..... */
+
+#nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker {
+  -moz-appearance: none !important;
+  -moz-box-align: start;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  min-width: 0 !important;
+  margin: 30px 0 0 -7px !important;
+  list-style-image: url("chrome://browser/skin/suite/tbmbtn-arrow.gif") !important;
+}
+
+#nav-bar #print-button > .toolbarbutton-menubutton-dropmarker {
+  margin: 20px 0 0 -9px !important;
+}
+
+#nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker > .dropmarker-icon {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 13px;
+  height: 11px;
+}
+
+#nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker:hover {
+  list-style-image: url("chrome://browser/skin/suite/tbmbtn-arrow-hov.gif") !important;
+}
+
+#nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker[open="true"],
+#nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker:hover:active {
+  list-style-image: url("chrome://browser/skin/suite/tbmbtn-arrow-act.gif") !important;
+}
+
+#nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker[disabled="true"] {
+  visibility: hidden;
+}
+
+/* ..... the grooved location area (#nav-bar-inner in the Suite) ..... */
+
+#nav-bar #urlbar-container {
+  -moz-box-align: center;
+  margin: 7px 0 4px 5px !important;
+  border: 2px solid;
+  -moz-border-top-colors: #A2AFBD #EBF4FF;
+  -moz-border-right-colors: #D1D9E0 #A2AFBD;
+  -moz-border-bottom-colors: #CFD7DE #939EAA;
+  -moz-border-left-colors: #9FABB9 #D2DAE1;
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+#search-engines-button {
+  -moz-appearance: none !important;
+  margin: 0 1px 0 3px;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+  min-width: 0 !important;
+  list-style-image: url("chrome://browser/skin/suite/engine-picker.png") !important;
+  -moz-image-region: rect(0 20px 20px 0) !important;
+}
+#search-engines-button:hover {
+  -moz-image-region: rect(0 40px 20px 20px) !important;
+}
+#search-engines-button[open="true"],
+#search-engines-button:hover:active {
+  -moz-image-region: rect(0 60px 20px 40px) !important;
+}
+#search-engines-button > .toolbarbutton-icon {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 20px;
+  height: 20px;
+}
+#search-engines-button > .toolbarbutton-text,
+#search-engines-button > .toolbarbutton-menu-dropmarker {
+  display: none !important;
+}
+
+#nav-bar #urlbar {
+  margin: 2px 6px 2px 3px !important;
+  min-height: 0;
+  border: 3px solid !important;
+  border-radius: 0 !important;
+  -moz-border-top-colors: #A2AFBD #000000 #A7BACA !important;
+  -moz-border-right-colors: #D2DAE1 #000000 #768C9F !important;
+  -moz-border-bottom-colors: #D2DAE1 #000000 #768C9F !important;
+  -moz-border-left-colors: #A5ACB5 #000000 #A7BACA !important;
+  background: url("chrome://browser/skin/suite/urlbar-mid.gif") #EDF5F7 bottom repeat-x !important;
+  box-shadow: none !important;
+}
+
+#nav-bar #urlbar > .autocomplete-history-dropmarker {
+  -moz-appearance: none;
+  margin: 0 3px 0 0;
+  padding: 0;
+  border: none;
+  background: none;
+  list-style-image: url("chrome://browser/skin/suite/ubhist-arrow.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#nav-bar #urlbar > .autocomplete-history-dropmarker[open="true"] {
+  list-style-image: url("chrome://browser/skin/suite/ubhist-arrow-act.gif") !important;
+}
+
+#search-button {
+  -moz-appearance: none;
+  margin: 0 4px 0 0;
+  padding: 1px 6px 1px 3px;
+  min-width: 0;
+  border: 1px solid #2E3640;
+  border-radius: 3px;
+  background: linear-gradient(#EEF2F6, #CDD5DE 60%, #B9C3CE);
+  color: #000000;
+  font: message-box;
+  font-weight: bold;
+  list-style-image: url("chrome://browser/skin/suite/search.gif");
+}
+
+#search-button:hover {
+  background: linear-gradient(#F6F9FB, #DBE2E9 60%, #C7D0D9);
+}
+
+#search-button:hover:active {
+  background: linear-gradient(#AEB9C5, #C7D0D9);
+}
+
+#search-button > .button-box {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+#search-button .button-icon {
+  margin-inline-end: 4px;
+}
+
+/* ..... throbber ..... */
+
+#nav-bar #navigator-throbber {
+  -moz-box-pack: center;
+  -moz-box-align: center;
+  width: 40px !important;
+  margin: 0 4px 0 6px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+}
+
+/* ::::: personal toolbar ::::: */
+
+#navigator-toolbox > #PersonalToolbar {
+  background: url("chrome://global/skin/toolbar/tb-mid.gif") #C7D0D9 repeat-x top !important;
+  border-top: 1px solid #CED6DD !important;
+  border-bottom: 1px solid #95A0AD !important;
+  min-height: 0;
+}
+
+toolbargrippy[grippyfor="PersonalToolbar"] {
+  border-top: none;
+  border-bottom: none;
+}
+
+/* the My Sidebar tab at the start of the Personal Toolbar */
+#mysidebar-button {
+  -moz-appearance: none !important;
+  margin: 2px 4px 0 3px !important;
+  padding: 1px 8px 1px 6px !important;
+  min-width: 0 !important;
+  border: 1px solid !important;
+  border-bottom: none !important;
+  border-color: #EEF2F6 #86929E transparent #EEF2F6 !important;
+  border-radius: 6px 8px 0 0 !important;
+  background: linear-gradient(#DDE3EB, #C7D0D9) !important;
+  list-style-image: url("chrome://browser/skin/suite/mysidebar.png") !important;
+  -moz-image-region: auto !important;
+}
+
+#mysidebar-button:hover {
+  background: linear-gradient(#EEF2F6, #D2DAE2) !important;
+}
+
+#mysidebar-button[checked="true"] {
+  background: linear-gradient(#B1BDC9, #C7D0D9) !important;
+  border-color: #86929E #EEF2F6 transparent #86929E !important;
+}
+
+#mysidebar-button > .toolbarbutton-text {
+  display: none !important;
+}
+
+#PersonalToolbar #home-button {
+  list-style-image: url("chrome://browser/skin/suite/home.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#PersonalToolbar #home-button > .toolbarbutton-icon {
+  width: 22px;
+  height: 17px;
+}
+
+#PersonalToolbar #bookmarks-menu-button {
+  list-style-image: url("chrome://browser/skin/suite/bookmark-folder-closed.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#PersonalToolbar #bookmarks-menu-button[open="true"] {
+  list-style-image: url("chrome://browser/skin/suite/bookmark-folder-open.gif") !important;
+}
+
+#PersonalToolbar :-moz-any(#home-button, #bookmarks-menu-button) {
+  -moz-box-orient: horizontal !important;
+  margin: 0 1px !important;
+  padding: 1px 3px !important;
+}
+
+#PersonalToolbar :-moz-any(#home-button, #bookmarks-menu-button) > .toolbarbutton-text {
+  display: -moz-box !important;
+  margin: 0 0 0 3px !important;
+}
+
+#PersonalToolbar :-moz-any(#home-button, #bookmarks-menu-button) > .toolbarbutton-icon {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+#PersonalToolbar #bookmarks-menu-button > .toolbarbutton-menu-dropmarker {
+  display: none;
+}
+
+/* ::::: tab strip, now part of the content area ::::: */
+
+#appcontent > #TabsToolbar {
+  border-top: 1px solid #494F5D !important;
+}
+
+/* ::::: sidebar ::::: */
+
+#sidebar-box {
+  border-inline-start: none;
+  border-inline-end: 1px solid #8998AA;
+  background-color: #B9C4D0;
+}
+
+#sidebar-header {
+  min-height: 24px;
+  padding: 0 0 0 4px;
+  border-bottom: 1px solid #96A7B8;
+  background: url("chrome://browser/skin/suite/sbar-top.gif") no-repeat left top #B9C4D0;
+}
+
+#sidebar-mysidebar-title {
+  margin: 0;
+  color: #000000;
+  font-weight: bold;
+}
+
+#sidebar-tabs-button {
+  -moz-appearance: none;
+  margin: 1px 1px 0 0;
+  padding: 2px;
+  border: 1px solid transparent;
+  background: none;
+  list-style-image: none;
+}
+
+#sidebar-tabs-button:hover {
+  border: 1px outset #B1BDC9;
+}
+
+#sidebar-tabs-button[open="true"] {
+  border-style: inset;
+}
+
+#sidebar-tabs-button > .toolbarbutton-menu-dropmarker {
+  list-style-image: url("chrome://browser/skin/suite/sbpicker-arrow.gif");
+  padding: 0 2px;
+}
+
+/* a panel's tab, laid out like the Suite's sidebar tabs */
+.sidebar-panel-header {
+  color: #000000;
+  border-left: 1px solid #DAE3ED;
+  cursor: default;
+}
+
+.sidebar-tab-left-box,
+.sidebar-tab-right-box {
+  margin-bottom: 3px;
+}
+
+.sidebar-tab-left-box {
+  border-top: 2px solid;
+  border-bottom: 2px solid #B9C4D0;
+  -moz-border-top-colors: #8A9DAF #D4E1EA;
+  min-width: 90px;
+}
+
+.sidebar-tab-left {
+  width: 10px;
+  background: url("chrome://browser/skin/suite/sbtab-lft.gif") no-repeat;
+}
+
+.sidebar-tab-text {
+  margin: 0 !important;
+  padding: 0 2px;
+  background: url("chrome://browser/skin/suite/sbtab-mid.gif") repeat-x top;
+}
+
+.sidebar-tab-right-img {
+  width: 32px;
+  height: 13px;
+  list-style-image: url("chrome://browser/skin/suite/sbtab-rit-top.gif");
+}
+
+.sidebar-tab-right-btm {
+  min-height: 5px;
+}
+
+.sidebar-tab-right-line {
+  border-bottom: 2px solid;
+  -moz-border-bottom-colors: #DAE3ED #96A7B8;
+}
+
+.sidebar-panel-header:hover > .sidebar-tab-left-box {
+  border-bottom: 2px solid;
+  -moz-border-bottom-colors: #CCD7E2 #9CADBB;
+}
+
+.sidebar-panel-header:hover > .sidebar-tab-right-box > .sidebar-tab-right-top-box > .sidebar-tab-right-img {
+  list-style-image: url("chrome://browser/skin/suite/sbtab-rit-top-hov.gif");
+}
+
+.sidebar-panel-header:hover > .sidebar-tab-right-box > .sidebar-tab-right-btm {
+  background: url("chrome://browser/skin/suite/sbtab-rit-btm-hov.gif") no-repeat bottom left;
+}
+
+.sidebar-panel-header:hover:active {
+  border-left: none;
+  color: #FFFFFF;
+}
+
+.sidebar-panel-header:hover:active > .sidebar-tab-left-box {
+  border-left: 2px solid;
+  -moz-border-bottom-colors: #D8E2EC #A1B1BE;
+  -moz-border-top-colors: #8A9DAF #748490;
+  -moz-border-left-colors: #737E8A #90A0AD;
+  background-color: #A1B1BE;
+}
+
+.sidebar-panel-header:hover:active > .sidebar-tab-left-box > .sidebar-tab-left {
+  background-image: url("chrome://browser/skin/suite/sbtab-lft-act.gif");
+}
+
+.sidebar-panel-header:hover:active > .sidebar-tab-left-box > .sidebar-tab-text {
+  background-image: url("chrome://browser/skin/suite/sbtab-mid-act.gif");
+}
+
+.sidebar-panel-header:hover:active > .sidebar-tab-right-box > .sidebar-tab-right-top-box > .sidebar-tab-right-img {
+  list-style-image: url("chrome://browser/skin/suite/sbtab-rit-top-act.gif");
+}
+
+.sidebar-panel-header:hover:active > .sidebar-tab-right-box > .sidebar-tab-right-btm {
+  background-image: url("chrome://browser/skin/suite/sbtab-rit-btm-act.gif");
+}
+
+.sidebar-panel-header[selected="true"] {
+  border-left: 1px solid #E8EEF5 !important;
+  border-bottom: 1px solid #CBD5E0 !important;
+  color: #000000 !important;
+}
+
+.sidebar-panel-header[selected="true"] > .sidebar-tab-left-box {
+  border-bottom: none !important;
+  border-left: none !important;
+  -moz-border-top-colors: #8A9DAF #DFEBF2 !important;
+  background-color: #CBD5E0 !important;
+}
+
+.sidebar-panel-header[selected="true"] > .sidebar-tab-left-box,
+.sidebar-panel-header[selected="true"] > .sidebar-tab-right-box {
+  margin-bottom: 0 !important;
+}
+
+.sidebar-panel-header[selected="true"] > .sidebar-tab-left-box > .sidebar-tab-left {
+  background-image: url("chrome://browser/skin/suite/sbtab-lft-sel.gif") !important;
+}
+
+.sidebar-panel-header[selected="true"] > .sidebar-tab-left-box > .sidebar-tab-text {
+  background-image: url("chrome://browser/skin/suite/sbtab-mid-sel.gif") !important;
+}
+
+.sidebar-panel-header[selected="true"] > .sidebar-tab-right-box > .sidebar-tab-right-top-box > .sidebar-tab-right-img {
+  list-style-image: url("chrome://browser/skin/suite/sbtab-rit-top-sel.gif") !important;
+}
+
+.sidebar-panel-header[selected="true"] > .sidebar-tab-right-box > .sidebar-tab-right-btm {
+  background: #CBD5E0 !important;
+}
+
+.sidebar-panel-header[selected="true"] > .sidebar-tab-right-box > .sidebar-tab-right-top-box > .sidebar-tab-right-line {
+  -moz-border-bottom-colors: #E2EAF4 #8CA2B3 !important;
+}
+
+#sidebar-splitter {
+  min-width: 6px;
+  border-left: 1px solid #DAE3ED;
+  border-right: 1px solid #5E6A76;
+  background-color: #C7D0D9;
+}
+
+/* ::::: status bar and component bar ::::: */
+
+#addonbar-closebutton {
+  display: none;
+}
+
+#addon-bar {
+  min-height: 0;
+}
+
+#component-bar {
+  padding: 0 3px 0 2px;
+  border-right: 1px solid #95A0AD;
+}
+
+.component-button {
+  -moz-appearance: none !important;
+  margin: 0 1px !important;
+  padding: 1px 2px !important;
+  min-width: 0 !important;
+  border: 1px solid transparent !important;
+  background: none !important;
+}
+
+.component-button:hover {
+  border-color: #EEF0F3 #86929E #86929E #EEF0F3 !important;
+}
+
+.component-button:hover:active {
+  border-color: #86929E #EEF0F3 #EEF0F3 #86929E !important;
+}
+
+.component-button > .toolbarbutton-text {
+  display: none !important;
+}
+
+#mini-nav {
+  list-style-image: url("chrome://branding/content/icon16.png") !important;
+  -moz-image-region: auto !important;
+}
+
+#offline-button {
+  -moz-appearance: none !important;
+  margin: 0 2px !important;
+  padding: 1px 2px !important;
+  min-width: 0 !important;
+  border: none !important;
+  background: none !important;
+  list-style-image: url("chrome://browser/skin/suite/online.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#offline-button[checked="true"] {
+  list-style-image: url("chrome://browser/skin/suite/offline.gif") !important;
+}
+
+#offline-button > .toolbarbutton-text {
+  display: none !important;
+}
+
+/* ::::: odds and ends ::::: */
+
+/* the New Tab button lives at the start of the tab strip */
+.tabs-newtab-button {
+  visibility: collapse;
+}
+
+/* the page icon sits straight in the location bar */
+#nav-bar #identity-box {
+  margin: 0 !important;
+  padding: 0 2px 0 3px !important;
+  border: none !important;
+  background: none !important;
+  box-shadow: none !important;
+}

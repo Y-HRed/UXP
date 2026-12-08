@@ -16,6 +16,7 @@
 <?xml-stylesheet href="chrome://devtools/skin/devtools-browser.css" type="text/css"?>
 #endif
 <?xml-stylesheet href="chrome://browser/skin/" type="text/css"?>
+<?xml-stylesheet href="chrome://browser/skin/suite/suite.css" type="text/css"?>
 
 <?xul-overlay href="chrome://global/content/editMenuOverlay.xul"?>
 <?xul-overlay href="chrome://browser/content/baseMenuOverlay.xul"?>
@@ -364,31 +365,29 @@
              toolbarname="&navbarCmd.label;" accesskey="&navbarCmd.accesskey;"
              fullscreentoolbar="true" mode="icons" customizable="true"
              iconsize="large"
-             defaultset="unified-back-forward-button,reload-button,stop-button,home-button,urlbar-container,search-container,bookmarks-menu-button,history-menu-button,downloads-button,navigator-throbber,window-controls"
+             defaultset="back-button,forward-button,reload-button,stop-button,urlbar-container,print-button,navigator-throbber,window-controls"
              context="toolbar-context-menu">
 
-      <toolbaritem id="unified-back-forward-button" class="chromeclass-toolbar-additional"
-                   context="backForwardMenu" removable="true"
-                   forwarddisabled="true"
-                   title="&backForwardItem.title;">
-        <toolbarbutton id="back-button" class="toolbarbutton-1"
-                       label="&backCmd.label;"
-                       command="Browser:BackOrBackDuplicate"
-                       onclick="checkForMiddleClick(this, event);"
-                       tooltip="back-button-tooltip"/>
-        <toolbarbutton id="forward-button" class="toolbarbutton-1"
-                       label="&forwardCmd.label;"
-                       command="Browser:ForwardOrForwardDuplicate"
-                       onclick="checkForMiddleClick(this, event);"
-                       tooltip="forward-button-tooltip"/>
-        <dummyobservertarget hidden="true"
-                             onbroadcast="if (this.getAttribute('disabled') == 'true')
-                                            this.parentNode.setAttribute('forwarddisabled', 'true');
-                                          else
-                                            this.parentNode.removeAttribute('forwarddisabled');">
-          <observes element="Browser:ForwardOrForwardDuplicate" attribute="disabled"/>
-        </dummyobservertarget>
-      </toolbaritem>
+      <toolbarbutton id="back-button" type="menu-button"
+                     class="toolbarbutton-1 chromeclass-toolbar-additional"
+                     label="&backCmd.label;" removable="true"
+                     oncommand="DarksideBackForwardCommand(event, false);"
+                     onclick="checkForMiddleClick(this, event);"
+                     tooltip="back-button-tooltip">
+        <observes element="Browser:BackOrBackDuplicate" attribute="disabled"/>
+        <menupopup context=""
+                   onpopupshowing="return DarksideFillHistoryPopup(this, false);"/>
+      </toolbarbutton>
+      <toolbarbutton id="forward-button" type="menu-button"
+                     class="toolbarbutton-1 chromeclass-toolbar-additional"
+                     label="&forwardCmd.label;" removable="true"
+                     oncommand="DarksideBackForwardCommand(event, true);"
+                     onclick="checkForMiddleClick(this, event);"
+                     tooltip="forward-button-tooltip">
+        <observes element="Browser:ForwardOrForwardDuplicate" attribute="disabled"/>
+        <menupopup context=""
+                   onpopupshowing="return DarksideFillHistoryPopup(this, true);"/>
+      </toolbarbutton>
 
       <toolbarbutton id="reload-button" class="toolbarbutton-1 chromeclass-toolbar-additional"
                      label="&reloadCmd.label;" removable="true"
@@ -413,6 +412,13 @@
 
       <toolbaritem id="urlbar-container" align="center" flex="400" persist="width" combined="true"
                    title="&locationItem.title;" class="chromeclass-location" removable="true">
+        <!-- Darkside: the Netscape 7 location area: search engine picker,
+             location bar and Search button in one grooved box. -->
+        <toolbarbutton id="search-engines-button" type="menu"
+                       tooltiptext="&searchEngines.tooltip;">
+          <menupopup onpopupshowing="DarksideSearch.fillEngines(this);"
+                     oncommand="DarksideSearch.selectEngine(event);"/>
+        </toolbarbutton>
         <textbox id="urlbar" flex="1"
                  placeholder=""
                  type="private-autocomplete"
@@ -511,6 +517,10 @@
                          command="Browser:Stop"
                          tooltiptext="&stopButton.tooltip;"/>
         </textbox>
+        <button id="search-button"
+                label="&searchButton.label;"
+                tooltiptext="&searchButton.tooltip;"
+                oncommand="DarksideSearch.search(event);"/>
       </toolbaritem>
 
       <toolbaritem id="search-container" title="&searchItem.title;"
@@ -695,10 +705,15 @@
              lockiconsize="true"
              class="chromeclass-directories"
              context="toolbar-context-menu"
-             defaultset="personal-bookmarks"
+             defaultset="mysidebar-button,home-button,separator,bookmarks-menu-button,personal-bookmarks"
              toolbarname="&personalbarCmd.label;" accesskey="&personalbarCmd.accesskey;"
              collapsed="false"
              customizable="true">
+      <toolbarbutton id="mysidebar-button" removable="true"
+                     class="chromeclass-toolbar-additional"
+                     observes="viewMySidebar"
+                     tooltiptext="&mySidebarButton.tooltip;"
+                     label="&mySidebarCmd.label;"/>
       <toolbaritem flex="1" id="personal-bookmarks" title="&bookmarksItem.title;"
                    removable="true">
         <hbox flex="1"
@@ -745,72 +760,10 @@
 #endif
 
 
-    <toolbar id="TabsToolbar"
-             class="toolbar-primary"
-             fullscreentoolbar="true"
-             customizable="true"
-             mode="icons" lockmode="true"
-             iconsize="small" defaulticonsize="small" lockiconsize="true"
-             aria-label="&tabsToolbar.label;"
-             context="toolbar-context-menu"
-#ifdef APPMENU_ON_TABBAR
-             defaultset="appmenu-toolbar-button,tabbrowser-tabs,new-tab-button,alltabs-button,tabs-closebutton"
-#else
-             defaultset="tabbrowser-tabs,new-tab-button,alltabs-button,tabs-closebutton"
-#endif
-             collapsed="true">
-
-#ifdef APPMENU_ON_TABBAR
-      <toolbarbutton id="appmenu-toolbar-button"
-                     class="chromeclass-toolbar-additional"
-                     type="menu"
-                     label="&brandShortName;"
-                     tooltiptext="&appMenuButton.tooltip;">
-#include browser-appmenu.inc
-      </toolbarbutton>
-#endif
-
-      <tabs id="tabbrowser-tabs"
-            class="tabbrowser-tabs"
-            tabbrowser="content"
-            flex="1"
-            setfocus="false"
-            tooltip="tabbrowser-tab-tooltip">
-        <tab class="tabbrowser-tab" selected="true" fadein="true"/>
-      </tabs>
-
-      <toolbarbutton id="new-tab-button"
-                     class="toolbarbutton-1 chromeclass-toolbar-additional"
-                     label="&tabCmd.label;"
-                     command="cmd_newNavigatorTab"
-                     onclick="checkForMiddleClick(this, event);"
-                     tooltiptext="&newTabButton.tooltip;"
-                     ondrop="newTabButtonObserver.onDrop(event)"
-                     ondragover="newTabButtonObserver.onDragOver(event)"
-                     ondragenter="newTabButtonObserver.onDragOver(event)"
-                     ondragexit="newTabButtonObserver.onDragExit(event)"
-                     removable="true"/>
-
-      <toolbarbutton id="alltabs-button"
-                     class="toolbarbutton-1 chromeclass-toolbar-additional tabs-alltabs-button"
-                     type="menu"
-                     label="&listAllTabs.label;"
-                     tooltiptext="&listAllTabs.label;"
-                     removable="true">
-        <menupopup id="alltabs-popup" position="after_end"/>
-      </toolbarbutton>
-
-      <toolbarbutton id="tabs-closebutton"
-                     class="close-button tabs-closebutton close-icon"
-                     command="cmd_close"
-                     label="&closeTab.label;"
-                     tooltiptext="&closeTab.label;"/>
-
-#ifdef MOZ_CAN_DRAW_IN_TITLEBAR
-      <hbox class="titlebar-placeholder" type="appmenu-button" ordinal="0"/>
-      <hbox class="titlebar-placeholder" type="caption-buttons" ordinal="1000"/>
-#endif
-    </toolbar>
+    <hbox id="collapsed-tray-holder" class="collapsed-tray-holder" hidden="true">
+      <hbox id="collapsed-tray"/>
+      <spacer flex="1"/>
+    </hbox>
 
     <toolbarpalette id="BrowserToolbarPalette">
 
@@ -818,8 +771,16 @@
 # or removing default items with the toolbarbutton-1 class.
 
       <toolbarbutton id="print-button" class="toolbarbutton-1 chromeclass-toolbar-additional"
-                     label="&printButton.label;" command="cmd_print"
-                     tooltiptext="&printButton.tooltip;"/>
+                     type="menu-button"
+                     label="&printButton.label;"
+                     oncommand="if (event.target == this) PrintUtils.print();"
+                     tooltiptext="&printButton.tooltip;">
+        <menupopup onpopupshowing="event.stopPropagation();">
+          <menuitem label="&printCmd.label;" command="cmd_print" default="true"/>
+          <menuitem label="&printPreviewCmd.label;" command="cmd_printPreview"/>
+          <menuitem label="&printSetupCmd.label;" command="cmd_pageSetup"/>
+        </menupopup>
+      </toolbarbutton>
 
       <!-- This is a placeholder for the Downloads Indicator.  It is visible
            during the customization of the toolbar, in the palette, and before
@@ -918,18 +879,98 @@
 
   <hbox flex="1" id="browser">
     <vbox id="browser-border-start" hidden="true" layer="true"/>
-    <vbox id="sidebar-box" hidden="true" class="chromeclass-extrachrome">
+    <vbox id="sidebar-box" hidden="true" class="chromeclass-extrachrome"
+          sidebarcommand="viewSearchSidebar"
+          src="chrome://browser/content/darkside-search-panel.xul"
+          persist="darkside-lastpanel">
       <sidebarheader id="sidebar-header" align="center">
-        <label id="sidebar-title" persist="value" flex="1" crop="end" control="sidebar"/>
+        <label id="sidebar-mysidebar-title" value="&mySidebar.label;" flex="1" crop="end"/>
+        <label id="sidebar-title" persist="value" crop="end" control="sidebar" hidden="true"/>
         <image id="sidebar-throbber"/>
+        <toolbarbutton id="sidebar-tabs-button" type="menu"
+                       label="&mySidebarTabs.label;" accesskey="&mySidebarTabs.accesskey;">
+          <menupopup onpopupshowing="DarksideSidebar.fillTabsMenu(this);"/>
+        </toolbarbutton>
         <toolbarbutton class="tabs-closebutton close-icon" tooltiptext="&sidebarCloseButton.tooltip;" oncommand="toggleSidebar();"/>
       </sidebarheader>
+      <vbox id="sidebar-panels-top"/>
       <browser id="sidebar" flex="1" autoscroll="false" disablehistory="true"
-                style="min-width: 14em; width: 18em; max-width: 36em;"/>
+                style="min-width: 14em; width: 14em; max-width: 36em;"/>
+      <vbox id="sidebar-panels-bottom"/>
     </vbox>
 
-    <splitter id="sidebar-splitter" class="chromeclass-extrachrome sidebar-splitter" hidden="true"/>
+    <splitter id="sidebar-splitter" class="chromeclass-extrachrome sidebar-splitter" hidden="true"
+              collapse="before" resizebefore="closest" resizeafter="farthest">
+      <grippy/>
+    </splitter>
     <vbox id="appcontent" flex="1">
+      <toolbar id="TabsToolbar"
+               class="toolbar-primary"
+               toolboxid="navigator-toolbox"
+               fullscreentoolbar="true"
+               customizable="true"
+               mode="icons" lockmode="true"
+               iconsize="small" defaulticonsize="small" lockiconsize="true"
+               aria-label="&tabsToolbar.label;"
+               context="toolbar-context-menu"
+#ifdef APPMENU_ON_TABBAR
+               defaultset="appmenu-toolbar-button,new-tab-button,tabbrowser-tabs,tabs-closebutton"
+#else
+               defaultset="new-tab-button,tabbrowser-tabs,tabs-closebutton"
+#endif
+               collapsed="false">
+
+#ifdef APPMENU_ON_TABBAR
+        <toolbarbutton id="appmenu-toolbar-button"
+                       class="chromeclass-toolbar-additional"
+                       type="menu"
+                       label="&brandShortName;"
+                       tooltiptext="&appMenuButton.tooltip;">
+#include browser-appmenu.inc
+        </toolbarbutton>
+#endif
+
+        <tabs id="tabbrowser-tabs"
+              class="tabbrowser-tabs"
+              tabbrowser="content"
+              flex="1"
+              setfocus="false"
+              tooltip="tabbrowser-tab-tooltip">
+          <tab class="tabbrowser-tab" selected="true" fadein="true"/>
+        </tabs>
+
+        <toolbarbutton id="new-tab-button"
+                       class="toolbarbutton-1 chromeclass-toolbar-additional"
+                       label="&tabCmd.label;"
+                       command="cmd_newNavigatorTab"
+                       onclick="checkForMiddleClick(this, event);"
+                       tooltiptext="&newTabButton.tooltip;"
+                       ondrop="newTabButtonObserver.onDrop(event)"
+                       ondragover="newTabButtonObserver.onDragOver(event)"
+                       ondragenter="newTabButtonObserver.onDragOver(event)"
+                       ondragexit="newTabButtonObserver.onDragExit(event)"
+                       removable="true"/>
+
+        <toolbarbutton id="alltabs-button"
+                       class="toolbarbutton-1 chromeclass-toolbar-additional tabs-alltabs-button"
+                       type="menu"
+                       label="&listAllTabs.label;"
+                       tooltiptext="&listAllTabs.label;"
+                       removable="true">
+          <menupopup id="alltabs-popup" position="after_end"/>
+        </toolbarbutton>
+
+        <toolbarbutton id="tabs-closebutton"
+                       class="close-button tabs-closebutton close-icon"
+                       command="cmd_close"
+                       label="&closeTab.label;"
+                       tooltiptext="&closeTab.label;"/>
+
+#ifdef MOZ_CAN_DRAW_IN_TITLEBAR
+        <hbox class="titlebar-placeholder" type="appmenu-button" ordinal="0"/>
+        <hbox class="titlebar-placeholder" type="caption-buttons" ordinal="1000"/>
+#endif
+      </toolbar>
       <tabbrowser id="content" disablehistory="true"
                   flex="1" contenttooltip="aHTMLTooltip"
                   tabcontainer="tabbrowser-tabs"
@@ -956,18 +997,28 @@
     <notificationbox id="global-notificationbox"/>
     <toolbar id="addon-bar"
              toolbarname="&statusBar.label;" accesskey="&statusBar.accesskey;"
-             collapsed="true"
+             collapsed="false"
              class="toolbar-primary chromeclass-toolbar"
              context="toolbar-context-menu" toolboxid="navigator-toolbox"
              mode="icons" iconsize="small" defaulticonsize="small"
              lockiconsize="true"
-             defaultset="addonbar-closebutton,spring,status-bar"
+             defaultset="component-bar,spring,offline-button,status-bar"
              customizable="true"
              key="key_toggleAddonBar">
       <toolbarbutton id="addonbar-closebutton"
                      class="close-icon"
                      tooltiptext="&addonBarCloseButton.tooltip;"
                      oncommand="setToolbarVisibility(this.parentNode, false);"/>
+      <toolbaritem id="component-bar" removable="true" align="center"
+                   title="&componentBar.label;">
+        <toolbarbutton id="mini-nav" class="component-button"
+                       tooltiptext="&navigatorComponent.tooltip;"
+                       oncommand="DarksideComponents.openNavigator();"/>
+      </toolbaritem>
+      <toolbarbutton id="offline-button" removable="true"
+                     class="chromeclass-toolbar-additional"
+                     observes="workOfflineMenuitemState"
+                     oncommand="BrowserOffline.toggleOfflineStatus();"/>
       <statusbar id="status-bar" ordinal="1000"/>
     </toolbar>
   </vbox>

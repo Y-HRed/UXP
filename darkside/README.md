@@ -1,7 +1,7 @@
 # Darkside
 
-Darkside is a web browser for Windows 98 and Windows Me, in the spirit of the
-Mozilla Suite and Netscape 7, built on the UXP platform that Pale Moon uses.
+Darkside is an internet suite for Windows 98 and Windows Me, modelled on
+Netscape 7 and the Mozilla Suite, built on the UXP platform that Pale Moon uses.
 It runs natively on 9x without KernelEx.
 
 Darkside is an unofficial build. It is not made, endorsed or supported by
@@ -14,16 +14,44 @@ Builds are on the [releases page](https://github.com/Y-HRed/UXP/releases).
 
 - `darkside-<version>-setup.exe` installs into `C:\Program Files\Darkside`
   and adds Start menu and desktop shortcuts.
-- `darkside-<version>.zip` is the same browser unpacked; extract it anywhere
+- `darkside-<version>.zip` is the same suite unpacked; extract it anywhere
   and run `darkside.exe`. Keep `unicows.dll` next to `darkside.exe`.
 
 Requirements: Windows 98 SE or Me (also runs on NT-based Windows), a Pentium
 III or newer. The first start creates a profile and
-takes a while; the splash screen stays up until the browser window appears.
+takes a while; the splash screen stays up until the Navigator window appears.
 
 The profile lives in `C:\WINDOWS\Application Data\Darkside` (Windows 9x) or
 `%APPDATA%\Darkside` (NT). Darkside does not share a profile with Pale Moon
 or New Moon.
+
+## The Navigator window
+
+Navigator, the browser part of the suite, is laid out like Netscape 7:
+
+- Back and Forward have a small round dropmarker on their corner that lists
+  the pages behind or ahead. Reload and Stop are separate buttons.
+- The location bar sits in one box with a search engine picker on its left
+  and a Search button on its right. With an address typed in, Search looks
+  it up with the chosen engine; with the page's own address there, it opens
+  the engine's home page.
+- Every toolbar has a grippy at its left end. Click it to fold the toolbar
+  into a tab under the toolbars; click the tab to bring it back. View >
+  Show/Hide still hides toolbars the usual way.
+- The Personal Toolbar starts with the My Sidebar tab (F9 does the same),
+  then Home and the Bookmarks menu, then the bookmarks toolbar folder.
+- My Sidebar has Search, Bookmarks and History panels stacked as tabs.
+- The tab strip sits on top of the page, with New Tab at its left and Close
+  Tab at its right.
+- The status bar starts with the component bar.
+- The window menu is File, Edit, View, Go, Bookmarks, Tools, Window, Help,
+  with Preferences under Edit.
+
+Reload and Stop can be merged into one button, Pale Moon style, by setting
+`browser.toolbars.combineStopReload` to true in about:config.
+
+Mail & Newsgroups, the Address Book, Composer, ChatZilla and a Classic
+theme are planned for later builds.
 
 ## Themes and add-ons
 
@@ -33,7 +61,9 @@ normally. Add-ons that need a Pale Moon version newer than 35 won't.
 
 The default theme is **Modern**, a copy of Lootyhoof's
 [Past Modern Revisited](https://github.com/Lootyhoof/pastmodern-revisited)
-(MPL 2.0) with Darkside's throbber. The built-in Pale Moon theme, Strata, is
+(MPL 2.0) with Darkside's throbber. The Netscape 7 look of the Navigator
+window (`chrome/browser/suite/` in the theme) uses images and rules from the
+Mozilla 1.4 Modern theme (NPL 1.1 / GPL 2.0 / LGPL 2.1). The built-in Pale Moon theme, Strata, is
 still there: pick it in Tools > Add-ons > Themes. Safe Mode always uses
 Strata.
 

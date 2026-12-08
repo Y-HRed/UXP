@@ -170,7 +170,7 @@ def splash(w=480, h=300):
     txt = Image.new("RGBA", img.size)
     td = ImageDraw.Draw(txt)
     td.text((30, 150), "Darkside", font=f_big, fill=(236, 240, 255, 255))
-    td.text((34, 216), "web browser for Windows 98 and Me", font=f_tag, fill=(170, 182, 220, 255))
+    td.text((34, 216), "internet suite for Windows 98 and Me", font=f_tag, fill=(170, 182, 220, 255))
     shadow = txt.filter(ImageFilter.GaussianBlur(3))
     sh = np.asarray(shadow).copy()
     sh[..., :3] = 0
@@ -364,7 +364,7 @@ def branding(dest):
     wm = wordmark(64)
     bg.alpha_composite(wm, (40, 40))
     sub = ImageDraw.Draw(bg)
-    sub.text((44, 118), "web browser for Windows 98 and Me",
+    sub.text((44, 118), "internet suite for Windows 98 and Me",
              font=ImageFont.truetype(FONT_REG, 17), fill=(170, 182, 220, 255))
     bg.convert("RGB").save(j("content", "about-background.png"))
 

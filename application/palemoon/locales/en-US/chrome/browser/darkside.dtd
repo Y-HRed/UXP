@@ -1,0 +1,43 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: Netscape 7 / Mozilla Suite parts of the browser window -->
+<!ENTITY mySidebar.label              "My Sidebar">
+<!ENTITY mySidebarTabs.label          "Tabs">
+<!ENTITY mySidebarTabs.accesskey      "T">
+<!ENTITY mySidebarButton.tooltip      "Show or hide My Sidebar">
+<!ENTITY mySidebarCmd.label           "My Sidebar">
+<!ENTITY mySidebarCmd.accesskey       "S">
+<!ENTITY searchPanel.label            "Search">
+<!ENTITY searchPanel.button           "Search">
+<!ENTITY searchPanel.using            "using">
+<!ENTITY searchButton.label           "Search">
+<!ENTITY searchButton.tooltip         "Search the web for what you typed in the location bar">
+<!ENTITY searchEngines.tooltip        "Choose the search engine for the Search button">
+<!ENTITY grippy.tooltip               "Click to collapse or expand this toolbar">
+<!ENTITY goMenu.label                 "Go">
+<!ENTITY goMenu.accesskey             "G">
+<!ENTITY windowMenu.label             "Window">
+<!ENTITY windowMenu.accesskey         "W">
+<!ENTITY navigatorCmd.label           "Navigator">
+<!ENTITY navigatorCmd.accesskey       "N">
+<!ENTITY navigatorCmd.key             "1">
+<!ENTITY newNavigatorWindow.label     "Navigator Window">
+<!ENTITY newNavigatorWindow.accesskey "N">
+<!ENTITY newNavigatorTab.label        "Navigator Tab">
+<!ENTITY newNavigatorTab.accesskey    "T">
+<!ENTITY newMenu.label                "New">
+<!ENTITY newMenu.accesskey            "N">
+<!ENTITY openWebLocation.label        "Open Web Location…">
+<!ENTITY openWebLocation.accesskey    "L">
+<!ENTITY showHideMenu.label           "Show/Hide">
+<!ENTITY showHideMenu.accesskey       "w">
+<!ENTITY componentBar.label           "Component Bar">
+<!ENTITY componentBar.accesskey       "C">
+<!ENTITY navigatorComponent.tooltip   "Navigator">
+<!ENTITY onlineStatus.tooltip         "You are online. Click to work offline.">
+<!ENTITY offlineStatus.tooltip        "You are offline. Click to go online.">
+<!ENTITY applyTheme.label             "Apply Theme">
+<!ENTITY applyTheme.accesskey         "y">
+<!ENTITY getNewThemes.label           "Get New Themes">

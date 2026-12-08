@@ -116,6 +116,13 @@ toolbar[printpreview="true"] {
   -moz-box-ordinal-group: 10;
 }
 
+/* Darkside: the tab strip sits at the top of the content area, as in
+   Netscape 7, rather than in the toolbox. */
+#appcontent > #TabsToolbar,
+#appcontent > #TabsToolbar[tabsontop] {
+  -moz-box-ordinal-group: 1;
+}
+
 %ifdef MOZ_CAN_DRAW_IN_TITLEBAR
 #main-window[inFullscreen] > #titlebar,
 #main-window[inFullscreen] .titlebar-placeholder,
@@ -171,8 +178,8 @@ toolbar[printpreview="true"] {
 toolbar:not([mode="icons"]) > #urlbar-container > #urlbar > toolbarbutton,
 toolbar[mode="icons"] > #urlbar-container > #urlbar > #urlbar-reload-button:not([displaystop]) + #urlbar-stop-button,
 toolbar[mode="icons"] > #urlbar-container > #urlbar > #urlbar-reload-button[displaystop],
-toolbar[mode="icons"] > #reload-button:not([displaystop]) + #stop-button,
-toolbar[mode="icons"] > #reload-button[displaystop] {
+toolbar[mode="icons"] > #reload-button[combinestop]:not([displaystop]) + #stop-button,
+toolbar[mode="icons"] > #reload-button[combinestop][displaystop] {
   visibility: collapse;
 }
 
@@ -410,7 +417,7 @@ toolbarbutton.bookmark-item {
 }
 
 %ifdef MENUBAR_CAN_AUTOHIDE
-#toolbar-menubar:not([autohide="true"]) ~ toolbar > #bookmarks-menu-button,
+#toolbar-menubar:not([autohide="true"]) ~ toolbar:not(#PersonalToolbar) > #bookmarks-menu-button,
 #toolbar-menubar:not([autohide="true"]) > #bookmarks-menu-button,
 #toolbar-menubar:not([autohide="true"]) ~ toolbar > #history-menu-button,
 #toolbar-menubar:not([autohide="true"]) > #history-menu-button {
@@ -760,4 +767,32 @@ toolbarbutton[pmkit-button="true"] > .toolbarbutton-badge-stack > .toolbarbutton
 #navigator-toolbox[fullscreenShouldAnimate] {
   transition: 0.7s margin-top ease-out;
   transition-delay: 0.8s;
+}
+
+/* Darkside: toolbar grippies (grippy.xml, DarksideGrippy in browser-darkside.js) */
+#navigator-toolbox > toolbar:not([type="menubar"]):not([printpreview="true"]),
+#navigator-toolbox > #toolbar-menubar:not([autohide="true"]) {
+  -moz-binding: url("chrome://browser/content/grippy.xml#grippy-toolbar");
+}
+
+#navigator-toolbox > toolbar[moz-collapsed="true"]:not([customizing="true"]) {
+  visibility: collapse;
+}
+
+.toolbar-grippy[customizing="true"] {
+  display: none;
+}
+
+#collapsed-tray-holder {
+  -moz-box-ordinal-group: 1000; /* below the toolbars */
+}
+
+#collapsed-tray-holder[hidden="true"],
+#main-window[inFullscreen] #collapsed-tray-holder {
+  display: none;
+}
+
+#sidebar-panels-top,
+#sidebar-panels-bottom {
+  -moz-box-orient: vertical;
 }

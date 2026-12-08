@@ -1,4 +1,4 @@
-; Installer for Darkside, the Windows 9x browser.
+; Installer for Darkside, the Windows 9x internet suite.
 ; ANSI NSIS (Unicode installers don't run on Windows 9x).
 ;   makensis -DSRCDIR=<packaged darkside dir> -DVERSION=<x.y.z> -DOUTFILE=<exe> darkside-w9x.nsi
 
@@ -43,7 +43,7 @@ VIAddVersionKey "LegalCopyright" "Mozilla Public License 2.0"
 !define MUI_HEADERIMAGE_RIGHT
 !define MUI_HEADERIMAGE_BITMAP "${SRCDIR}\setup-header.bmp"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TEXT "This will install ${APPNAME} ${VERSION}, a web browser for Windows 98 and Windows Me.$\r$\n$\r$\nClose ${APPNAME} before continuing."
+!define MUI_WELCOMEPAGE_TEXT "This will install ${APPNAME} ${VERSION}, an internet suite for Windows 98 and Windows Me.$\r$\n$\r$\nClose ${APPNAME} before continuing."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
 !define MUI_FINISHPAGE_RUN_TEXT "Start ${APPNAME}"
 !define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\README-W9X.TXT"

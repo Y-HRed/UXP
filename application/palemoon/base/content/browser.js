@@ -123,6 +123,7 @@ var gInitialPages = [
 ];
 
 #include browser-addons.js
+#include browser-darkside.js
 #include browser-feeds.js
 #include browser-fullScreen.js
 #include browser-fullZoom.js
@@ -1117,6 +1118,8 @@ var gBrowserInit = {
     if (!isLoadingBlank || !focusAndSelectUrlBar()) {
       gBrowser.selectedBrowser.focus();
     }
+
+    DarksideDelayedStartup();
 
     gNavToolbox.customizeDone = BrowserToolboxCustomizeDone;
     gNavToolbox.customizeChange = BrowserToolboxCustomizeChange;
@@ -4084,6 +4087,16 @@ var CombinedStopReload = {
       return;
     }
 
+    // Darkside: like Netscape 7, keep Reload and Stop as two buttons unless
+    // the user asks for the Pale Moon style combined button.
+    if (!Services.prefs.getBoolPref("browser.toolbars.combineStopReload", false)) {
+      let container = document.getElementById("urlbar-container");
+      if (container) {
+        container.removeAttribute("combined");
+      }
+      return;
+    }
+
     var urlbar = document.getElementById("urlbar-container");
     var reload = document.getElementById("reload-button");
     var stop = document.getElementById("stop-button");
@@ -4104,6 +4117,7 @@ var CombinedStopReload = {
     }
 
     this._initialized = true;
+    reload.setAttribute("combinestop", "true");
     if (XULBrowserWindow.stopCommand.getAttribute("disabled") != "true") {
       reload.setAttribute("displaystop", "true");
     }

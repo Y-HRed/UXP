@@ -110,6 +110,12 @@
   </commandset>
 
   <broadcasterset id="mainBroadcasterSet">
+    <broadcaster id="viewSearchSidebar" autoCheck="false" sidebartitle="&searchPanel.label;"
+                 type="checkbox" group="sidebar" sidebarurl="chrome://browser/content/darkside-search-panel.xul"
+                 oncommand="toggleSidebar('viewSearchSidebar');"/>
+    <broadcaster id="viewMySidebar" autoCheck="false" type="checkbox"
+                 oncommand="DarksideSidebar.toggle();"/>
+
     <broadcaster id="viewBookmarksSidebar" autoCheck="false" sidebartitle="&bookmarksButton.label;"
                  type="checkbox" group="sidebar" sidebarurl="chrome://browser/content/bookmarks/bookmarksPanel.xul"
                  oncommand="toggleSidebar('viewBookmarksSidebar');"/>
@@ -240,6 +246,7 @@
     <key id="showAllHistoryKb" key="&showAllHistoryCmd.commandkey;" command="Browser:ShowAllHistory" modifiers="accel,shift"/>
     <key keycode="VK_F5" command="Browser:ReloadSkipCache" modifiers="accel"/>
     <key id="key_fullScreen" keycode="VK_F11" command="View:FullScreen"/>
+    <key id="key_mySidebar" keycode="VK_F9" command="viewMySidebar"/>
     <key key="&reloadCmd.commandkey;" command="Browser:Reload" modifiers="accel" id="key_reload"/>
     <key key="&reloadCmd.commandkey;" command="Browser:ReloadSkipCache" modifiers="accel,shift"/>
     <key id="key_viewSource" key="&pageSourceCmd.commandkey;" command="View:PageSource" modifiers="accel"/>

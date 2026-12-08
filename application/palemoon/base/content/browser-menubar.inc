@@ -16,27 +16,30 @@
             <menu id="file-menu" label="&fileMenu.label;"
                   accesskey="&fileMenu.accesskey;">
               <menupopup id="menu_FilePopup">
-                <menuitem id="menu_newNavigatorTab"
-                          label="&tabCmd.label;"
-                          command="cmd_newNavigatorTab"
-                          key="key_newNavigatorTab"
-                          accesskey="&tabCmd.accesskey;"/>
-                <menuitem id="menu_newNavigator"
-                          label="&newNavigatorCmd.label;"
-                          accesskey="&newNavigatorCmd.accesskey;"
-                          key="key_newNavigator"
-                          command="cmd_newNavigator"/>
-                <menuitem id="menu_newPrivateWindow"
-                          label="&newPrivateWindow.label;"
-                          accesskey="&newPrivateWindow.accesskey;"
-                          command="Tools:PrivateBrowsing"
-                          key="key_privatebrowsing"/>
+                <menu id="menu_New" label="&newMenu.label;" accesskey="&newMenu.accesskey;">
+                  <menupopup id="menu_NewPopup">
+                    <menuitem id="menu_newNavigator"
+                              label="&newNavigatorWindow.label;"
+                              accesskey="&newNavigatorWindow.accesskey;"
+                              key="key_newNavigator"
+                              command="cmd_newNavigator"/>
+                    <menuitem id="menu_newNavigatorTab"
+                              label="&newNavigatorTab.label;"
+                              command="cmd_newNavigatorTab"
+                              key="key_newNavigatorTab"
+                              accesskey="&newNavigatorTab.accesskey;"/>
+                    <menuitem id="menu_newPrivateWindow"
+                              label="&newPrivateWindow.label;"
+                              accesskey="&newPrivateWindow.accesskey;"
+                              command="Tools:PrivateBrowsing"
+                              key="key_privatebrowsing"/>
+                  </menupopup>
+                </menu>
                 <menuitem id="menu_openLocation"
-                          class="show-only-for-keyboard"
-                          label="&openLocationCmd.label;"
+                          label="&openWebLocation.label;"
                           command="Browser:OpenLocation"
                           key="focusURLBar"
-                          accesskey="&openLocationCmd.accesskey;"/>
+                          accesskey="&openWebLocation.accesskey;"/>
                 <menuitem id="menu_openFile"
                           label="&openFileCmd.label;"
                           command="Browser:OpenFile"
@@ -159,6 +162,11 @@
                           accesskey="&findAgainCmd.accesskey;"
                           key="key_findAgain"
                           command="cmd_findAgain"/>
+                <menuseparator id="prefSep"/>
+                <menuitem id="menu_preferences"
+                          label="&preferencesCmd2.label;"
+                          accesskey="&preferencesCmd2.accesskey;"
+                          oncommand="openPreferences();"/>
                 <menuseparator hidden="true" id="textfieldDirection-separator"/>
                 <menuitem id="textfieldDirection-swap"
                           command="cmd_switchTextDirection"
@@ -174,12 +182,19 @@
               <menupopup id="menu_viewPopup"
                          onpopupshowing="updateCharacterEncodingMenuState();">
                 <menu id="viewToolbarsMenu"
-                      label="&viewToolbarsMenu.label;"
-                      accesskey="&viewToolbarsMenu.accesskey;">
+                      label="&showHideMenu.label;"
+                      accesskey="&showHideMenu.accesskey;">
                   <menupopup id="view_toolbars_popup"
                              onpopupshowing="onViewToolbarsPopupShowing(event);">
+                    <menuitem id="menu_mySidebar"
+                              type="checkbox"
+                              observes="viewMySidebar"
+                              key="key_mySidebar"
+                              label="&mySidebarCmd.label;"
+                              accesskey="&mySidebarCmd.accesskey;"/>
                     <menuseparator/>
                     <menuitem id="menu_tabsOnTop"
+                              hidden="true"
                               command="cmd_ToggleTabsOnTop"
                               type="checkbox"
                               label="&viewTabsOnTop.label;"
@@ -190,7 +205,7 @@
                               command="cmd_CustomizeToolbars"/>
                   </menupopup>
                 </menu>
-                <menu id="viewSidebarMenuMenu"
+                <menu id="viewSidebarMenuMenu" hidden="true"
                       label="&viewSidebarMenu.label;"
                       accesskey="&viewSidebarMenu.accesskey;">
                   <menupopup id="viewSidebarMenu">
@@ -289,8 +304,8 @@
             </menu>
 
             <menu id="history-menu"
-                  label="&historyMenu.label;"
-                  accesskey="&historyMenu.accesskey;">
+                  label="&goMenu.label;"
+                  accesskey="&goMenu.accesskey;">
               <menupopup id="goPopup"
                          placespopup="true"
                          context="placesContext"
@@ -301,25 +316,21 @@
                          tooltip="bhTooltip"
                          popupsinherittooltip="true">
                 <menuitem id="historyMenuBack"
-                          class="show-only-for-keyboard"
                           label="&backCmd.label;"
                           key="goBackKb"
                           command="Browser:BackOrBackDuplicate"
                           onclick="checkForMiddleClick(this, event);"/>
                 <menuitem id="historyMenuForward"
-                          class="show-only-for-keyboard"
                           label="&forwardCmd.label;"
                           key="goForwardKb"
                           command="Browser:ForwardOrForwardDuplicate"
                           onclick="checkForMiddleClick(this, event);"/>
                 <menuitem id="historyMenuHome"
-                          class="show-only-for-keyboard"
                           label="&historyHomeCmd.label;"
                           oncommand="BrowserGoHome(event);"
                           onclick="checkForMiddleClick(this, event);"
                           key="goHome"/>
-                <menuseparator id="historyMenuHomeSeparator"
-                               class="show-only-for-keyboard"/>
+                <menuseparator id="historyMenuHomeSeparator"/>
                 <menuitem id="menu_showAllHistory"
                           label="&showAllHistoryCmd2.label;"
                           class="menuitem-iconic"
@@ -494,11 +505,16 @@
                         key="key_viewInfo"
 #endif
                         command="View:PageInfo"/>
-              <menuseparator id="prefSep"/>
-              <menuitem id="menu_preferences"
-                        label="&preferencesCmd2.label;"
-                        accesskey="&preferencesCmd2.accesskey;"
-                        oncommand="openPreferences();"/>
+              </menupopup>
+            </menu>
+            <menu id="windowMenu" label="&windowMenu.label;" accesskey="&windowMenu.accesskey;">
+              <menupopup id="windowPopup"
+                         onpopupshowing="DarksideComponents.fillWindowMenu(this);">
+                <menuitem id="menu_windowNavigator"
+                          label="&navigatorCmd.label;"
+                          accesskey="&navigatorCmd.accesskey;"
+                          oncommand="DarksideComponents.openNavigator();"/>
+                <menuseparator id="windowMenuWindowsSeparator"/>
               </menupopup>
             </menu>
           <menu id="helpMenu" />

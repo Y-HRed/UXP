@@ -1,8 +1,8 @@
 [Desktop Entry]
 Version=1.0
 Name=Darkside
-GenericName=Web Browser
-Comment=Browse the World Wide Web
+GenericName=Internet Suite
+Comment=Browse the web with the Darkside internet suite
 Exec=darkside %u
 Icon=darkside
 Terminal=false

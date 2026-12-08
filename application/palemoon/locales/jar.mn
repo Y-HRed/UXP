@@ -17,6 +17,7 @@
 #endif
 * locale/browser/browser.dtd                                    (%chrome/browser/browser.dtd)
   locale/browser/baseMenuOverlay.dtd                            (%chrome/browser/baseMenuOverlay.dtd)
+  locale/browser/darkside.dtd                                   (%chrome/browser/darkside.dtd)
   locale/browser/charsetOverlay.dtd                             (%chrome/browser/charsetOverlay.dtd)
   locale/browser/browser.properties                             (%chrome/browser/browser.properties)
   locale/browser/charsetMenu.properties                         (%chrome/browser/charsetMenu.properties)

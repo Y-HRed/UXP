@@ -141,13 +141,14 @@ ClassicS4EToolbars.prototype =
     let addon_bar = document.getElementById("addon-bar");
     if(addon_bar)
     {
-      let baseSet = "addonbar-closebutton"
+      // Darkside: component bar first, as in Netscape 7, and no close button
+      let baseSet = "component-bar"
             + ",status4evar-status-widget"
             + ",status4evar-progress-widget";
 
       // Update the defaultSet
       let defaultSet = baseSet;
-      let defaultSetIgnore = ["addonbar-closebutton", "spring", "status-bar"];
+      let defaultSetIgnore = ["addonbar-closebutton", "spring", "status-bar", "component-bar"];
       addon_bar.getAttribute("defaultset").split(",").forEach(function(item)
       {
         if(defaultSetIgnore.indexOf(item) == -1)
@@ -180,7 +181,7 @@ ClassicS4EToolbars.prototype =
         if(!isCustomizedAlready)
         {
           let currentSet = baseSet;
-          let currentSetIgnore = ["addonbar-closebutton", "spring"];
+          let currentSetIgnore = ["addonbar-closebutton", "spring", "component-bar"];
           addon_bar.currentSet.split(",").forEach(function(item)
           {
             if(currentSetIgnore.indexOf(item) == -1)

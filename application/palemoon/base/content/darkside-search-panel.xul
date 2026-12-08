@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: the Search panel of My Sidebar, as in Netscape 7. Results
+     open in the browser window. -->
+
+<?xml-stylesheet href="chrome://global/skin/" type="text/css"?>
+<?xml-stylesheet href="chrome://browser/skin/browser.css" type="text/css"?>
+
+<!DOCTYPE page SYSTEM "chrome://browser/locale/darkside.dtd">
+
+<page id="darkside-search-panel"
+      xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+      onload="SearchPanel.init();">
+
+  <script type="application/javascript"><![CDATA[
+    Components.utils.import("resource://gre/modules/Services.jsm");
+    var SearchPanel = {
+      get win() {
+        return window.QueryInterface(Components.interfaces.nsIInterfaceRequestor)
+                     .getInterface(Components.interfaces.nsIWebNavigation)
+                     .QueryInterface(Components.interfaces.nsIDocShellTreeItem)
+                     .rootTreeItem
+                     .QueryInterface(Components.interfaces.nsIInterfaceRequestor)
+                     .getInterface(Components.interfaces.nsIDOMWindow);
+      },
+      init: function() {
+        // wait for the search service so startup isn't blocked on it
+        Services.search.init(() => this.fillEngines());
+        document.getElementById("search-text").focus();
+      },
+      fillEngines: function() {
+        let list = document.getElementById("engine-list");
+        let current = Services.search.currentEngine || Services.search.defaultEngine;
+        for (let engine of Services.search.getVisibleEngines()) {
+          let item = list.appendItem(engine.name, engine.name);
+          if (engine.iconURI) {
+            item.setAttribute("image", engine.iconURI.spec);
+            item.className = "menuitem-iconic";
+          }
+          if (current && engine.name == current.name) {
+            list.selectedItem = item;
+          }
+        }
+      },
+      search: function() {
+        let text = document.getElementById("search-text").value.trim();
+        let name = document.getElementById("engine-list").value;
+        let engine = Services.search.getEngineByName(name) ||
+                     Services.search.currentEngine;
+        if (!engine) {
+          return;
+        }
+        let win = this.win;
+        if (!text) {
+          win.openUILinkIn(engine.searchForm, "current");
+          return;
+        }
+        let submission = engine.getSubmission(text, null, "searchbar");
+        win.openUILinkIn(submission.uri.spec, "current",
+                         { postData: submission.postData });
+      }
+    };
+  ]]></script>
+
+  <vbox id="search-panel-box" flex="1">
+    <hbox align="center">
+      <textbox id="search-text" flex="1"
+               onkeypress="if (event.keyCode == event.DOM_VK_RETURN) SearchPanel.search();"/>
+      <button id="search-go" label="&searchPanel.button;"
+              oncommand="SearchPanel.search();"/>
+    </hbox>
+    <hbox align="center">
+      <label value="&searchPanel.using;"/>
+      <menulist id="engine-list" flex="1" sizetopopup="none">
+        <menupopup/>
+      </menulist>
+    </hbox>
+    <spacer flex="1"/>
+  </vbox>
+</page>

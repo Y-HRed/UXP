@@ -477,7 +477,8 @@ pref("browser.tabs.resize_immediately", false);
 // 1  on all tabs until tabClipWidth is reached, then active tab only
 // 2  no close buttons at all
 // 3  at the end of the tabstrip
-pref("browser.tabs.closeButtons", 1);
+// Darkside: one close button at the end of the tab bar, as in Netscape 7
+pref("browser.tabs.closeButtons", 3);
 
 // When tabs opened by links in other tabs via a combination of 
 // browser.link.open_newwindow being set to 3 and target="_blank" etc are

@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: toolbar grippies, as in Netscape 6/7 and the Mozilla Suite.
+     A grippy sits at the start of each toolbar; clicking it collapses the
+     toolbar into a small tab in the tray at the bottom of the toolbox
+     (#collapsed-tray), and clicking the tab brings the toolbar back.
+     The logic is in browser-darkside.js (DarksideGrippy). -->
+
+<bindings id="darksideGrippyBindings"
+          xmlns="http://www.mozilla.org/xbl"
+          xmlns:xul="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+          xmlns:xbl="http://www.mozilla.org/xbl">
+
+  <binding id="grippy-toolbar"
+           extends="chrome://global/content/bindings/toolbar.xml#toolbar">
+    <content>
+      <xul:toolbargrippy class="toolbar-grippy" anonid="grippy"
+                         xbl:inherits="hidden=grippyhidden,customizing,tooltiptext=toolbarname,grippyfor=id">
+        <xul:image class="toolbargrippy-arrow"/>
+      </xul:toolbargrippy>
+      <children/>
+    </content>
+    <handlers>
+      <handler event="click" button="0"><![CDATA[
+        let node = event.originalTarget;
+        while (node && node != this) {
+          if (node.localName == "toolbargrippy") {
+            DarksideGrippy.collapse(this);
+            return;
+          }
+          node = node.parentNode;
+        }
+      ]]></handler>
+    </handlers>
+  </binding>
+
+</bindings>
