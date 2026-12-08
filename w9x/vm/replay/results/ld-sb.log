@@ -1,0 +1,911 @@
+1796722744.470 nav 0 news
+1796723036.594 warmup
+1796723298.504 measure
+1796723449.771 dns A www.cbsnews.com
+1796723451.490 req hit GET www.cbsnews.com /
+1796723457.684 dns A cdn.privacy.paramount.com
+1796723457.734 req hit GET www.cbsnews.com /fly/bundles/cbsnewscontent/css/responsiveV3.min.css?v=1a514417844419cbf8360d8ec3d06b8b
+1796723457.876 dns A assets3.cbsnewsstatic.com
+1796723457.900 dns A assets1.cbsnewsstatic.com
+1796723458.011 dns A assets2.cbsnewsstatic.com
+1796723458.313 req hit GET cdn.privacy.paramount.com /dist/optanon-v2.0.0.js
+1796723458.731 dns A disco.headliner.link
+1796723458.779 dns A substackcdn.com
+1796723459.595 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/12/07/25b5fafd-c215-42d8-960e-2fb34f7866ae/thumbnail/640x360/edbe6e20a7240d8ac457bd39c6f4c011/gettyimages-
+1796723459.615 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/11/29/4fd9ce58-b091-41c2-ac57-a04c5d4f4ba3/thumbnail/640x360/c8bed1993071549b28d55dcb5fbeeb83/jensen-huang
+1796723459.936 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/12/03/a3ee6e0b-000e-4412-bb3e-226675349527/thumbnail/640x360/d46c3223ac7c2aa23152bc13bbf3130a/gettyimages-
+1796723460.472 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/12/07/568212db-67a9-40a7-acf9-492a24ab7f82/thumbnail/640x360/70966bc03b22d95b7da6189458ce1888/porter.jpg
+1796723460.636 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/12/04/203e19ec-0f4a-4015-9da6-29b302b00134/thumbnail/640x360/108e9ef8008567a2ff173a7234a949cf/cbc-12042026
+1796723460.651 req hit GET www.cbsnews.com /fly/bundles/cbsnewscore/js-build/main.js?v=1a514417844419cbf8360d8ec3d06b8b
+1796723460.750 req hit GET www.cbsnews.com /fly/bundles/cbsnewscore/js-build/main.responsive.js?v=1a514417844419cbf8360d8ec3d06b8b
+1796723460.866 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/04/16/2deb4c17-afc5-4bb9-b3c2-b761955e6670/thumbnail/640x360g4/7299e8dcaa724060e02ec60640d72147/screenshot
+1796723460.877 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/12/07/528c9762-9328-4767-b67e-5c5e4c8fc374/thumbnail/640x360/f95b627c3506b56e84a71e79f5f11fdd/ap2634176451
+1796723460.984 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/02/325ac18e-6e3e-4efb-ab3d-52b31cb34b3d/thumbnail/640x360g8/831e72b630e4c6ee02dc624763dc2a3e/ramos-5p-p
+1796723460.994 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/03/c14eabd4-a398-4929-960e-cb1b508af8cb/thumbnail/640x360/10a4cc57b9255065c28a0efd08e6fe81/gettyimages-
+1796723461.157 dns A global.ketchcdn.com
+1796723461.177 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/09/30/aeb78719-2f3d-44b7-a12c-0e27f1a05b60/thumbnail/640x360/d8708ee1043fef22d18390965710c1d2/gettyimages-
+1796723461.255 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/12/04/ad92a5c7-8f18-432a-b994-7951f78bbd0a/thumbnail/640x360/b80fe27ec9c3f6162aaae552d9cb0b48/chief-2.jpg
+1796723461.264 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/11/30/76751bc4-bbe9-4934-9ec7-1835ea6f7bf6/thumbnail/640x360/15bb779c5f44b975f903cc5c0efdcc29/poster-frame
+1796723461.274 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/12/07/f55b6156-b0ba-4855-9345-e5c0bb345cee/thumbnail/640x360g4/c2768091642507fd8e69e9089f547ef1/cbsmiami-p
+1796723461.309 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/07/8acd0b8b-d709-486d-86c7-2f0754b52222/thumbnail/640x360g8/c955274d8f845e65df4241bb2a942584/gadi-eisen
+1796723461.346 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/04/c29840cb-04ee-4208-8608-d3f8810b5088/thumbnail/640x360/0f7ef98901f989bcb89f33e66c2aeee6/gettyimages-
+1796723461.354 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/08/c5b21935-cf01-463f-a4ea-fc7e37314fab/thumbnail/640x360/270cf0afcb82d082e833a4ab9abf9625/ap2634172531
+1796723461.364 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/07/b0112439-cd7c-415e-9046-4a42c39790b7/thumbnail/640x360g2/cf793d6578e19f61ec82fa06c9558584/gettyimage
+1796723461.388 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/07/27fd2afb-a0e7-4962-b587-afd930e3d84f/thumbnail/640x360/5cf9a3e61d186505404549d9555c3a13/screenshot-2
+1796723461.394 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/07/072420d9-8bc4-4253-b40b-58e13ee2f9b3/thumbnail/640x360/c9404d552565a28d566994ace4dda9c1/ap2222673470
+1796723461.404 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/12/07/dba4dfa6-0f53-4b93-855b-8c11e3888b78/thumbnail/640x360/96f8a79e5709ef4b5a1f402a2a4da4b4/virgil-a-mil
+1796723461.512 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/12/07/a1015945-cc18-4042-bd07-78776149f9b1/thumbnail/640x360/abd14728055056ae27f1af8ac876e929/crocodile-at
+1796723461.520 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/12/01/809e6f38-f9c7-4fd2-bd14-bb2aef947713/thumbnail/640x360/7dc49f4976fd7a37aa4b3efda7d1ce61/gettyimages-
+1796723461.538 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/11/25/ef4e46ce-c088-4623-8860-a9a0aecb5d23/thumbnail/640x360/85f3951ef18360cf86adb6e60a15f233/gettyimages-
+1796723462.729 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/12/03/221f336f-a194-4af2-9964-85a353d93a5d/thumbnail/640x360/2c0c5f4209ef1015beb030f7b120d3a4/ap2627965984
+1796723462.731 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/12/04/022f2e54-a4d0-432d-8f68-72a56b8a302b/thumbnail/640x360g6/10f52bb411860780db72226cbe941f65/gettyimage
+1796723463.164 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/12/07/9fd23cfd-9404-48be-bbcc-66873c0914ff/thumbnail/640x360g2/46f5509f15099258e8a7cccb797d1ca8/gettyimage
+1796723463.174 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/07/bb1fe8af-29ce-4e5b-813e-dade0ed83204/thumbnail/640x360/0e96016d832ffacf6468dc26d29991f9/gettyimages-
+1796723463.224 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/08/f2839916-f7fc-4558-a41e-a176cccbdb35/thumbnail/640x360/16bbb99443b6285ddc2bb9bfcfc29650/55d5ae94e554
+1796723463.258 req hit GET assets1.cbsnewsstatic.com /hub/i/r/2026/12/07/bb7bcb6d-3fc3-4d44-997a-4c7e7131ecdd/thumbnail/640x360g2/7505d296cb3cb24811402cc2ca4e599b/gettyimage
+1796723463.282 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/12/07/8d473ccc-b262-40cb-9058-a1fb211b1781/thumbnail/640x360/b859512feb67d0d8a4eed7f001397d2a/gettyimages-
+1796723463.312 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/10/28/525adfb3-c365-4cd0-887f-f4262cb82bdb/thumbnail/640x360/002d91b8be8cd3269ff40932773806bd/fentanyl-nm2
+1796723463.353 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/07/bde343eb-41a4-4000-9fbd-c1e571e44080/thumbnail/640x360/9af23b2fc44a20e4aa3437c05dd8db91/10069528.jpg
+1796723463.624 req hit GET assets3.cbsnewsstatic.com /hub/i/r/2026/12/04/0ba192c5-3294-47a1-9a88-6c505a4cffcb/thumbnail/640x360/f21a79dbc35289496b5aa0cf6d6b476f/gettyimages-
+1796723463.902 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/07/38d06f12-d1c2-42fb-9521-8e9bb058f1c2/thumbnail/640x360/1d50e7de224faea7b791a4e56a72f240/gettyimages-
+1796723466.306 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/07/bfe41d61-c1a6-42b8-9067-16e15db52ab2/thumbnail/640x360/47325c57d320d672d787f8af29fef526/gettyimages-
+1796723466.318 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2026/12/04/643e1d37-68d6-4d18-bc56-90091b4d27ee/thumbnail/640x360/334af768fa865ab8c39ab0aaf4081cfa/pm-sarah-hun
+1796723467.052 req hit GET substackcdn.com /image/fetch/%24s_!BOFk!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpu
+1796723467.061 req hit GET substackcdn.com /image/fetch/%24s_!Q56w!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpu
+1796723467.152 req hit GET substackcdn.com /image/fetch/%24s_!cFhb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpu
+1796723468.190 req hit GET www.cbsnews.com /fly/bundles/cbsnewscore/icons/icon-32x32.png
+1796723468.558 req hit GET disco.headliner.link /d/cbsnews/web/js/widget.js
+1796723469.166 req hit GET global.ketchcdn.com /web/v3/config/cbs_news/cbsnews/boot.js
+1796723471.024 req hit GET www.cbsnews.com /fly/bundles/cbsnewscore/icons/icon.svg
+1796723493.812 req hit GET cdn.privacy.paramount.com /config/menu-web.json
+1796723495.567 req hit GET www.cbsnews.com /fly/bundles/cbsnewscontent/svg/icon/cbs-news-eye.svg
+1796723495.797 req hit GET www.cbsnews.com /fly/bundles/cbsnewscontent/fonts/ProximaNova-Regular/ProximaNova-Regular.woff2
+1796723495.841 req hit GET www.cbsnews.com /fly/bundles/cbsnewscontent/fonts/ProximaNova-Bold/ProximaNova-Bold.woff2
+1796723495.879 req hit GET www.cbsnews.com /fly/bundles/cbsnewscontent/fonts/TTNorms/TTNormsProNormal_normal_normal.woff2
+1796723496.005 req hit GET www.cbsnews.com /fly/bundles/cbsnewscontent/fonts/TTNorms/TTNormsProBold_normal_normal.woff2
+1796723496.051 req hit GET www.cbsnews.com /fly/bundles/cbsnewscontent/fonts/TTNorms/TTNormsProSerif_TTNormsProSerif_normal_normal_700.woff2
+1796723502.550 page news dcl 86380
+1796723502.894 dns A cdn.ketchjs.com
+1796723503.447 req hit GET cdn.ketchjs.com /ketchtag/stable/v2.12/ketch-sdk.js
+1796723515.720 req hit GET global.ketchcdn.com /web/v3/ip
+1796723516.234 dns A www.thefp.com
+1796723516.240 dns A www.cbssports.com
+1796723516.243 dns A www.paramountplus.com
+1796723516.284 dns A pages.beamery.com
+1796723516.296 dns A www.youtube.com
+1796723516.305 dns A www.facebook.com
+1796723516.335 dns A instagram.com
+1796723516.377 dns A www.viacomcbsprivacy.com
+1796723516.385 dns A x.com
+1796723516.403 dns A privacy.paramount.com
+1796723516.432 dns A legal.paramount.com
+1796723516.445 dns A www.paramount.com
+1796723516.466 dns A help.cbsnews.com
+1796723516.492 dns A www.cbs.com
+1796723516.511 dns A ombudsman.cbsnews.com
+1796723516.542 dns A cbsi-d.openx.net
+1796723516.648 page news onload 105032
+1796723516.941 req hit GET global.ketchcdn.com /web/v3/config/cbs_news/cbsnews/production/us_general/en-US/config.json?hash=3607593082369242968
+1796723519.937 req near POST global.ketchcdn.com /web/v2/log?hasConsent=false&url=https%3A%2F%2Fwww.cbsnews.com%2F&property=cbsnews&environment=production&jurisdiction=u
+1796723521.077 req hit OPTIONS global.ketchcdn.com /web/v3/consent/cbs_news/get
+1796723521.235 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/get
+1796723522.312 req hit OPTIONS global.ketchcdn.com /web/v3/consent/cbs_news/update
+1796723524.041 dns A apv-launcher.minute-ly.com
+1796723524.129 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/update
+1796723524.442 req hit GET apv-launcher.minute-ly.com /api/launcher/MIN-903100.js
+1796723532.624 dns A snippet.minute-ly.com
+1796723533.242 req hit GET snippet.minute-ly.com /publishers/903100/mi-1.17.1.4630.js
+1796723555.140 dns A headfresher.com
+1796723556.095 req hit GET headfresher.com /static/js/haymi7gne/xz6
+1796723563.422 req hit GET www.cbsnews.com /embed/video/?optanonConsent=0&v=1a514417844419cbf8360d8ec3d06b8b1796703374&usprivacy=null
+1796723566.753 req hit GET www.cbsnews.com /fly/bundles/cbsnewscore/js-build/main.video-embed.js?v=1a514417844419cbf8360d8ec3d06b8b
+1796723566.795 dns A imasdk.googleapis.com
+1796723567.013 dns A at.cbsi.com
+1796723567.394 req hit GET imasdk.googleapis.com /js/sdkloader/ima3_dai.js
+1796723567.955 req hit GET imasdk.googleapis.com /js/sdkloader/ima3.js
+1796723568.757 req hit GET at.cbsi.com /fmscw/dist/prod/fms-cw-web.min.js
+1796723571.646 page news after 50114 ticks 2 lag 49914 worst 25324
+1796723571.700 req hit GET cdn.privacy.paramount.com /dist/optanon-v2.0.0.js
+1796723571.982 req hit GET global.ketchcdn.com /web/v3/config/cbs_news/cbsnews/boot.js
+1796723573.296 dns A addons.palemoon.org
+1796723574.464 req hit GET addons.palemoon.org /?component=aus&reqVersion=2&id=modern@darkside&version=2.11.1&maxAppVersion=35.*&status=userEnabled&appID={8de7fcbb-c55
+1796723575.786 req hit GET cdn.ketchjs.com /ketchtag/stable/v2.12/ketch-sdk.js
+1796723581.169 dns A static.qovani.com
+1796723582.338 req hit GET static.qovani.com /libtrc/tr5?type=pixel&publisher=cbsinteractive-cbsnews
+1796723591.057 req hit GET global.ketchcdn.com /web/v3/ip
+1796723592.870 req hit GET global.ketchcdn.com /web/v3/config/cbs_news/cbsnews/production/us_general/en-US/config.json?hash=3607593082369242968
+1796723594.543 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/get
+1796723594.586 req hit GET www.cbsnews.com /fly/bundles/cbsnewscore/js-build/components/scroll-listener.js?v=1a514417844419cbf8360d8ec3d06b8b
+1796723594.588 req near POST global.ketchcdn.com /web/v2/log?hasConsent=true&url=https%3A%2F%2Fwww.cbsnews.com%2Fembed%2Fvideo%2F&property=cbsnews&environment=production
+1796723596.656 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/update
+1796723602.786 dns A video-api-ipv4.cbssports.com
+1796723602.795 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/get
+1796723604.119 req hit OPTIONS video-api-ipv4.cbssports.com /vms/fms/proxy/v2
+1796723604.887 req hit POST video-api-ipv4.cbssports.com /vms/fms/proxy/v2
+1796723607.910 req hit GET assets2.cbsnewsstatic.com /hub/i/r/2024/04/16/0fb75ad2-a909-44bb-87dc-86b9d51cbeb2/thumbnail/1280x720/949f3d3fef16f9c113e3048c6aef229f/247-key-cha
+1796723608.109 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/update
+1796723613.623 nav 1 recipe
+1796723613.649 req hit GET at.cbsi.com /lib/dist/prod/bidbarrel-cbsnews.min.js?v=1a514417844419cbf8360d8ec3d06b8b
+1796723615.124 dns A www.simplyrecipes.com
+1796723615.644 req hit GET www.simplyrecipes.com /recipes/chocolate_chip_cookies/
+1796723618.734 req near POST global.ketchcdn.com /web/v2/log?hasConsent=false&url=https%3A%2F%2Fwww.cbsnews.com%2F&property=cbsnews&environment=production&jurisdiction=u
+1796723618.878 req near POST global.ketchcdn.com /web/v2/log?hasConsent=true&url=https%3A%2F%2Fwww.cbsnews.com%2Fembed%2Fvideo%2F&property=cbsnews&environment=production
+1796723620.645 req hit GET www.simplyrecipes.com /static/2.287.0/cache/eNqlWFvaoyAM3dDwuYh5nU0gRmXKxeHS_t39BKRWKqW0fWglISeEJIRoZx11nHWSKiegY9Z2gQO_uuMEl3QCsgjKYNZiAFMSkm
+1796723620.675 req hit GET www.simplyrecipes.com /static/2.287.0/cache/eNqNVNtupDAM_aHN8g27fehLR6q2o_bZJCa4hBjFhop-fQPtdoZRQH3gEp9jY_vYVKKgZKseogasXqXSBBZ_VVu75X7giFGlCj
+1796723620.716 dns A cdn.jwplayer.com
+1796723620.872 req hit GET www.simplyrecipes.com /static/2.287.0/cache/eNqlVlGSmzAMvVC9zE5P0Nnf_esJhC1AibGpLZNkT18BIdkQcOj0C-lZz5YlWaKIDEy6aMGxxeIQi1YE1YMja0FFHby1P4pHK-
+1796723621.431 req hit GET cdn.jwplayer.com /v2/media/kVwfioMG/poster.jpg?width=720
+1796723668.505 req hit GET www.simplyrecipes.com /favicon.ico
+1796723669.388 req hit GET www.simplyrecipes.com /static/modules/images/app-promo-banner/app-store.svg
+1796723669.491 req hit GET www.simplyrecipes.com /static/modules/images/app-promo-banner/play-store.png
+1796723669.738 req hit GET www.simplyrecipes.com /static/fonts/frank-ruhl-libre-v-6-latin-regular.woff2
+1796723669.936 req hit GET www.simplyrecipes.com /static/fonts/roboto-v-20-latin-700.woff2
+1796723670.103 req hit GET www.simplyrecipes.com /static/fonts/roboto-v-20-latin-regular.woff2
+1796723691.009 dns A blocklist.palemoon.org
+1796723691.453 req hit GET blocklist.palemoon.org /?version=35.0.0
+1796723754.426 page recipe dcl 72296
+1796723771.948 dns A www.myrecipes.com
+1796723771.952 dns A www.instagram.com
+1796723771.954 dns A www.facebook.com
+1796723772.005 dns A www.youtube.com
+1796723772.024 dns A www.pinterest.com
+1796723772.027 dns A www.amazon.com
+1796723772.054 dns A www.verybestbaking.com
+1796723772.072 dns A www.people.inc
+1796723781.069 page recipe onload 143714
+1796723781.172 dns A d30qdagvt44524.cloudfront.net
+1796723781.207 req hit GET www.simplyrecipes.com /static/2.287.0/static/modules/js/AssertiveYield/scripts/ayAnalytics.js
+1796723781.243 dns A openads-cdn.adsrvr.org
+1796723781.402 req hit GET www.simplyrecipes.com /static/2.287.0/static/cache/eNqlls1u2zAMgF9ogdEAfYCsy4oAK7om3e6yxLhsZFGgKCfe04_JimHALqFysizzMyn-qiviBH03UqgRStfXFM7P99J
+1796723782.053 req hit GET d30qdagvt44524.cloudfront.net /production/segments?muid=27fb71f0-2a4e-4883-b42f-22295cf99507
+1796723782.676 dns A dotdash-meredith.solutions.cdn.optable.co
+1796723783.405 req hit GET openads-cdn.adsrvr.org /openadsjs/build/v1.3.0/dotdash/openads-20260707T173439Z.js
+1796723784.159 req hit GET dotdash-meredith.solutions.cdn.optable.co /public-assets/ddm-sdk.js
+1796723816.976 dns A us.edge.optable.co
+1796723817.609 req near GET us.edge.optable.co /config?osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796723825.347 req near GET us.edge.optable.co /v2/targeting?id=__passport__&ab_test_id=all&osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cooki
+1796723825.592 req near OPTIONS us.edge.optable.co /witness?osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796723825.638 req near OPTIONS us.edge.optable.co /identify?osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796723825.865 req near OPTIONS us.edge.optable.co /identify?osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796723831.610 dns A cdn.jwplayer.com
+1796723832.090 req near POST us.edge.optable.co /witness?osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796723832.100 req near POST us.edge.optable.co /identify?osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796723832.122 req near POST us.edge.optable.co /identify?osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796723832.580 req near POST us.edge.optable.co /identify?osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796723832.677 req hit GET cdn.jwplayer.com /v2/media/kVwfioMG/poster.jpg?width=720
+1796723845.227 req miss OPTIONS us.edge.optable.co /profile?osdk=web-v0.63.1&sid=dHL1VQNh8aX3kBvBeYeL_w&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796723845.348 dns A fb.html-load.com
+1796723845.618 dns A www.simplyrecipes.com
+1796723845.672 page recipe after 72760 ticks 1 lag 72660 worst 72660
+1796723845.684 dns A content.jwplatform.com
+1796723846.036 req miss GET fb.html-load.com /_vendors-assets/D9h_i.js
+1796723846.527 req miss GET content.jwplatform.com /libraries/rhVA9tE7.js
+1796723853.327 nav 2 howto
+1796723853.400 dns A forms.simplyrecipes.com
+1796723854.346 req miss GET forms.simplyrecipes.com /w37htfhcq2/vendor/eb12bed2-1cdd-464a-881a-329664440229/lightbox_speed.js
+1796723857.240 dns A www.wikihow.com
+1796723857.798 req hit GET www.wikihow.com /Make-Pancakes
+1796723861.479 req hit GET www.wikihow.com /load.php?debug=false&lang=en&modules=ext.cite.styles%7Cext.wikihow.expertadvicesection.styles%7Cext.wikihow.expertinter
+1796723861.504 dns A dn0qt3r0xannq.cloudfront.net
+1796723861.573 req hit GET www.wikihow.com /skins/owl/images/facebook-2020logo64-opti.png
+1796723861.635 req hit GET www.wikihow.com /skins/owl/images/twitter_x.svg
+1796723861.662 req hit GET www.wikihow.com /extensions/wikihow/socialstamp/images/icon-pdf-2.svg
+1796723861.721 req hit GET www.wikihow.com /images/thumb/7/7c/Make-Pancakes-Step-1-Version-3.jpg/v4-728px-Make-Pancakes-Step-1-Version-3.jpg.webp
+1796723861.745 req hit GET www.wikihow.com /images/thumb/a/a1/Make-Pancakes-Step-2-Version-3.jpg/v4-728px-Make-Pancakes-Step-2-Version-3.jpg.webp
+1796723861.806 req hit GET www.wikihow.com /skins/WikiHow/images/WH_logo.svg
+1796723861.960 req hit GET www.wikihow.com /images/thumb/f/f0/Taylor_DeCosta.png/-crop-100-100-100px-Taylor_DeCosta.png.webp
+1796723861.977 req hit GET www.wikihow.com /images/thumb/2/2c/Make-Pancakes-Step-4-Version-3.jpg/v4-728px-Make-Pancakes-Step-4-Version-3.jpg.webp
+1796723862.092 req hit GET www.wikihow.com /images/thumb/0/01/Make-Pancakes-Step-7-Version-3.jpg/v4-728px-Make-Pancakes-Step-7-Version-3.jpg.webp
+1796723862.105 req hit GET www.wikihow.com /images/thumb/2/20/Make-Pancakes-Step-9-Version-3.jpg/v4-728px-Make-Pancakes-Step-9-Version-3.jpg.webp
+1796723862.117 req hit GET www.wikihow.com /images/thumb/f/f5/CommunityAvatar4.png/-crop-72-72-72px-CommunityAvatar4.png.webp
+1796723862.147 req hit GET www.wikihow.com /images/thumb/3/33/Make-Pancakes-Step-10.jpg/v4-728px-Make-Pancakes-Step-10.jpg.webp
+1796723862.255 req hit GET www.wikihow.com /images/thumb/5/53/Make-Pancakes-Step-11.jpg/v4-728px-Make-Pancakes-Step-11.jpg.webp
+1796723862.451 req hit GET www.wikihow.com /images/thumb/6/6d/Make-Pancakes-Step-12.jpg/v4-728px-Make-Pancakes-Step-12.jpg.webp
+1796723862.488 req hit GET www.wikihow.com /images/thumb/7/7a/Make-Pancakes-Step-13.jpg/v4-728px-Make-Pancakes-Step-13.jpg.webp
+1796723862.524 req hit GET www.wikihow.com /images/thumb/c/cf/Make-Pancakes-Step-14.jpg/v4-728px-Make-Pancakes-Step-14.jpg.webp
+1796723862.540 req hit GET www.wikihow.com /images/thumb/5/51/Make-Pancakes-Step-15.jpg/v4-728px-Make-Pancakes-Step-15.jpg.webp
+1796723862.660 req hit GET www.wikihow.com /images/thumb/3/38/Make-Pancakes-Step-16.jpg/v4-728px-Make-Pancakes-Step-16.jpg.webp
+1796723862.731 req hit GET dn0qt3r0xannq.cloudfront.net /wikihow-U9vUCixaae/wikihow-longform/prebid-load.js
+1796723862.749 req hit GET www.wikihow.com /images/thumb/b/b0/CommunityAvatar2.png/-crop-72-72-72px-CommunityAvatar2.png.webp
+1796723862.799 req hit GET www.wikihow.com /images/thumb/f/f2/CommunityAvatar3.png/-crop-72-72-72px-CommunityAvatar3.png.webp
+1796723862.839 req hit GET www.wikihow.com /images/thumb/f/f5/CommunityAvatar4.png/-crop-100-100-100px-CommunityAvatar4.png.webp
+1796723863.013 req hit GET www.wikihow.com /images/thumb/0/0a/CommunityAvatar1.png/-crop-72-72-72px-CommunityAvatar1.png.webp
+1796723863.045 req hit GET www.wikihow.com /images/thumb/f/f0/Taylor_DeCosta.png/-crop-200-200-200px-Taylor_DeCosta.png.webp
+1796723863.064 req hit GET www.wikihow.com /images/thumb/a/a9/Lisa_Jubilee.png/-crop-200-200-200px-Lisa_Jubilee.png.webp
+1796723863.074 req hit GET www.wikihow.com /images/thumb/7/7c/WHInitials.png/-crop-100-100-100px-WHInitials.png.webp
+1796723863.086 req hit GET www.wikihow.com /extensions/wikihow/tipsandwarnings/images/question.svg
+1796723863.096 req hit GET www.wikihow.com /images/thumb/c/cb/WikiHow-Expert-Interview-Transcript-Expert-Taylor-DeCosta_sample.png/340px-WikiHow-Expert-Interview-T
+1796723863.103 req hit GET www.wikihow.com /extensions/wikihow/homepage/images/youtube_play.svg
+1796723863.115 req hit GET www.wikihow.com /skins/owl/images/wikihow_logo_intl.png
+1796723863.126 req hit GET www.wikihow.com /extensions/wikihow/wikihowAds/bait/gads.js
+1796723863.146 req hit GET www.wikihow.com /x/zscsucgm?
+1796723863.164 req hit GET www.wikihow.com /load.php?debug=false&lang=en&modules=startup&only=scripts&siterev=NecQE&skin=MinervaNeue&target=mobile
+1796723866.430 req hit GET www.wikihow.com /favicon_round.ico
+1796723896.390 req hit GET www.wikihow.com /extensions/wikihow/mobile/images/main_menu_button.svg
+1796723896.424 req hit GET www.wikihow.com /extensions/wikihow/mobile/images/wikihow_logo_230.png
+1796723896.476 req hit GET www.wikihow.com /extensions/wikihow/mobile/images/mag_white.png
+1796723896.524 req hit GET www.wikihow.com /extensions/wikihow/mobile/images/close.svg
+1796723896.555 req hit GET www.wikihow.com /skins/owl/images/nav_random.svg
+1796723896.581 req hit GET www.wikihow.com /skins/owl/images/sp_expert_icon_white.svg
+1796723896.638 req hit GET www.wikihow.com /skins/owl/images/sp_helpful_icon_star_empty.optimized.svg
+1796723896.948 dns A news.google.com
+1796723897.707 req hit GET news.google.com /swg/js/v1/publisher.mjs
+1796723902.570 req hit GET www.wikihow.com /extensions/wikihow/socialproof/images/icon_expert_advice.svg
+1796723902.591 req hit GET www.wikihow.com /extensions/wikihow/mobile/images/show_sources.svg
+1796723902.708 dns A i.ytimg.com
+1796723902.739 req hit GET www.wikihow.com /skins/owl/images/readervideo_icon.svg
+1796723902.981 req hit GET www.wikihow.com /skins/owl/images/tips_icon.svg
+1796723903.039 req hit GET www.wikihow.com /skins/owl/images/warnings_icon.svg
+1796723903.050 req hit GET www.wikihow.com /extensions/wikihow/MembershipManager/images/google_source_icon.png
+1796723903.097 req hit GET i.ytimg.com /vi/QJQuOfPvu3c/hqdefault.jpg
+1796723903.118 req hit GET i.ytimg.com /vi/P5mMWBCe7YM/hqdefault.jpg
+1796723903.284 dns A raven-edge.aditude.io
+1796723903.323 req hit GET i.ytimg.com /vi/BQ7N586D0AI/hqdefault.jpg
+1796723903.448 dns A geo.aditude.io
+1796723903.486 req hit GET www.wikihow.com /load.php?debug=false&lang=en&modules=ext.eventLogging%7Cext.wikihow.article_courses_banner%2Ccommon_bottom%2Ccommon_top
+1796723903.947 req hit GET raven-edge.aditude.io /raven/wikihow-main-p9dD8/library.js
+1796723904.156 dns A static.kueezrtb.com
+1796723904.192 dns A edge.aditude.io
+1796723904.358 req hit GET dn0qt3r0xannq.cloudfront.net /wikihow-U9vUCixaae/wikihow-longform/prebid-wrapper.js
+1796723904.806 req near POST www.wikihow.com /Sw8ygTkoeJ/7FLWocMe9l?events=%5B%5B%22article_preferred_source_click_kp%22%2C%7B%22page_type%22%3A%22article%22%7D%5D%2
+1796723904.885 req hit GET geo.aditude.io /default
+1796723905.519 req hit GET www.wikihow.com /skins/owl/images/newsletter_footer.svg
+1796723905.923 req hit GET www.wikihow.com /extensions/wikihow/slider/img/icon_default.svg
+1796723906.435 req hit GET edge.aditude.io /prebid/9.19.0.js?fork=1&v=d031f38e83eaefcc2d2de6f65307f010&modules=WyIzM2Fjcm9zc0lkU3lzdGVtIiwiYWRpdHVkZSIsImFsbG93QWN0
+1796723906.474 req hit GET static.kueezrtb.com /latest.js
+1796723922.182 dns A raven-static.aditude.io
+1796723923.184 req hit GET raven-static.aditude.io /prod/1.25.2-sydwjj/raven.js
+1796723923.257 req hit GET dn0qt3r0xannq.cloudfront.net /components/activity-refresh-component.3c50519f8b0b311a.js
+1796723925.026 dns A track.kueezrtb.com
+1796723925.522 req near GET static.kueezrtb.com /js/latest.js?_=1796723909366
+1796723925.808 req near POST track.kueezrtb.com /dye?_=1796723909308&type=latest:boot&ac=2&acm=g3l&h=www.wikihow.com&uri=%2FMake-Pancakes&furl=https%3A%2F%2Fwww.wikihow
+1796723944.242 req hit GET www.wikihow.com /extensions/wikihow/homepage/images/mag.png
+1796723944.314 req hit GET geo.aditude.io /raven
+1796723960.849 page howto dcl 94238
+1796723961.194 req near GET track.kueezrtb.com /dye?ac=2&acm=G3L&uid=b9adfe338b13d6ef&sid=d5eff4ac43122fd2&pvi=71e2e4d3da0aa97e&h=www.wikihow.com&wh=785x421&b=&bv=&dev
+1796723961.262 req near GET track.kueezrtb.com /dye?ac=2&acm=G3L&uid=b9adfe338b13d6ef&sid=d5eff4ac43122fd2&pvi=71e2e4d3da0aa97e&h=www.wikihow.com&wh=785x421&b=&bv=&dev
+1796723961.336 dns A u.kueezrtb.com
+1796723961.343 req near GET track.kueezrtb.com /dye?ac=2&acm=G3L&uid=b9adfe338b13d6ef&sid=d5eff4ac43122fd2&pvi=71e2e4d3da0aa97e&h=www.wikihow.com&wh=785x421&b=&bv=&dev
+1796723962.250 req near GET u.kueezrtb.com /fpd?_=1796723947038&yv=ebce3c&h=www.wikihow.com
+1796723967.689 req hit POST www.wikihow.com /Sw8ygTkoeJ/7FLWocMe9l?events=%5B%5B%22all_footer_social_links_click_go_em%22%2C%7B%7D%5D%2C%5B%22article_expert_intervi
+1796723969.426 req hit GET www.wikihow.com /load.php?debug=false&lang=en&modules=ext.eventLogging.subscriber&siterev=NecQE&skin=MinervaNeue&version=00at8if&anon_mo
+1796723969.887 req near GET track.kueezrtb.com /dye?ac=2&acm=G3L&uid=b9adfe338b13d6ef&sid=d5eff4ac43122fd2&pvi=71e2e4d3da0aa97e&h=www.wikihow.com&wh=785x421&b=&bv=&dev
+1796723971.017 req hit GET raven-edge.aditude.io /api/v1/ravenconfig?ppid=wikihow-main-p9dD8&geo=US
+1796723973.227 dns A match.aditude.cloud
+1796723973.270 req hit GET raven-static.aditude.io /prod/1.25.2-sydwjj/prebid-analytics.4badbd4900255778d42c.module.js
+1796723973.664 req hit GET match.aditude.cloud /loader.js
+1796723981.705 req miss GET match.aditude.cloud /sync.js
+1796723982.399 dns A www.facebook.com
+1796723982.413 dns A twitter.com
+1796723982.427 dns A www.food.com
+1796723982.453 dns A www.foodnetwork.com
+1796723982.464 dns A www.taste.com.au
+1796723982.486 dns A www.bbcgoodfood.com
+1796723982.501 dns A recipes.net
+1796723982.525 dns A fr.wikihow.com
+1796723982.547 dns A es.wikihow.com
+1796723982.567 dns A de.wikihow.com
+1796723982.585 dns A www.wikihow.it
+1796723982.605 dns A nl.wikihow.com
+1796723982.625 dns A ru.wikihow.com
+1796723982.638 dns A zh.wikihow.com
+1796723982.653 dns A id.wikihow.com
+1796723982.676 dns A th.wikihow.com
+1796723982.702 dns A ar.wikihow.com
+1796723982.716 dns A hi.wikihow.com
+1796723982.732 dns A www.wikihow.vn
+1796723982.758 dns A ko.wikihow.com
+1796723982.787 dns A www.wikihow.jp
+1796723982.813 dns A www.wikihow.cz
+1796723982.816 dns A www.wikihow.com.tr
+1796723982.840 dns A www.pinterest.com
+1796723982.865 dns A www.instagram.com
+1796723982.870 dns A www.tiktok.com
+1796723982.894 dns A x.com
+1796723982.924 dns A www.youtube.com
+1796723983.328 page howto onload 131352
+1796723986.366 req near POST www.wikihow.com /Sw8ygTkoeJ/7FLWocMe9l?events=%5B%5B%22article_video_tip_submit_click_go_tc%22%2C%7B%7D%5D%2C%5B%22article_tip_submit_ec
+1796723990.077 dns A event-ingestor.judy.pnap.aditude.cloud
+1796723990.664 req miss POST event-ingestor.judy.pnap.aditude.cloud /v1/
+1796723991.711 req miss POST event-ingestor.judy.pnap.aditude.cloud /v1/
+1796723992.670 req hit GET www.wikihow.com /images/thumb/3/3b/Make-Pancakes-Step-3-Version-3.jpg/550px-nowatermark-Make-Pancakes-Step-3-Version-3.jpg
+1796723992.871 req hit GET www.wikihow.com /video/c/c8/Make%20Pancakes%20Step%203%20Version%203.360p.mp4
+1796724000.590 req hit GET www.wikihow.com /images/thumb/6/64/Make-Pancakes-Step-5-Version-3.jpg/550px-nowatermark-Make-Pancakes-Step-5-Version-3.jpg
+1796724001.286 req hit GET www.wikihow.com /video/9/9b/Make%20Pancakes%20Step%205%20Version%203.360p.mp4
+1796724003.573 req hit GET www.wikihow.com /images/thumb/8/87/Make-Pancakes-Step-6-Version-3.jpg/550px-nowatermark-Make-Pancakes-Step-6-Version-3.jpg
+1796724007.558 req hit GET www.wikihow.com /video/1/1d/Make%20Pancakes%20Step%206%20Version%203.360p.mp4
+1796724008.248 req miss GET www.wikihow.com /captions/9/9b/Make-Pancakes-Step-5-Version-3.360p.vtt
+1796724026.794 page howto after 33996 ticks 9 lag 33096 worst 15186
+1796724029.499 req miss GET www.wikihow.com /captions/1/1d/Make-Pancakes-Step-6-Version-3.360p.vtt
+1796724048.223 nav 3 news2
+1796724048.237 dns A www.wikihow.com
+1796724053.603 dns A www.foxnews.com
+1796724054.662 req hit GET www.foxnews.com /
+1796724062.709 dns A static.foxnews.com
+1796724062.757 dns A config.aps.amazon-adsystem.com
+1796724062.788 dns A client.aps.amazon-adsystem.com
+1796724062.901 dns A fonts.googleapis.com
+1796724063.096 dns A a57.foxnews.com
+1796724063.893 req hit GET static.foxnews.com /static/strike/scripts/libs/prebid.js
+1796724063.902 req hit GET static.foxnews.com /static/strike/loader.js
+1796724063.955 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/bg/fox-news-channel.jpg
+1796724064.229 req hit GET static.foxnews.com /static/orion/img/clear-16x9.gif
+1796724064.240 req hit GET static.foxnews.com /static/orion/styles/css/fox-news/home-v3.rs.css?v=202612854
+1796724064.939 req hit GET static.foxnews.com /static/orion/scripts/core/ag.core.js?v=202612854
+1796724064.975 req hit GET static.foxnews.com /static/isa/core.js?v=202612854
+1796724065.044 req hit GET config.aps.amazon-adsystem.com /configs/3023
+1796724065.056 dns A headfresher.com
+1796724066.071 req hit GET client.aps.amazon-adsystem.com /publisher.js
+1796724066.078 req hit GET static.foxnews.com /static/orion/scripts/fox-news/hp-v3/ag.app.js?v=202612854
+1796724069.500 req hit GET headfresher.com /public/js/qf7i9lolh/0w6.js
+1796724070.173 req hit GET fonts.googleapis.com /css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@400;500;700;900&display=swap
+1796724074.144 req hit GET a57.foxnews.com /static.foxnews.com/foxnews.com/content/uploads/2026/12/335/188/Trans-Split-Photo-1_001.jpg?tl=1&ve=1
+1796724074.158 req hit GET a57.foxnews.com /static.foxnews.com/foxnews.com/content/uploads/2026/12/335/188/Chief-Justice-Roberts-Photo-1.jpg?tl=1&ve=1
+1796724074.190 req hit GET a57.foxnews.com /static.foxnews.com/foxnews.com/content/uploads/2026/05/335/188/zohran-mamdani-forest-hills-rally-fox-news-001.jpeg?tl=1
+1796724074.496 req hit GET a57.foxnews.com /static.foxnews.com/foxnews.com/content/uploads/2026/12/335/188/JONATHAN-CAIN-FOX-NEWS-2.png?tl=1&ve=1
+1796724074.509 req hit GET a57.foxnews.com /static.foxnews.com/foxnews.com/content/uploads/2026/12/335/188/denver-broncos-nix-bo-5.jpg?tl=1&ve=1
+1796724074.521 req hit GET a57.foxnews.com /static.foxnews.com/foxnews.com/content/uploads/2026/11/335/188/kalen-deboer-alabama-warm-ups-fox-news_.jpg?tl=1&ve=1
+1796724074.528 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/720/405/d3d69fd1054d12f479454de8acc8d304.jpg?tl=1&ve=1
+1796724074.541 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/11/480/270/4c1d042a191566282cf63f1c068d117f.png
+1796724074.561 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/343/193/717807a96cfc663eb96862b4a96ec8f3.jpg?tl=1&ve=1
+1796724074.598 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/343/193/ce6a8ed7ddfff97d9cb0c0d86b0f1003.jpg?tl=1&ve=1
+1796724074.739 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/335/188/f6b7f1493e0ba9f9656e05e3b15ebf84.jpg?tl=1&ve=1
+1796724074.742 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/343/193/f55d5c89197ac016a6ea9be0bd6857c0.jpg?tl=1&ve=1
+1796724074.953 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/720/405/aca60ebc4537e82a487b43b6d67db50f.jpg?tl=1&ve=1
+1796724074.995 req hit GET a57.foxnews.com /static.foxnews.com/foxnews.com/content/uploads/2026/12/335/188/jessica-lancini-brussels-prison-escape.png?tl=1&ve=1
+1796724075.063 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/335/188/009fd13cc8dde048e76fcc6267058c62.jpg?tl=1&ve=1
+1796724076.499 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/343/193/ad196f9c5ecfed79c427f48af322311b.png?tl=1&ve=1
+1796724076.532 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/343/193/20a437c205014e0b8cba27e2e97416fc.jpg?tl=1&ve=1
+1796724076.539 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/343/193/17276f8e0d93ff7218f6b76d60faf1e5.jpg?tl=1&ve=1
+1796724076.552 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/343/193/5c3389e93753595057ee19cedad793b7.png?tl=1&ve=1
+1796724076.819 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/favicons/android-chrome-192x192.png
+1796724078.295 req hit GET static.foxnews.com /static/strike/ver/app.v264.2.js
+1796724078.800 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/favicons/favicon.ico
+1796724079.506 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/favicons/favicon-16x16.png
+1796724079.668 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/favicons/favicon-32x32.png
+1796724079.710 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/favicons/favicon-96x96.png
+1796724080.361 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/favicons/android-chrome-192x192.png
+1796724087.931 req hit GET static.foxnews.com /static/orion/scripts/core/utils/modulr/master.js
+1796724089.563 req near GET static.foxnews.com /static/orion/scripts/core/utils/geo.js?cb=1796724070982
+1796724089.647 req hit GET static.foxnews.com /static/isa/core-app.js
+1796724090.306 req near GET static.foxnews.com /static/orion/scripts/core/utils/geo.js?cb=1796724071758&v=v264.2
+1796724091.418 req hit GET static.foxnews.com /static/orion/scripts/core/components/ag.app.js
+1796724097.984 req hit GET static.foxnews.com /static/isa/app/lib/storage-api.js
+1796724098.673 req hit GET static.foxnews.com /static/strike/scripts/libs/lodash.js?v=v264.2
+1796724119.096 req hit GET static.foxnews.com /static/orion/scripts/core/video/ag.app.js
+1796724148.685 req hit GET static.foxnews.com /static/orion/scripts/core/templates/ag.app.js
+1796724149.217 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/logos/fox-news-logo.svg
+1796724149.243 req hit GET static.foxnews.com /static/orion/styles/img/core/s/icons/clock.svg
+1796724149.273 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/overlays/video-overlay.svg
+1796724149.287 dns A fonts.gstatic.com
+1796724150.348 req hit GET fonts.gstatic.com /s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZtalmUiAo.woff2
+1796724151.116 req hit GET fonts.gstatic.com /s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbVmUiAo.woff2
+1796724151.142 req hit GET fonts.gstatic.com /s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjalmUiAo.woff2
+1796724151.227 req hit GET fonts.gstatic.com /s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWub2bVmUiAo.woff2
+1796724151.355 req hit GET fonts.gstatic.com /s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZtaln6iArmlw.woff2
+1796724151.863 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/168/252/717807a96cfc663eb96862b4a96ec8f3.jpg?tl=1&ve=1
+1796724151.889 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/168/252/ce6a8ed7ddfff97d9cb0c0d86b0f1003.jpg?tl=1&ve=1
+1796724151.931 req hit GET fonts.gstatic.com /s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuZtalnoiArmlw.woff2
+1796724151.993 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/168/252/f55d5c89197ac016a6ea9be0bd6857c0.jpg?tl=1&ve=1
+1796724152.448 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/168/252/ad196f9c5ecfed79c427f48af322311b.png?tl=1&ve=1
+1796724152.490 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/168/252/20a437c205014e0b8cba27e2e97416fc.jpg?tl=1&ve=1
+1796724152.746 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/168/252/17276f8e0d93ff7218f6b76d60faf1e5.jpg?tl=1&ve=1
+1796724153.181 req hit GET static.foxnews.com /static/isa/app/lib/afpid.js
+1796724153.222 req hit GET static.foxnews.com /static/isa/app/lib/fox-profile.js
+1796724153.256 dns A player.h-cdn.com
+1796724153.256 req hit GET static.foxnews.com /static/isa/app/lib/xid.js
+1796724153.331 req hit GET static.foxnews.com /static/isa/app/lib/graphApi.js
+1796724153.384 req hit GET static.foxnews.com /static/isa/app/lib/VisitorAPI.js
+1796724153.426 req hit GET static.foxnews.com /static/v/all/js/ads.js
+1796724153.589 dns A www.knotch-cdn.com
+1796724153.671 dns A global.ketchcdn.com
+1796724153.849 req hit GET a57.foxnews.com /assets.foxnews.com/hp/fn/prod/images/2026/12/168/252/5c3389e93753595057ee19cedad793b7.png?tl=1&ve=1
+1796724153.907 req hit GET static.foxnews.com /static/isa/app/lib/event_sdk.js
+1796724154.109 req hit GET static.foxnews.com /static/leap/core.js
+1796724154.506 req hit GET static.foxnews.com /static/isa/app/lib/omtr_code.js
+1796724154.578 req hit GET static.foxnews.com /static/isa/app/lib/bing.js
+1796724155.014 req hit GET static.foxnews.com /static/isa/app/lib/braze_sdk.js
+1796724155.412 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/modules/referral.js
+1796724156.117 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/utils/environment.js
+1796724158.096 dns A prod.fennec.atp.fox
+1796724158.273 req hit GET global.ketchcdn.com /web/v3/config/fds/foxnews_web/boot.js
+1796724160.142 req hit GET player.h-cdn.com /loader.js?customer=foxnews
+1796724160.162 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/facebook.svg
+1796724160.508 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/x.svg
+1796724160.541 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/instagram.svg
+1796724160.557 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/youtube.svg
+1796724160.564 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/flipboard.svg
+1796724160.717 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/linked-in.svg
+1796724160.738 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/slack.svg
+1796724160.790 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/rss.svg
+1796724160.944 req hit GET www.knotch-cdn.com /ktag/latest/ktag.min.js?accountId=0c1098d4-e85c-41fd-be56-6189d39234c9
+1796724161.097 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/email.svg
+1796724161.870 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/spotify.svg
+1796724161.875 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/social/iheartradio.svg
+1796724162.023 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/s/fox-news-logo-square-full.svg
+1796724163.442 req miss GET prod.fennec.atp.fox /js/fennec.js
+1796724163.476 req miss POST headfresher.com /khg6s9rv/02ws747lmzicyqoz
+1796724241.878 req hit GET static.foxnews.com /static/orion/scripts/core/auth/ag.app.js
+1796724242.084 dns A api.strike.fox
+1796724242.478 dns A contributor.google.com
+1796724242.799 req hit GET static.foxnews.com /static/strike/scripts/libs/google.funding.choices.js
+1796724243.033 req hit GET api.strike.fox /ctx/v1/tags?x-api-key=bgAMJkLmh43vgYX7ubKF77D1zPwmFBPs&provider=dv,mobian&url=https%3A%2F%2Fwww.foxnews.com%2F
+1796724243.144 dns A static.qovani.com
+1796724243.994 req hit GET static.foxnews.com /static/orion/scripts/core/utils/modernizr.js
+1796724244.501 req hit GET contributor.google.com /scripts/74d5734e337a2798/loader.js
+1796724244.508 dns A prod-foxkit.kts.fox
+1796724244.732 req hit GET static.foxnews.com /static/isa/app/lib/VisitorAPI.js
+1796724245.513 req hit GET static.qovani.com /libtrc/tr5?type=pixel&publisher=foxcorp1-foxnews
+1796724247.597 req hit GET prod-foxkit.kts.fox /js/sdk/event/v10.7.0/event.js
+1796724262.841 req miss POST headfresher.com /khg6s9rv/02ws747lmzicyqoz?r=1
+1796724279.429 dns A static.foxnews.com
+1796724279.445 dns A cdn.ketchjs.com
+1796724279.534 dns A prod.idgraph.dt.fox
+1796724279.547 req hit GET static.foxnews.com /static/leap/ext/shims/ld.js?v=202412181552
+1796724279.693 dns A prod.pyxis.atp.fox
+1796724279.960 dns A configs.knotch.com
+1796724281.590 req hit GET configs.knotch.com /v2/0c1098d4-e85c-41fd-be56-6189d39234c9
+1796724291.747 dns A static.tblcontent.com
+1796724292.170 req miss GET static.tblcontent.com /libtrc/foxcorp1-foxnews/loader.privacy.js
+1796724293.290 req hit GET cdn.ketchjs.com /ketchtag/stable/v2.12/ketch-sdk.js
+1796724294.313 req hit OPTIONS prod.idgraph.dt.fox /api/v2/item
+1796724294.973 req hit OPTIONS prod.pyxis.atp.fox /pyxis/submit
+1796724295.734 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/utils/cookie.js
+1796724295.783 req hit GET static.foxnews.com /static/orion/scripts/fox-news/noticias/ag.app.js
+1796724296.108 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/modules/header.js
+1796724296.170 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/utils/sessionStorage.js
+1796724296.320 dns A www.foxnews.com
+1796724296.810 page news2 dcl 240206
+1796724298.935 req hit GET prod-foxkit.kts.fox /js/sdk/event/v10.7.0/event-service.js
+1796724304.129 req hit POST prod.idgraph.dt.fox /api/v2/item
+1796724304.185 dns A frontdoor.knotch.it
+1796724304.278 req hit POST prod.pyxis.atp.fox /pyxis/submit
+1796724305.044 req near GET frontdoor.knotch.it /ingress?browser_url=https%3A%2F%2Fwww.foxnews.com%2F&root_browser_url=https%3A%2F%2Fwww.foxnews.com%2F&canonical_url=ht
+1796724306.189 req hit GET static.foxnews.com /static/leap/ext/shims/jq.js?v=202412181552
+1796724309.804 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/utils/localStorage.js
+1796724309.881 req near GET static.foxnews.com /static/orion/scripts/core/utils/cache.js?cb=20261285130
+1796724310.046 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/modules/scroll-up-header.js
+1796724317.567 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/helper.js
+1796724318.678 dns A loki-ingest.fox.com
+1796724318.698 dns A prod1.fes.kts.fox
+1796724322.663 dns A my.foxnews.com
+1796724323.290 req hit GET global.ketchcdn.com /web/v3/ip
+1796724324.127 req hit GET my.foxnews.com /xd-channel.html?_x_auth=foxid&
+1796724328.181 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/modules/market-indexes.js
+1796724329.169 req miss GET static.foxnews.com /static/leap/sites/fnc/metrics.js?v=202412181552
+1796724329.478 req hit OPTIONS loki-ingest.fox.com /loki/api/v1/push
+1796724330.517 req hit OPTIONS prod1.fes.kts.fox /evs/fn
+1796724330.748 req miss GET static.foxnews.com /static/orion/scripts/core/base/app/utils/detector.js
+1796724340.482 req hit POST loki-ingest.fox.com /loki/api/v1/push
+1796724340.750 req hit POST prod1.fes.kts.fox /evs/fn
+1796724340.830 req miss GET static.foxnews.com /static/orion/scripts/core/base/app/modules/apps-flyer.js
+1796724344.686 dns A player.h-cdn.com
+1796724345.104 dns A pix.pub
+1796724345.292 dns A static.trueanthem.com
+1796724345.889 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796724346.167 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796724347.708 req miss GET my.foxnews.com /v2/scripts/libs.js?v=v3.11.0
+1796724348.046 req near GET static.foxnews.com /static/isa/core.js?v=v3.11.0
+1796724348.333 req miss GET pix.pub /t.png?l=foxnews-pix-fox-news-reach-and-frequency-062d298b-c587-4c31-a1b7-81d0d182403b&t=84371.51252983091
+1796724349.295 req miss GET my.foxnews.com /v2/scripts/ag.app.js?v=v3.11.0
+1796724349.579 req miss GET static.trueanthem.com /scripts/ta.js
+1796724351.721 req miss GET global.ketchcdn.com /web/v3/config/fds/foxnews_web/production/california/en/config.json?hash=7660332380418255695
+1796724351.736 dns A global.ketchcdn.com
+1796724352.402 req near GET static.foxnews.com /static/orion/scripts/core/utils/geo.js?cb=1796724329852
+1796724354.230 req hit GET static.foxnews.com /static/isa/core-app.js
+1796724367.903 req miss GET my.foxnews.com /v2/scripts/ag.app.js?v=v3.11.0
+1796724389.966 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796724390.028 page news2 timeout
+1796724390.361 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796724394.234 dns A a57.foxnews.com
+1796724394.299 dns A www.foxbusiness.com
+1796724394.302 dns A cdn.livefyre.com
+1796724394.320 dns A nation.foxnews.com
+1796724394.369 dns A www.foxweather.com
+1796724394.370 dns A shop.foxnews.com
+1796724394.374 dns A radio.foxnews.com
+1796724394.436 dns A www.fox.com
+1796724394.440 dns A foxcareers.com
+1796724394.458 dns A www.foxadvertising.com
+1796724394.484 dns A press.foxnews.com
+1796724394.486 dns A www.facebook.com
+1796724394.536 dns A twitter.com
+1796724394.603 dns A www.instagram.com
+1796724394.643 dns A flipboard.com
+1796724394.644 dns A www.youtube.com
+1796724394.678 dns A www.linkedin.com
+1796724394.723 dns A foxnews.slack.com
+1796724394.764 dns A open.spotify.com
+1796724394.814 dns A www.iheart.com
+1796724394.831 dns A privacy.foxnews.com
+1796724394.873 dns A help.foxnews.com
+1796724394.878 dns A go.factset.com
+1796724394.883 dns A www.factset.com
+1796724394.959 dns A lipperalpha.refinitiv.com
+1796724394.978 dns A fox.com
+1796724395.020 dns A try.nation.foxnews.com
+1796724395.334 page news2 onload 344178
+1796724395.425 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796724395.466 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796724397.431 req hit POST loki-ingest.fox.com /loki/api/v1/push
+1796724397.448 req hit POST prod1.fes.kts.fox /evs/fn
+1796724399.257 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796724399.376 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796724400.870 req hit POST loki-ingest.fox.com /loki/api/v1/push
+1796724400.881 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796724400.915 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796724402.114 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796724402.196 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796724405.529 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796724405.554 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796724408.176 nav 4 news
+1796724409.348 dns A www.cbsnews.com
+1796724409.392 dns A www.cbsnews.com
+1796724409.738 req hit GET www.cbsnews.com /
+1796724413.214 req hit POST loki-ingest.fox.com /loki/api/v1/push
+1796724413.246 req hit POST prod1.fes.kts.fox /evs/fn
+1796724414.381 dns A cdn.privacy.paramount.com
+1796724414.479 dns A assets3.cbsnewsstatic.com
+1796724414.498 dns A assets1.cbsnewsstatic.com
+1796724414.562 dns A assets2.cbsnewsstatic.com
+1796724415.371 dns A disco.headliner.link
+1796724415.400 dns A substackcdn.com
+1796724416.596 req hit GET cdn.privacy.paramount.com /dist/optanon-v2.0.0.js
+1796724417.056 req hit GET disco.headliner.link /d/cbsnews/web/js/widget.js
+1796724417.606 req hit GET global.ketchcdn.com /web/v3/config/cbs_news/cbsnews/boot.js
+1796724443.327 page news dcl 33954
+1796724443.556 req hit GET cdn.ketchjs.com /ketchtag/stable/v2.12/ketch-sdk.js
+1796724450.502 req hit GET global.ketchcdn.com /web/v3/ip
+1796724453.358 dns A apv-launcher.minute-ly.com
+1796724453.890 req hit GET apv-launcher.minute-ly.com /api/launcher/MIN-903100.js
+1796724454.165 req hit GET global.ketchcdn.com /web/v3/config/cbs_news/cbsnews/production/us_general/en-US/config.json?hash=3607593082369242968
+1796724455.172 dns A headfresher.com
+1796724455.956 dns A snippet.minute-ly.com
+1796724457.606 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/get
+1796724457.613 req near POST global.ketchcdn.com /web/v2/log?hasConsent=true&url=https%3A%2F%2Fwww.cbsnews.com%2F&property=cbsnews&environment=production&jurisdiction=us
+1796724462.675 dns A www.cbssports.com
+1796724462.684 dns A www.paramountplus.com
+1796724462.689 dns A www.thefp.com
+1796724462.729 dns A pages.beamery.com
+1796724462.749 dns A x.com
+1796724462.759 dns A instagram.com
+1796724462.781 dns A www.viacomcbsprivacy.com
+1796724462.809 dns A privacy.paramount.com
+1796724462.814 dns A legal.paramount.com
+1796724462.834 dns A www.paramount.com
+1796724462.866 dns A help.cbsnews.com
+1796724462.873 dns A www.cbs.com
+1796724462.893 dns A ombudsman.cbsnews.com
+1796724462.918 dns A cbsi-d.openx.net
+1796724463.180 page news onload 56182
+1796724463.628 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/update
+1796724468.960 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/get
+1796724472.856 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/update
+1796724507.851 req hit GET www.cbsnews.com /tealium/utag.js?v=202610161439
+1796724513.170 req hit POST headfresher.com /lu87qcshwhbr0yql4ar5k3jz
+1796724513.940 dns A imasdk.googleapis.com
+1796724514.140 dns A at.cbsi.com
+1796724516.094 req hit GET cdn.privacy.paramount.com /dist/optanon-v2.0.0.js
+1796724516.114 req hit GET global.ketchcdn.com /web/v3/config/cbs_news/cbsnews/boot.js
+1796724516.518 req hit GET imasdk.googleapis.com /js/sdkloader/ima3_dai.js
+1796724516.519 req hit GET imasdk.googleapis.com /js/sdkloader/ima3.js
+1796724520.036 req hit GET at.cbsi.com /fmscw/dist/prod/fms-cw-web.min.js
+1796724522.588 dns A cdn.ketchjs.com
+1796724525.001 req hit POST headfresher.com /lu87qcshwhbr0yql4ar5k3jz
+1796724525.912 req hit GET cdn.ketchjs.com /ketchtag/stable/v2.12/ketch-sdk.js
+1796724528.088 dns A static.qovani.com
+1796724528.136 dns A static.qovani.com
+1796724528.707 req hit GET static.qovani.com /libtrc/tr5?type=pixel&publisher=cbsinteractive-cbsnews
+1796724530.130 page news after 66110 ticks 3 lag 65810 worst 39386
+1796724544.703 dns A video-api-ipv4.cbssports.com
+1796724545.405 req hit OPTIONS video-api-ipv4.cbssports.com /vms/fms/proxy/v2
+1796724547.130 req hit POST video-api-ipv4.cbssports.com /vms/fms/proxy/v2
+1796724549.706 dns A global.ketchcdn.com
+1796724549.859 req hit GET global.ketchcdn.com /web/v3/ip
+1796724552.455 req hit GET global.ketchcdn.com /web/v3/config/cbs_news/cbsnews/production/us_general/en-US/config.json?hash=3607593082369242968
+1796724552.826 req hit GET at.cbsi.com /lib/dist/prod/bidbarrel-cbsnews.min.js?v=1a514417844419cbf8360d8ec3d06b8b
+1796724556.756 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/get
+1796724556.763 req near POST global.ketchcdn.com /web/v2/log?hasConsent=true&url=https%3A%2F%2Fwww.cbsnews.com%2Fembed%2Fvideo%2F&property=cbsnews&environment=production
+1796724557.057 nav 5 recipe
+1796724559.563 dns A www.simplyrecipes.com
+1796724560.007 req hit GET www.simplyrecipes.com /recipes/chocolate_chip_cookies/
+1796724560.407 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/update
+1796724563.138 req near POST global.ketchcdn.com /web/v2/log?hasConsent=true&url=https%3A%2F%2Fwww.cbsnews.com%2F&property=cbsnews&environment=production&jurisdiction=us
+1796724563.235 req near POST global.ketchcdn.com /web/v2/log?hasConsent=true&url=https%3A%2F%2Fwww.cbsnews.com%2Fembed%2Fvideo%2F&property=cbsnews&environment=production
+1796724564.290 dns A cdn.jwplayer.com
+1796724566.336 req hit GET cdn.jwplayer.com /v2/media/kVwfioMG/poster.jpg?width=720
+1796724572.178 req hit POST global.ketchcdn.com /web/v3/consent/cbs_news/get
+1796724661.099 page recipe dcl 61318
+1796724687.760 dns A www.myrecipes.com
+1796724687.763 dns A www.facebook.com
+1796724687.764 dns A www.instagram.com
+1796724687.814 dns A www.youtube.com
+1796724687.821 dns A www.amazon.com
+1796724687.829 dns A www.pinterest.com
+1796724687.858 dns A www.verybestbaking.com
+1796724687.874 dns A www.people.inc
+1796724693.459 page recipe onload 122884
+1796724693.648 dns A d30qdagvt44524.cloudfront.net
+1796724693.730 dns A openads-cdn.adsrvr.org
+1796724694.884 dns A dotdash-meredith.solutions.cdn.optable.co
+1796724695.874 req hit GET d30qdagvt44524.cloudfront.net /production/segments?muid=27fb71f0-2a4e-4883-b42f-22295cf99507
+1796724730.674 dns A us.edge.optable.co
+1796724730.932 req near GET us.edge.optable.co /config?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724732.311 req hit GET cdn.jwplayer.com /v2/media/kVwfioMG/poster.jpg?width=720
+1796724744.943 req near OPTIONS us.edge.optable.co /witness?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724744.950 req near OPTIONS us.edge.optable.co /identify?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724745.139 req near OPTIONS us.edge.optable.co /identify?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724745.191 req miss OPTIONS us.edge.optable.co /profile?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724745.323 req near OPTIONS us.edge.optable.co /identify?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724745.358 dns A fb.html-load.com
+1796724745.816 page recipe after 54970 ticks 1 lag 54870 worst 54870
+1796724745.823 dns A www.simplyrecipes.com
+1796724745.872 dns A content.jwplatform.com
+1796724746.087 req near POST us.edge.optable.co /witness?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724746.115 req near POST us.edge.optable.co /identify?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724746.147 req near POST us.edge.optable.co /identify?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724746.300 req near POST us.edge.optable.co /identify?osdk=web-v0.63.1&sid=RzGXlTbQyNVAYLnbM2wpVQ&t=ddm&o=simplyrecipes-com&cookies=no&passport=
+1796724746.532 req miss GET fb.html-load.com /_vendors-assets/D9h_i.js
+1796724747.027 req miss GET content.jwplatform.com /libraries/rhVA9tE7.js
+1796724754.152 dns A forms.simplyrecipes.com
+1796724754.220 dns A df0wuqg8e68zm.cloudfront.net
+1796724754.873 req miss GET df0wuqg8e68zm.cloudfront.net /bundle.js
+1796724754.892 nav 6 howto
+1796724755.319 req miss GET forms.simplyrecipes.com /w37htfhcq2/vendor/eb12bed2-1cdd-464a-881a-329664440229/lightbox_speed.js
+1796724758.604 dns A www.wikihow.com
+1796724760.149 req hit GET www.wikihow.com /Make-Pancakes
+1796724768.198 dns A dn0qt3r0xannq.cloudfront.net
+1796724770.805 req hit GET dn0qt3r0xannq.cloudfront.net /wikihow-U9vUCixaae/wikihow-longform/prebid-load.js
+1796724770.822 req hit GET www.wikihow.com /x/zscsucgm?
+1796724801.108 dns A news.google.com
+1796724802.396 dns A raven-edge.aditude.io
+1796724802.616 dns A static.kueezrtb.com
+1796724802.680 dns A edge.aditude.io
+1796724803.845 dns A i.ytimg.com
+1796724804.407 req near POST www.wikihow.com /Sw8ygTkoeJ/7FLWocMe9l?events=%5B%5B%22article_preferred_source_click_kp%22%2C%7B%22page_type%22%3A%22article%22%7D%5D%2
+1796724804.655 req hit GET dn0qt3r0xannq.cloudfront.net /wikihow-U9vUCixaae/wikihow-longform/prebid-wrapper.js
+1796724804.701 req hit GET news.google.com /swg/js/v1/publisher.mjs
+1796724805.590 req hit GET raven-edge.aditude.io /raven/wikihow-main-p9dD8/library.js
+1796724806.028 req hit GET i.ytimg.com /vi/QJQuOfPvu3c/hqdefault.jpg
+1796724806.082 req hit GET i.ytimg.com /vi/P5mMWBCe7YM/hqdefault.jpg
+1796724806.423 req hit GET i.ytimg.com /vi/BQ7N586D0AI/hqdefault.jpg
+1796724809.424 dns A track.kueezrtb.com
+1796724810.445 req near POST track.kueezrtb.com /dye?_=1796724779648&type=latest:boot&ac=2&acm=g3l&h=www.wikihow.com&uri=%2FMake-Pancakes&furl=https%3A%2F%2Fwww.wikihow
+1796724827.368 dns A raven-static.aditude.io
+1796724827.730 req near GET static.kueezrtb.com /js/latest.js?_=1796723909366
+1796724831.080 dns A solutions.cdn.optable.co
+1796724831.667 req hit GET solutions.cdn.optable.co /aditude/sdk.js
+1796724865.375 dns A geo.aditude.io
+1796724866.717 req near GET track.kueezrtb.com /dye?ac=2&acm=G3L&uid=b9adfe338b13d6ef&sid=d5eff4ac43122fd2&pvi=c1b2d842c84a7ab0&h=www.wikihow.com&wh=785x421&b=&bv=&dev
+1796724866.806 req near GET track.kueezrtb.com /dye?ac=2&acm=G3L&uid=b9adfe338b13d6ef&sid=d5eff4ac43122fd2&pvi=c1b2d842c84a7ab0&h=www.wikihow.com&wh=785x421&b=&bv=&dev
+1796724866.938 req near GET track.kueezrtb.com /dye?ac=2&acm=G3L&uid=b9adfe338b13d6ef&sid=d5eff4ac43122fd2&pvi=c1b2d842c84a7ab0&h=www.wikihow.com&wh=785x421&b=&bv=&dev
+1796724867.011 dns A u.kueezrtb.com
+1796724867.440 req near GET u.kueezrtb.com /fpd?_=1796724837202&yv=69610a&h=www.wikihow.com
+1796724871.738 req near GET us.edge.optable.co /config?osdk=web-v0.66.0&sid=q-Ryma-_pr74o8AELyQF2Q&t=aditude&o=wikihow-com&cookies=no&passport=
+1796724871.795 req near GET us.edge.optable.co /config?osdk=web-v0.66.0&sid=llKQIsFcp_xFsxXdrjspnA&t=analytics&o=analytics&ro=true&cookies=no&passport=
+1796724871.928 page howto dcl 115138
+1796724872.354 req hit GET geo.aditude.io /raven
+1796724873.658 req hit POST www.wikihow.com /Sw8ygTkoeJ/7FLWocMe9l?events=%5B%5B%22all_footer_social_links_click_go_em%22%2C%7B%7D%5D%2C%5B%22article_expert_intervi
+1796724874.121 req near GET track.kueezrtb.com /dye?ac=2&acm=G3L&uid=b9adfe338b13d6ef&sid=d5eff4ac43122fd2&pvi=c1b2d842c84a7ab0&h=www.wikihow.com&wh=785x421&b=&bv=&dev
+1796724875.902 req hit GET raven-edge.aditude.io /api/v1/ravenconfig?ppid=wikihow-main-p9dD8&geo=US
+1796724878.036 dns A www.facebook.com
+1796724878.045 dns A twitter.com
+1796724878.048 dns A www.food.com
+1796724878.082 dns A www.foodnetwork.com
+1796724878.102 dns A www.bbcgoodfood.com
+1796724878.103 dns A www.taste.com.au
+1796724878.129 dns A recipes.net
+1796724878.156 dns A fr.wikihow.com
+1796724878.159 dns A es.wikihow.com
+1796724878.178 dns A de.wikihow.com
+1796724878.211 dns A www.wikihow.it
+1796724878.219 dns A nl.wikihow.com
+1796724878.241 dns A ru.wikihow.com
+1796724878.259 dns A zh.wikihow.com
+1796724878.273 dns A id.wikihow.com
+1796724878.294 dns A th.wikihow.com
+1796724878.311 dns A ar.wikihow.com
+1796724878.325 dns A hi.wikihow.com
+1796724878.351 dns A www.wikihow.vn
+1796724878.367 dns A ko.wikihow.com
+1796724878.381 dns A www.wikihow.jp
+1796724878.407 dns A www.wikihow.com.tr
+1796724878.419 dns A www.wikihow.cz
+1796724878.434 dns A www.pinterest.com
+1796724878.456 dns A www.instagram.com
+1796724878.473 dns A www.tiktok.com
+1796724878.486 dns A x.com
+1796724878.499 dns A www.youtube.com
+1796724878.846 page howto onload 127482
+1796724879.895 dns A match.aditude.cloud
+1796724885.411 req near POST www.wikihow.com /Sw8ygTkoeJ/7FLWocMe9l?events=%5B%5B%22article_video_tip_submit_click_go_tc%22%2C%7B%7D%5D%2C%5B%22article_tip_submit_ec
+1796724885.928 req miss GET match.aditude.cloud /sync.js
+1796724891.109 dns A event-ingestor.judy.pnap.aditude.cloud
+1796724891.655 req miss POST event-ingestor.judy.pnap.aditude.cloud /v1/
+1796724892.987 req miss POST event-ingestor.judy.pnap.aditude.cloud /v1/
+1796724906.364 req miss GET www.wikihow.com /captions/9/9b/Make-Pancakes-Step-5-Version-3.360p.vtt
+1796724911.153 req miss GET www.wikihow.com /captions/1/1d/Make-Pancakes-Step-6-Version-3.360p.vtt
+1796724915.567 page howto after 35376 ticks 10 lag 34376 worst 7952
+1796724916.537 req miss GET www.wikihow.com /images/thumb/8/87/Make-Pancakes-Step-8-Version-3.jpg/550px-nowatermark-Make-Pancakes-Step-8-Version-3.jpg
+1796724916.790 req miss GET www.wikihow.com /video/7/7c/Make%20Pancakes%20Step%208%20Version%203.360p.mp4
+1796724922.312 nav 7 news2
+1796724923.428 dns A www.foxnews.com
+1796724923.883 req hit GET www.foxnews.com /
+1796724929.178 dns A static.foxnews.com
+1796724929.241 dns A config.aps.amazon-adsystem.com
+1796724929.326 dns A client.aps.amazon-adsystem.com
+1796724929.472 dns A fonts.googleapis.com
+1796724929.744 dns A a57.foxnews.com
+1796724929.915 req hit GET static.foxnews.com /static/strike/loader.js
+1796724931.578 dns A headfresher.com
+1796724933.118 req hit GET static.foxnews.com /static/strike/scripts/libs/prebid.js
+1796724933.367 req hit GET static.foxnews.com /static/orion/styles/css/fox-news/home-v3.rs.css?v=202612854
+1796724933.386 req hit GET static.foxnews.com /static/orion/scripts/core/ag.core.js?v=202612854
+1796724933.397 req hit GET static.foxnews.com /static/isa/core.js?v=202612854
+1796724933.617 req hit GET config.aps.amazon-adsystem.com /configs/3023
+1796724934.226 req hit GET static.foxnews.com /static/orion/scripts/fox-news/hp-v3/ag.app.js?v=202612854
+1796724934.417 req hit GET client.aps.amazon-adsystem.com /publisher.js
+1796724938.117 req hit GET static.foxnews.com /static/orion/styles/img/fox-news/favicons/android-chrome-192x192.png
+1796724938.761 req hit GET static.foxnews.com /static/strike/ver/app.v264.2.js
+1796724947.134 req near GET headfresher.com /public/js/qf7i9lolh/0w6.js?r=1
+1796724947.417 req miss GET www.foxnews.com /favicon.ico
+1796724954.194 req near GET static.foxnews.com /static/orion/scripts/core/utils/geo.js?cb=1796724917882
+1796724954.218 req hit GET static.foxnews.com /static/orion/scripts/core/utils/modulr/master.js
+1796724954.234 req hit GET static.foxnews.com /static/isa/core-app.js
+1796724954.343 req near GET static.foxnews.com /static/orion/scripts/core/utils/geo.js?cb=1796724921836&v=v264.2
+1796724960.268 req hit GET static.foxnews.com /static/orion/scripts/core/components/ag.app.js
+1796724971.942 req hit GET static.foxnews.com /static/strike/scripts/libs/lodash.js?v=v264.2
+1796724981.500 req hit GET static.foxnews.com /static/isa/app/lib/storage-api.js
+1796725001.756 dns A fonts.gstatic.com
+1796725002.404 req hit GET static.foxnews.com /static/orion/scripts/core/video/ag.app.js
+1796725004.043 req hit GET static.foxnews.com /static/isa/app/lib/omtr_code.js
+1796725004.296 dns A player.h-cdn.com
+1796725004.502 dns A www.knotch-cdn.com
+1796725004.540 dns A global.ketchcdn.com
+1796725005.211 dns A prod.fennec.atp.fox
+1796725006.265 req miss POST headfresher.com /khg6s9rv/02ws747lmzicyqoz
+1796725045.007 req hit GET static.foxnews.com /static/isa/app/lib/afpid.js
+1796725045.038 req hit GET static.foxnews.com /static/isa/app/lib/fox-profile.js
+1796725045.065 req hit GET static.foxnews.com /static/isa/app/lib/xid.js
+1796725045.217 req hit GET static.foxnews.com /static/isa/app/lib/graphApi.js
+1796725045.300 req hit GET static.foxnews.com /static/isa/app/lib/VisitorAPI.js
+1796725045.407 req hit GET static.foxnews.com /static/isa/app/lib/event_sdk.js
+1796725045.455 req hit GET static.foxnews.com /static/leap/core.js
+1796725045.627 req hit GET static.foxnews.com /static/isa/app/lib/bing.js
+1796725045.881 req hit GET static.foxnews.com /static/isa/app/lib/braze_sdk.js
+1796725046.105 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/modules/referral.js
+1796725046.210 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/utils/environment.js
+1796725048.038 req hit GET player.h-cdn.com /loader.js?customer=foxnews
+1796725048.951 req miss GET prod.fennec.atp.fox /js/fennec.js
+1796725049.575 req hit GET www.knotch-cdn.com /ktag/latest/ktag.min.js?accountId=0c1098d4-e85c-41fd-be56-6189d39234c9
+1796725050.188 req hit GET global.ketchcdn.com /web/v3/config/fds/foxnews_web/boot.js
+1796725051.790 req hit GET static.foxnews.com /static/orion/scripts/core/templates/ag.app.js
+1796725056.188 dns A api.strike.fox
+1796725056.388 dns A contributor.google.com
+1796725056.888 dns A static.qovani.com
+1796725058.247 req hit GET static.qovani.com /libtrc/tr5?type=pixel&publisher=foxcorp1-foxnews
+1796725091.890 req miss POST headfresher.com /khg6s9rv/02ws747lmzicyqoz?r=1
+1796725096.658 req hit GET static.foxnews.com /static/strike/scripts/libs/google.funding.choices.js
+1796725097.149 req hit GET api.strike.fox /ctx/v1/tags?x-api-key=bgAMJkLmh43vgYX7ubKF77D1zPwmFBPs&provider=dv,mobian&url=https%3A%2F%2Fwww.foxnews.com%2F
+1796725100.465 req hit GET static.foxnews.com /static/isa/app/lib/VisitorAPI.js
+1796725100.507 dns A prod-foxkit.kts.fox
+1796725107.795 dns A prod.idgraph.dt.fox
+1796725107.880 dns A prod.pyxis.atp.fox
+1796725109.044 req hit POST prod.idgraph.dt.fox /api/v2/item
+1796725109.929 req hit POST prod.pyxis.atp.fox /pyxis/submit
+1796725110.596 dns A static.tblcontent.com
+1796725111.592 req hit GET static.foxnews.com /static/orion/scripts/core/utils/modernizr.js
+1796725111.672 req hit GET static.foxnews.com /static/orion/scripts/core/auth/ag.app.js
+1796725111.753 dns A configs.knotch.com
+1796725111.799 dns A cdn.ketchjs.com
+1796725113.578 req hit GET static.foxnews.com /static/leap/ext/shims/ld.js?v=202412181552
+1796725114.074 req miss GET static.tblcontent.com /libtrc/foxcorp1-foxnews/loader.privacy.js
+1796725115.150 req hit GET cdn.ketchjs.com /ketchtag/stable/v2.12/ketch-sdk.js
+1796725116.543 page news2 dcl 192660
+1796725134.291 dns A frontdoor.knotch.it
+1796725134.333 dns A frontdoor.knotch.it
+1796725134.536 dns A static.foxnews.com
+1796725135.068 req near GET frontdoor.knotch.it /ingress?browser_url=https%3A%2F%2Fwww.foxnews.com%2F&root_browser_url=https%3A%2F%2Fwww.foxnews.com%2F&canonical_url=ht
+1796725140.571 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/utils/sessionStorage.js
+1796725140.599 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/modules/header.js
+1796725140.696 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/utils/cookie.js
+1796725140.788 req hit GET static.foxnews.com /static/orion/scripts/fox-news/noticias/ag.app.js
+1796725141.618 req hit GET static.foxnews.com /static/leap/ext/shims/jq.js?v=202412181552
+1796725157.719 req hit GET global.ketchcdn.com /web/v3/ip
+1796725157.859 dns A pix.pub
+1796725157.921 dns A static.trueanthem.com
+1796725158.690 req miss GET pix.pub /t.png?l=foxnews-pix-fox-news-reach-and-frequency-062d298b-c587-4c31-a1b7-81d0d182403b&t=746755.1517285778
+1796725159.555 req near GET static.foxnews.com /static/orion/scripts/core/utils/cache.js?cb=202612851530
+1796725159.612 dns A loki-ingest.fox.com
+1796725159.617 dns A prod1.fes.kts.fox
+1796725160.720 req hit POST prod1.fes.kts.fox /evs/fn
+1796725161.399 req hit POST loki-ingest.fox.com /loki/api/v1/push
+1796725162.106 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725162.415 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725165.982 req miss GET static.trueanthem.com /scripts/ta.js
+1796725170.903 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/modules/scroll-up-header.js
+1796725170.959 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/utils/localStorage.js
+1796725173.436 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/helper.js
+1796725177.177 req miss GET static.foxnews.com /static/leap/sites/fnc/metrics.js?v=202412181552
+1796725178.107 dns A my.foxnews.com
+1796725180.715 req hit GET static.foxnews.com /static/orion/scripts/core/base/app/modules/market-indexes.js
+1796725182.172 req hit GET my.foxnews.com /xd-channel.html?_x_auth=foxid&
+1796725182.197 req miss GET global.ketchcdn.com /web/v3/config/fds/foxnews_web/production/california/en/config.json?hash=7660332380418255695
+1796725186.025 req miss GET static.foxnews.com /static/orion/scripts/core/base/app/utils/detector.js
+1796725186.399 req hit POST loki-ingest.fox.com /loki/api/v1/push
+1796725196.243 req miss GET static.foxnews.com /static/orion/scripts/core/base/app/modules/apps-flyer.js
+1796725202.227 req miss GET my.foxnews.com /v2/scripts/libs.js?v=v3.11.0
+1796725202.251 req near GET static.foxnews.com /static/isa/core.js?v=v3.11.0
+1796725202.375 req miss GET my.foxnews.com /v2/scripts/ag.app.js?v=v3.11.0
+1796725204.359 req near GET static.foxnews.com /static/orion/scripts/core/utils/geo.js?cb=1796725170702
+1796725205.960 req hit GET static.foxnews.com /static/isa/core-app.js
+1796725210.502 req miss GET my.foxnews.com /v2/scripts/ag.app.js?v=v3.11.0
+1796725212.205 dns A a57.foxnews.com
+1796725212.257 dns A www.foxnews.com
+1796725212.259 dns A cdn.livefyre.com
+1796725212.275 dns A www.foxbusiness.com
+1796725212.311 dns A nation.foxnews.com
+1796725212.320 dns A radio.foxnews.com
+1796725212.334 dns A www.foxweather.com
+1796725212.357 dns A shop.foxnews.com
+1796725212.364 dns A www.fox.com
+1796725212.383 dns A foxcareers.com
+1796725212.417 dns A www.foxadvertising.com
+1796725212.428 dns A press.foxnews.com
+1796725212.444 dns A www.facebook.com
+1796725212.472 dns A twitter.com
+1796725212.486 dns A www.instagram.com
+1796725212.513 dns A www.youtube.com
+1796725212.527 dns A flipboard.com
+1796725212.557 dns A www.linkedin.com
+1796725212.563 dns A foxnews.slack.com
+1796725212.580 dns A open.spotify.com
+1796725212.641 dns A privacy.foxnews.com
+1796725212.646 dns A www.iheart.com
+1796725212.651 dns A help.foxnews.com
+1796725212.704 dns A go.factset.com
+1796725212.708 dns A www.factset.com
+1796725212.718 dns A lipperalpha.refinitiv.com
+1796725212.767 dns A fox.com
+1796725212.776 dns A try.nation.foxnews.com
+1796725213.906 page news2 onload 289650
+1796725214.015 dns A player.h-cdn.com
+1796725214.019 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725214.091 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725217.860 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725217.910 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725219.048 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725219.219 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725221.227 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725221.263 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725223.483 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725223.512 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725224.912 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725224.946 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725226.596 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725226.638 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725229.562 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725229.610 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725231.774 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725231.831 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725234.458 req hit POST loki-ingest.fox.com /loki/api/v1/push
+1796725234.527 req hit POST prod1.fes.kts.fox /evs/fn
+1796725235.798 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725235.888 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725237.096 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725241.079 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725241.109 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725243.528 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725243.576 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725245.846 page news2 timeout
+1796725245.999 page news2 after 31412 ticks 3 lag 31112 worst 19566
+1796725247.139 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725247.181 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725248.050 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725248.798 req near GET player.h-cdn.com /loader.js?customer=foxnews&no_conf=true&md5=937924-64507981
+1796725248.834 req miss GET player.h-cdn.com /config.js?customer=foxnews&md5=346659-6e0ce82a
+1796725250.184 done
+1796725251.174 req hit OPTIONS loki-ingest.fox.com /loki/api/v1/push
+1796725251.683 req hit POST loki-ingest.fox.com /loki/api/v1/push
+1796725253.753 req miss GET www.foxnews.com /favicon.ico
+1796725253.932 req miss GET www.foxnews.com /favicon.ico

@@ -20,13 +20,15 @@ for (var i = 0; i < types.length; i++) log("canPlayType " + types[i] + " -> '" +
 log("MSE " + (window.MediaSource ? "yes" : "no") +
     (window.MediaSource ? " mp4:" + MediaSource.isTypeSupported('video/mp4; codecs="avc1.4d401e"') +
      " webm-vp9:" + MediaSource.isTypeSupported('video/webm; codecs="vp9"') : ""));
-var clips = ["h264-noaudio.mp4"], n = 0;
+var clips = (location.search.slice(1) || "bbb360-noaudio.mp4").split(","), n = 0;
 function stats(tag) {
   var e = v.error ? " error=" + v.error.code + (v.error.message ? " " + v.error.message : "") : "";
   log(tag + " t=" + v.currentTime.toFixed(2) + " rs=" + v.readyState + " paused=" + v.paused +
       " decoded=" + v.mozDecodedFrames + " presented=" + v.mozPresentedFrames +
       " painted=" + v.mozPaintedFrames + " delay=" + (v.mozFrameDelay || 0).toFixed(3) +
-      " size=" + v.videoWidth + "x" + v.videoHeight + e);
+      " size=" + v.videoWidth + "x" + v.videoHeight + e +
+      (v.getVideoPlaybackQuality ? " total=" + v.getVideoPlaybackQuality().totalVideoFrames +
+       " dropped=" + v.getVideoPlaybackQuality().droppedVideoFrames : ""));
 }
 function next() {
   if (n >= clips.length) { log("done"); return; }
@@ -38,7 +40,7 @@ function next() {
   timer = setInterval(function () {
     ticks++;
     stats(c + " +" + Math.round((Date.now() - t0) / 1000) + "s");
-    if (ticks >= 8) { clearInterval(timer); v.onerror = null; v.pause(); setTimeout(next, 1000); }
+    if (ticks >= 7) { clearInterval(timer); v.onerror = null; v.pause(); setTimeout(next, 1000); }
   }, 5000);
 }
 setTimeout(next, 2000);

@@ -48,7 +48,11 @@ enter its address in the "Use a custom server" field of the sync setup.
 - No CJK text unless a CJK TrueType font is installed.
 - Bitmap fonts (MS Sans Serif and the like) are hidden from web pages and
   replaced with TrueType fonts.
-- Media playback is limited and slow.
+- Video plays through the bundled FFmpeg decoders (H.264, VP8, VP9, AAC,
+  MP3); 360p is about what a fast Pentium III manages. On a slower machine,
+  try Preferences > Content > "Faster video decoding for slow computers",
+  which skips H.264 deblocking: decoding takes about 40% of the time, the
+  picture gets slightly blockier.
 - No automatic updates; check the releases page.
 - If Darkside crashes, `C:\w9xcrash.txt` has details worth attaching to an
   issue.
@@ -70,10 +74,50 @@ within run-to-run noise, and several runs were slower.
 | Scroll, 60 steps | 20.3 s | 20.1 s | 17.9 s |
 
 UXPEP also turns off WebM, the page visibility API, add-on update checks
-and the add-on blocklist, forces layer acceleration (there is none on 9x),
-and blocks ad domains through `network.dns.localDomains`. If you want an
-ad blocker, an add-on does that job better. The harness is in
-`w9x/vm/bench/`.
+and the add-on blocklist, and forces layer acceleration (there is none on
+9x). The harness is in `w9x/vm/bench/`.
+
+## Ads and trackers
+
+Ad and tracking scripts are most of the work on many sites, so blocking them
+was measured on real pages: CBS News, Fox News, Simply Recipes and wikiHow,
+recorded as Darkside itself loaded them (scripts, ad auctions and all) and
+replayed to Darkside in the Windows Me VM, with simulated DNS and server
+delays. Each page was visited twice; the numbers are totals over the eight
+visits.
+
+| | No blocking | uBlock Origin (legacy) | HOSTS file | Same list in `network.dns.localDomains` |
+|---|---|---|---|---|
+| Total page load time | 1777 s | 2168 s | 1266 s | 1320 s |
+| Longest freeze after a page loaded | 223 s | 220 s | 62 s | 73 s |
+| Requests made | 728 | 699 | 572 | 571 |
+
+The HOSTS file was Steven Black's unified list (about 80,000 host names,
+[github.com/StevenBlack/hosts](https://github.com/StevenBlack/hosts)), copied
+to `C:\WINDOWS\HOSTS`. Windows Me handled a file that size without trouble.
+Putting the same names in `network.dns.localDomains` (what UXPEP does, with
+its own 239 names) gave the same result inside the browser only. UXPEP's
+short list would have blocked 9% of the requests on these pages; Steven
+Black's blocked 22%.
+
+uBlock Origin 1.16.4 (the legacy build, with today's default filter lists)
+made pages slower on 9x: its filtering is JavaScript, and its default lists
+are large. On a 9x machine a HOSTS file is the better ad blocker.
+
+The harness (recording proxy, replay server, page timer) is in
+`w9x/vm/replay/`.
+
+## Startup
+
+Darkside no longer reads all of its DLLs ahead of loading them on 9x. In
+the Me VM that cut the first start from 115 to 97 s with 256 MB of RAM, and
+from 161 to 121 s with 128 MB; later starts went from 42 to 40 s and from 86
+to 68 s.
+
+Tried and not kept: page-aligned DLLs that 9x can page in from the file
+(`w9x/tools/align4k.py`) made warm starts slower, and building with `-Os` (keeping the JavaScript
+engine and media code at `-O2`) shrank xul.dll from 59 to 41 MB but did not
+start faster and made pages 7 to 25% slower.
 
 ## Building
 

@@ -9,7 +9,7 @@ unstripped binaries (normally <objdir>/dist/bin). Prints, per thread, how many
 samples it got, the functions it was in most (self), the functions most often
 on its stack (inclusive), and the most common stacks.
 """
-import argparse, collections, os, struct, subprocess, sys
+import argparse, bisect, collections, os, struct, subprocess, sys
 
 ADDR2LINE = "i686-w64-mingw32-addr2line"
 
@@ -78,6 +78,16 @@ class Symbolizer:
                     self.cache[(pc, k)] = "%s!%x" % (short, pc - base)
                 continue
             ib = image_base(path)
+            if os.path.getsize(path) > 400 * 1024 * 1024:
+                # addr2line needs several GB for xul.dll's DWARF; the COFF
+                # symbol table (function names only) is enough here
+                addrs, names = self.nm(path)
+                for pc, k in lst:
+                    a = ib + pc - base - (0 if k == 0 else 1)
+                    i = bisect.bisect_right(addrs, a) - 1
+                    fn = names[i] if i >= 0 else "%s!%x" % (short, pc - base)
+                    self.cache[(pc, k)] = "%s %s" % (short.split(".")[0], fn)
+                continue
             # return addresses point after the call; look up pc-1 for callers
             addrs = ["%x" % (ib + pc - base - (0 if k == 0 else 1)) for pc, k in lst]
             out = subprocess.run([ADDR2LINE, "-f", "-C", "-e", path], input="\n".join(addrs),
@@ -87,6 +97,17 @@ class Symbolizer:
                 if fn == "??":
                     fn = "%s!%x" % (short, pc - base)
                 self.cache[(pc, k)] = "%s %s" % (short.split(".")[0], fn)
+
+    def nm(self, path):
+        out = subprocess.run(["i686-w64-mingw32-nm", "-n", "--defined-only", path],
+                             capture_output=True, text=True).stdout.splitlines()
+        addrs, names = [], []
+        for line in out:
+            p = line.split(None, 2)
+            if len(p) == 3 and p[1] in "tT":
+                addrs.append(int(p[0], 16))
+                names.append(p[2].lstrip("_"))
+        return addrs, names
 
     def name(self, pc, leaf):
         return self.cache.get((pc, 0 if leaf else 1), "?%08x" % pc)

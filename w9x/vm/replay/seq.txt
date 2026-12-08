@@ -1,0 +1,4 @@
+news https://www.cbsnews.com/
+recipe https://www.simplyrecipes.com/recipes/chocolate_chip_cookies/
+howto https://www.wikihow.com/Make-Pancakes
+news2 https://www.foxnews.com/

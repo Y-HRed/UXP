@@ -35,4 +35,4 @@ class H(http.server.SimpleHTTPRequestHandler):
             log('request start.html')
         return super().do_GET()
 
-http.server.ThreadingHTTPServer(('0.0.0.0', 8000), H).serve_forever()
+http.server.ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('PORT', '8000'))), H).serve_forever()

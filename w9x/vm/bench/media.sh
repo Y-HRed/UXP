@@ -3,7 +3,8 @@
 # clips from http://10.0.2.2:8000/media/ and logs what the browser reports.
 set -u
 cd "$(dirname "$0")"
-LOG=results/media.log; mkdir -p results; : > $LOG
+NAME=${1:-media}; PREFS=${2:-}
+LOG=results/$NAME.log; mkdir -p results; : > $LOG
 VM=/home/claude/mevm
 python3 server.py $LOG & SRV=$!
 trap 'kill $SRV 2>/dev/null' EXIT
@@ -14,6 +15,7 @@ user_pref("browser.startup.page", 1);
 user_pref("browser.shell.checkDefaultBrowser", false);
 user_pref("media.autoplay.enabled", true);
 P
+  [ -n "$PREFS" ] && tr -d '\r' < "$PREFS" | grep '^user_pref'
 } | sed 's/$/\r/' > /tmp/USER.JS
 MTOOLS_SKIP_CHECK=1 mcopy -o -i $VM/xfer.img@@32256 /tmp/USER.JS ::USER.JS
 $VM/reset.sh >/dev/null
@@ -26,3 +28,5 @@ while ! grep -q " done$" $LOG && [ $s -lt 2400 ]; do
   sleep 15; s=$((s+15)); i=$((i+1)); $VM/vm.py shot media-$i >/dev/null
 done
 $VM/vm.py shot media-end >/dev/null
+$VM/vm.py cmd quit >/dev/null 2>&1
+grep -E "done|bbb|h264|ERROR" $LOG | tail -4

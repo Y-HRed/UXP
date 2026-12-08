@@ -1,0 +1,15 @@
+1796727080.923 canPlayType video/mp4; codecs="avc1.4d401e, mp4a.40.2" -> 'probably'
+1796727080.978 canPlayType video/mp4; codecs="avc1.42e01e" -> 'probably'
+1796727081.086 canPlayType audio/mp4; codecs="mp4a.40.2" -> 'probably'
+1796727081.127 canPlayType video/webm; codecs="vp8, vorbis" -> 'probably'
+1796727081.184 canPlayType video/webm; codecs="vp9, opus" -> 'probably'
+1796727081.203 canPlayType audio/mpeg -> 'maybe'
+1796727081.245 MSE yes mp4:true webm-vp9:true
+1796727112.461 bbb360-noaudio.mp4 +11s t=0.43 rs=4 paused=false decoded=60 presented=30 painted=7 delay=0.009 size=640x360 total=60 dropped=30
+1796727116.697 bbb360-noaudio.mp4 +29s t=2.00 rs=4 paused=false decoded=252 presented=30 painted=7 delay=0.009 size=640x360 total=252 dropped=222
+1796727120.157 bbb360-noaudio.mp4 +34s t=8.40 rs=4 paused=false decoded=296 presented=30 painted=7 delay=0.009 size=640x360 total=296 dropped=266
+1796727124.215 bbb360-noaudio.mp4 +37s t=10.00 rs=4 paused=false decoded=332 presented=30 painted=7 delay=0.009 size=640x360 total=332 dropped=302
+1796727126.802 bbb360-noaudio.mp4 +41s t=11.70 rs=4 paused=false decoded=370 presented=30 painted=7 delay=0.009 size=640x360 total=370 dropped=340
+1796727129.195 bbb360-noaudio.mp4 +44s t=13.33 rs=4 paused=false decoded=401 presented=30 painted=7 delay=0.009 size=640x360 total=401 dropped=371
+1796727134.626 bbb360-noaudio.mp4 +50s t=14.93 rs=4 paused=false decoded=454 presented=30 painted=7 delay=0.009 size=640x360 total=454 dropped=424
+1796727135.521 done

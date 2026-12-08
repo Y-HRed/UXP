@@ -6,8 +6,8 @@ rm -f mon.sock
 FLOPPY=()
 BOOT="c"
 if [ "${1:-}" = "floppy" ]; then FLOPPY=(-drive file=bootnojo.img,format=raw,if=floppy); BOOT="a"; fi
-exec qemu-system-i386 \
-  -M pc -cpu ${VMCPU:-pentium3,+sse2},-apic -m 256 -smp 1 \
+exec taskset -c ${VMPIN:-0} qemu-system-i386 \
+  -M pc -cpu ${VMCPU:-pentium3,+sse2},-apic -m ${VMRAM:-256} -smp 1 \
   -drive file=work.qcow2,format=qcow2,if=ide,index=0 \
   -drive file=xfer.img,format=raw,if=ide,index=1 \
   -cdrom "${CD:-winme.iso}" "${FLOPPY[@]}" -boot order=$BOOT \

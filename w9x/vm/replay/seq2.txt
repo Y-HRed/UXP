@@ -1,0 +1,3 @@
+howto https://www.wikihow.com/Make-Pancakes
+recipe https://www.simplyrecipes.com/recipes/chocolate_chip_cookies/
+news2 https://www.foxnews.com/
