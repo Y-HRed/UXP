@@ -1,6 +1,7 @@
 /* Glyph-index GDI functions for Windows 9x, built on Uniscribe (usp10.dll,
    which ships with Me and with IE5.5+ on 98). Approach as in KernelEx. */
 #include "w9xutil.h"
+#include <stdlib.h>
 #include <stdio.h>
 #include <usp10.h>
 
@@ -110,13 +111,39 @@ HRESULT WINAPI w9x_ScriptFreeCache(SCRIPT_CACHE *sc)
     return pFree(sc);
 }
 
+/* FR_PRIVATE / FR_NOT_ENUM can't be honoured on 9x: the font is registered
+   for the whole system and its file stays open. Register each file once per
+   process and drop the registrations when the process exits, so the file can
+   be replaced (by an update) once Darkside is closed. */
+#define MAX_PRIVATE_FONTS 16
+static char private_fonts[MAX_PRIVATE_FONTS][MAX_PATH];
+static int n_private_fonts;
+
+static void remove_private_fonts(void)
+{
+    int i;
+    for (i = 0; i < n_private_fonts; i++)
+        RemoveFontResourceA(private_fonts[i]);
+    n_private_fonts = 0;
+}
+
 int WINAPI w9x_AddFontResourceExW(LPCWSTR name, DWORD fl, PVOID res)
 {
     char a[MAX_PATH];
-    (void)fl; (void)res;  /* FR_PRIVATE / FR_NOT_ENUM can't be honoured on 9x */
+    int i, r;
+    (void)fl; (void)res;
     if (!name || !WideCharToMultiByte(CP_ACP, 0, name, -1, a, MAX_PATH, 0, 0))
         return 0;
-    return AddFontResourceA(a);
+    for (i = 0; i < n_private_fonts; i++)
+        if (!lstrcmpiA(private_fonts[i], a))
+            return 1;
+    r = AddFontResourceA(a);
+    if (r && n_private_fonts < MAX_PRIVATE_FONTS) {
+        if (!n_private_fonts)
+            atexit(remove_private_fonts);
+        lstrcpynA(private_fonts[n_private_fonts++], a, MAX_PATH);
+    }
+    return r;
 }
 
 /* GetGlyphOutlineW: unicows converts uChar to an ANSI character even when it

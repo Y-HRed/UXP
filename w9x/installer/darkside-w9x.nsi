@@ -58,11 +58,30 @@ VIAddVersionKey "LegalCopyright" "Mozilla Public License 2.0"
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
 
+; Windows 9x has no private fonts, so Darkside registers its bundled fonts
+; system-wide (AddFontResource), which keeps the files open until they are
+; removed. Drop every registration of a font file before replacing or
+; deleting it.
+!macro UnloadFontFn PREFIX
+Function ${PREFIX}UnloadFonts
+  StrCpy $R1 0
+  loop:
+    System::Call 'gdi32::RemoveFontResourceA(t "$INSTDIR\fonts\TwemojiMozilla.ttf") i .R0'
+    IntCmp $R0 0 done
+    IntOp $R1 $R1 + 1
+    IntCmp $R1 64 done loop done
+  done:
+FunctionEnd
+!macroend
+!insertmacro UnloadFontFn ""
+!insertmacro UnloadFontFn "un."
+
 Section "Install"
   SetOutPath "$INSTDIR"
   ; replace an earlier install cleanly; keep profiles (they live elsewhere)
   RMDir /r "$INSTDIR\browser"
   RMDir /r "$INSTDIR\defaults"
+  Call UnloadFonts
   File /r "${SRCDIR}\*.*"
   Delete "$INSTDIR\setup.ico"
   Delete "$INSTDIR\setup-side.bmp"
@@ -89,6 +108,7 @@ SectionEnd
 
 Section "Uninstall"
   ; only remove the folder if it really holds Darkside
+  Call un.UnloadFonts
   IfFileExists "$INSTDIR\${EXE}" 0 +2
     RMDir /r "$INSTDIR"
   Delete "$DESKTOP\${APPNAME}.lnk"
