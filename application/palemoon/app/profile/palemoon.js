@@ -246,7 +246,12 @@ pref("general.useragent.compatMode.gecko", true);
 pref("general.useragent.compatMode.firefox", true);
 pref("general.useragent.compatMode.palemoon", true);
 
-pref("general.smoothScroll", true);
+// Darkside: no UI animations. Each animation frame is a full repaint, which a
+// 9x-era machine pays for in responsiveness; in the Me VM, smooth scrolling
+// off kept the browser about three times as responsive during scrolling.
+pref("general.smoothScroll", false);
+pref("toolkit.scrollbox.smoothScroll", false);
+pref("browser.download.animateNotifications", false);
 #ifdef UNIX_BUT_NOT_MAC
 pref("general.autoScroll", false);
 #else
@@ -289,7 +294,7 @@ pref("browser.warnOnQuit", true);
 // might still show the window closing dialog with showQuitWarning == false.
 pref("browser.showQuitWarning", false);
 pref("browser.fullscreen.autohide", true);
-pref("browser.fullscreen.animateUp", 1);
+pref("browser.fullscreen.animateUp", 0);
 pref("browser.overlink-delay", 80);
 
 pref("browser.urlbar.clickSelectsAll", true);
@@ -458,7 +463,7 @@ pref("browser.tabs.loadDivertedInBackground", false);
 pref("browser.tabs.loadBookmarksInBackground", false);
 pref("browser.tabs.noWindowActivationOnExternal", false);
 pref("browser.tabs.tabClipWidth", 140);
-pref("browser.tabs.animate", true);
+pref("browser.tabs.animate", false);
 pref("browser.tabs.onTop", false);
 #ifdef XP_WIN
 pref("browser.tabs.drawInTitlebar", true);
@@ -1188,7 +1193,7 @@ pref("status4evar.download.color.paused", "#808080");
 pref("status4evar.download.force", false);
 pref("status4evar.download.label", 0);
 pref("status4evar.download.label.force", true);
-pref("status4evar.download.notify.animate", true);
+pref("status4evar.download.notify.animate", false);
 pref("status4evar.download.notify.timeout", 60);
 pref("status4evar.download.progress", 1);
 pref("status4evar.download.tooltip", 2);
