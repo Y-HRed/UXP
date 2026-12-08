@@ -1,0 +1,36 @@
+1796737821.914 launch A
+1796737939.809 onload
+1796737972.401 burst A pgdn
+1796737984.968 phase 1 dur 7394 frames 28 slow 25 max 602 events 17 y 5745
+1796737999.857 phase 2 dur 116 frames 1 slow 1 max 114 events 2 y 0
+1796738010.660 burst A down
+1796738026.311 phase 3 dur 11034 frames 31 slow 22 max 1194 events 22 y 2280
+1796738041.491 phase 4 dur 0 frames 0 slow 0 max 0 events 1 y 0
+1796738052.145 burst A wheel
+1796738134.892 launch B
+1796738226.868 onload
+1796738260.166 burst B pgdn
+1796738272.383 phase 1 dur 7448 frames 107 slow 25 max 604 events 15 y 5745
+1796738287.668 phase 2 dur 0 frames 0 slow 0 max 0 events 1 y 0
+1796738298.503 burst B down
+1796738313.960 phase 3 dur 10952 frames 48 slow 26 max 744 events 27 y 2280
+1796738329.123 phase 4 dur 0 frames 0 slow 0 max 0 events 1 y 0
+1796738339.953 burst B wheel
+1796738422.702 launch A
+1796738492.828 onload
+1796738523.007 burst A pgdn
+1796738535.441 phase 1 dur 7504 frames 35 slow 20 max 1194 events 14 y 5745
+1796738550.459 phase 2 dur 94 frames 1 slow 0 max 96 events 2 y 0
+1796738561.361 burst A down
+1796738577.054 phase 3 dur 10942 frames 25 slow 15 max 2136 events 15 y 2280
+1796738592.214 phase 4 dur 0 frames 0 slow 0 max 0 events 1 y 0
+1796738602.940 burst A wheel
+1796738685.728 launch B
+1796738748.014 onload
+1796738780.998 burst B pgdn
+1796738793.084 phase 1 dur 7208 frames 99 slow 27 max 664 events 14 y 5745
+1796738808.267 phase 2 dur 0 frames 0 slow 0 max 0 events 1 y 0
+1796738819.313 burst B down
+1796738834.928 phase 3 dur 10866 frames 34 slow 23 max 1342 events 24 y 2280
+1796738850.089 phase 4 dur 0 frames 0 slow 0 max 0 events 1 y 0
+1796738860.788 burst B wheel

@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ua</title></head>
+<body style="font:14px sans-serif"><h3>User agent</h3><pre id="o"></pre>
+<script>
+var m = "ua " + navigator.userAgent + " | oscpu " + navigator.oscpu + " | plugins " +
+  Array.prototype.map.call(navigator.plugins, function (p) { return p.name; }).join(",");
+document.getElementById("o").textContent = m.replace(/ \| /g, "\n");
+new Image().src = "/log?" + encodeURIComponent(m) + "&" + Math.random();
+</script></body></html>

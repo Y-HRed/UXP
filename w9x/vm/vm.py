@@ -107,6 +107,11 @@ def main():
         for k in a[1:]:
             hmp("sendkey " + k, wait=0.1)
             time.sleep(0.15)
+    elif a[0] == "wheel":
+        # wheel notches: positive scrolls down
+        for i in range(abs(int(a[1]))):
+            hmp("mouse_move 0 0 %d" % (1 if int(a[1]) > 0 else -1), wait=0.05)
+            time.sleep(float(a[2]) if len(a) > 2 else 0.1)
     elif a[0] == "mouse":
         dx, dy = int(a[1]), int(a[2])
         # move in steps; PS/2 relative motion is clamped per event
