@@ -3975,6 +3975,16 @@ var XULBrowserWindow = {
       }
     }
 
+    // Darkside: the padlock at the right end of the status bar
+    let securityButton = document.getElementById("security-button");
+    if (securityButton) {
+      if (level) {
+        securityButton.setAttribute("level", level);
+      } else {
+        securityButton.removeAttribute("level");
+      }
+    }
+
     if (gMultiProcessBrowser) {
       return;
     }

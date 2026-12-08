@@ -1002,7 +1002,7 @@
              context="toolbar-context-menu" toolboxid="navigator-toolbox"
              mode="icons" iconsize="small" defaulticonsize="small"
              lockiconsize="true"
-             defaultset="component-bar,spring,offline-button,status-bar"
+             defaultset="component-bar,spring,offline-button,security-button,status-bar"
              customizable="true"
              key="key_toggleAddonBar">
       <toolbarbutton id="addonbar-closebutton"
@@ -1019,6 +1019,11 @@
                      class="chromeclass-toolbar-additional"
                      observes="workOfflineMenuitemState"
                      oncommand="BrowserOffline.toggleOfflineStatus();"/>
+      <toolbarbutton id="security-button" removable="true"
+                     class="chromeclass-toolbar-additional"
+                     title="&securityButton.label;"
+                     tooltiptext="&securityButton.tooltip;"
+                     oncommand="BrowserPageInfo(null, 'securityTab');"/>
       <statusbar id="status-bar" ordinal="1000"/>
     </toolbar>
   </vbox>

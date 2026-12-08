@@ -41,3 +41,5 @@
 <!ENTITY applyTheme.label             "Apply Theme">
 <!ENTITY applyTheme.accesskey         "y">
 <!ENTITY getNewThemes.label           "Get New Themes">
+<!ENTITY securityButton.label "Security">
+<!ENTITY securityButton.tooltip "Show the security information for this page">

@@ -146,10 +146,13 @@ toolbargrippy[grippyfor="nav-bar"]:hover:active {
 
 /* ::::: navigation toolbar ::::: */
 
+/* 45px plus the bottom border, the height of Netscape 7's navigation
+   toolbar: every round button sits at the top of the bar, and the grooved
+   location box takes the height below its 7px top margin. */
 #navigator-toolbox > #nav-bar {
   -moz-box-align: stretch;
   padding: 0;
-  min-height: 49px;
+  min-height: 45px;
   border-top: none !important;
   border-bottom: 1px solid #95A0AD !important;
   background: url("chrome://browser/skin/suite/prtb-bg-noline.gif") repeat-x left top #B1BDC9;
@@ -163,27 +166,31 @@ toolbargrippy[grippyfor="nav-bar"]:hover:active {
 
 /* ..... the round buttons ..... */
 
-#nav-bar #back-button,
-#nav-bar #forward-button,
-#nav-bar #reload-button,
-#nav-bar #stop-button,
-#nav-bar #print-button {
+/* three ids, to beat the theme's #nav-bar[mode="icons"] #reload-button
+   padding (also !important) */
+#navigator-toolbox #nav-bar #back-button,
+#navigator-toolbox #nav-bar #forward-button,
+#navigator-toolbox #nav-bar #reload-button,
+#navigator-toolbox #nav-bar #stop-button,
+#navigator-toolbox #nav-bar #print-button {
   -moz-appearance: none !important;
-  -moz-box-align: start;
+  -moz-box-align: start !important;
+  -moz-box-pack: start !important;
   margin: 0 !important;
   padding: 0 !important;
   border: none !important;
   background: none !important;
   min-width: 0 !important;
+  min-height: 0 !important;
   list-style-image: url("chrome://browser/skin/suite/nav-buttons.gif") !important;
 }
 
-#nav-bar #print-button {
+#navigator-toolbox #nav-bar #print-button {
   list-style-image: url("chrome://browser/skin/suite/print-buttons.gif") !important;
   margin: 2px 0 0 4px !important;
 }
 
-#nav-bar #reload-button {
+#navigator-toolbox #nav-bar #reload-button {
   margin-right: 3px !important; /* balance out the dropmarkers */
 }
 
@@ -318,7 +325,7 @@ toolbargrippy[grippyfor="nav-bar"]:hover:active {
 
 #nav-bar #urlbar-container {
   -moz-box-align: center;
-  margin: 7px 0 4px 5px !important;
+  margin: 7px 0 0 5px !important;
   border: 2px solid;
   -moz-border-top-colors: #A2AFBD #EBF4FF;
   -moz-border-right-colors: #D1D9E0 #A2AFBD;
@@ -689,54 +696,123 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
   background-color: #C7D0D9;
 }
 
-/* ::::: status bar and component bar ::::: */
+/* ::::: status bar ::::: */
 
-#addonbar-closebutton {
+/* Each item is a panel with the Suite's bevel (global.css statusbarpanel
+   in Mozilla 1.4): light top and left edge, dark right edge. */
+
+#addon-bar {
+  -moz-box-align: stretch !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-top: 1px solid #C7D0D9 !important;
+  border-radius: 0 !important;
+  background: #C7D0D9 !important;
+  color: #22262F;
+}
+
+#addonbar-closebutton,
+#status4evar-window-gripper,
+#padlock-sb-panel {
   display: none;
 }
 
-#addon-bar {
-  min-height: 0;
+#addon-bar > toolbaritem,
+#addon-bar > toolbarbutton,
+#addon-bar > toolbarspring,
+#addon-bar > toolbarspacer,
+#status-bar > statusbarpanel {
+  -moz-appearance: none !important;
+  -moz-box-align: center !important;
+  -moz-box-pack: center;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: none !important;
+  border-top: 1px solid #E0ECF6 !important;
+  border-left: 1px solid #E0ECF6 !important;
+  border-right: 1px solid #8997A1 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
 }
 
-#component-bar {
-  padding: 0 3px 0 2px;
-  border-right: 1px solid #95A0AD;
+#status-bar {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+#addon-bar > toolbarbutton > .toolbarbutton-text {
+  display: none !important;
+}
+
+#addon-bar > toolbarbutton > .toolbarbutton-icon {
+  margin: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+#status4evar-status-text {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* the empty sunken panel that holds the progress meter */
+#addon-bar > #status4evar-progress-widget {
+  width: 130px;
+  padding: 1px 2px !important;
+}
+
+#status4evar-progress-bar {
+  -moz-box-flex: 1;
+  margin: 0 !important;
+  min-height: 0 !important;
+  height: 10px;
+}
+
+/* ..... component bar ..... */
+
+#addon-bar > #component-bar {
+  padding: 0 1px 0 3px !important;
+  -moz-box-pack: start;
 }
 
 .component-button {
   -moz-appearance: none !important;
-  margin: 0 1px !important;
-  padding: 1px 2px !important;
+  margin: 0 3px !important;
+  padding: 0 !important;
   min-width: 0 !important;
-  border: 1px solid transparent !important;
+  min-height: 0 !important;
+  border: none !important;
   background: none !important;
-}
-
-.component-button:hover {
-  border-color: #EEF0F3 #86929E #86929E #EEF0F3 !important;
-}
-
-.component-button:hover:active {
-  border-color: #86929E #EEF0F3 #EEF0F3 #86929E !important;
 }
 
 .component-button > .toolbarbutton-text {
   display: none !important;
 }
 
+.component-button > .toolbarbutton-icon {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 #mini-nav {
-  list-style-image: url("chrome://branding/content/icon16.png") !important;
+  list-style-image: url("chrome://browser/skin/suite/mini-nav.png") !important;
   -moz-image-region: auto !important;
 }
 
+/* ..... online/offline and the padlock ..... */
+
+#addon-bar > #offline-button,
+#addon-bar > #security-button {
+  padding: 0 !important;
+}
+
 #offline-button {
-  -moz-appearance: none !important;
-  margin: 0 2px !important;
-  padding: 1px 2px !important;
-  min-width: 0 !important;
-  border: none !important;
-  background: none !important;
   list-style-image: url("chrome://browser/skin/suite/online.gif") !important;
   -moz-image-region: auto !important;
 }
@@ -745,8 +821,18 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
   list-style-image: url("chrome://browser/skin/suite/offline.gif") !important;
 }
 
-#offline-button > .toolbarbutton-text {
-  display: none !important;
+#security-button {
+  list-style-image: url("chrome://browser/skin/suite/lock-insecure.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#security-button[level="high"],
+#security-button[level="low"] {
+  list-style-image: url("chrome://browser/skin/suite/lock-secure.gif") !important;
+}
+
+#security-button[level="broken"] {
+  list-style-image: url("chrome://browser/skin/suite/lock-broken.gif") !important;
 }
 
 /* ::::: odds and ends ::::: */
