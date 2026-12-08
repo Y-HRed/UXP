@@ -165,6 +165,19 @@ XPCOMUtils.defineLazyGetter(this, "gCertUtils", function() {
  * @param   string
  *          The string to write to the error console..
  */
+var gIsWin9x = null;
+function isWin9x() {
+  if (gIsWin9x === null) {
+    try {
+      // NSPR names Windows 95 "Windows_95", 98 and Me "Windows_98"
+      gIsWin9x = /^Windows_9[58]$/.test(Services.sysinfo.getProperty("name"));
+    } catch (e) {
+      gIsWin9x = false;
+    }
+  }
+  return gIsWin9x;
+}
+
 function LOG(string) {
   if (gLoggingEnabled) {
     dump("*** " + string + "\n");
@@ -1207,6 +1220,18 @@ Blocklist.prototype = {
     }
 
     let {entry: blockEntry, version: blockEntryVersion} = r;
+
+    // Windows 95/98/Me: "outdated, an update is available" is not true there.
+    // The last Flash Player (9) and Adobe Reader (6/7) for 9x are exactly
+    // what these entries flag, and nothing newer installs. Leave real blocks
+    // (severity above "outdated") alone. extensions.blocklist.win9xPlugins
+    // set to false restores the normal behaviour.
+    if (blockEntryVersion.severity == SEVERITY_OUTDATED &&
+        blockEntryVersion.vulnerabilityStatus != VULNERABILITYSTATUS_NO_UPDATE &&
+        isWin9x() &&
+        Services.prefs.getBoolPref("extensions.blocklist.win9xPlugins", true)) {
+      return Ci.nsIBlocklistService.STATE_NOT_BLOCKED;
+    }
 
     if (blockEntryVersion.severity >= gBlocklistLevel)
       return Ci.nsIBlocklistService.STATE_BLOCKED;
