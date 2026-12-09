@@ -92,13 +92,22 @@ S4EProgressService.prototype =
   {
     let nsIWPL = CI.nsIWebProgressListener;
 
+    // Netscape's "Document: Done (n secs)": time real page loads, from the
+    // first network start to the stop.
+    if(aStateFlags & nsIWPL.STATE_START
+    && aStateFlags & nsIWPL.STATE_IS_NETWORK
+    && !this._loadStart
+    && aRequest instanceof CI.nsIChannel)
+    {
+      this._loadStart = Date.now();
+    }
+
     if(!this._busyUI
     && aStateFlags & nsIWPL.STATE_START
     && aStateFlags & nsIWPL.STATE_IS_NETWORK
     && !(aStateFlags & nsIWPL.STATE_RESTORING))
     {
       this._busyUI = true;
-      this._loadStart = (aRequest instanceof CI.nsIChannel) ? Date.now() : 0;
       this.value = 0;
       this.collapsed = false;
     }
@@ -129,7 +138,7 @@ S4EProgressService.prototype =
         {
           // Netscape/Mozilla Suite: "Document: Done (1.23 secs)" after a real
           // page load; plain "Done" when switching tabs.
-          if(this._loadStart && aRequest instanceof CI.nsIChannel)
+          if(this._loadStart && (aStateFlags & nsIWPL.STATE_IS_NETWORK))
           {
             let secs = ((Date.now() - this._loadStart) / 1000).toFixed(2);
             msg = this._getters.strings.getFormattedString("nv_done_secs", [secs]);
@@ -139,7 +148,10 @@ S4EProgressService.prototype =
             msg = this._getters.strings.getString("nv_done");
           }
         }
-        this._loadStart = 0;
+        if(aStateFlags & nsIWPL.STATE_IS_NETWORK)
+        {
+          this._loadStart = 0;
+        }
 
         this._statusService.setDefaultStatus(msg);
         this._statusService.setNetworkStatus("", this._busyUI);
@@ -156,6 +168,8 @@ S4EProgressService.prototype =
 
   onUpdateCurrentBrowser: function(aStateFlags, aStatus, aMessage, aTotalProgress)
   {
+    // switching tabs: no load to time
+    this._loadStart = 0;
     let nsIWPL = CI.nsIWebProgressListener;
     let loadingDone = aStateFlags & nsIWPL.STATE_STOP;
 
