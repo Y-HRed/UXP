@@ -6098,7 +6098,14 @@ function UpdateChecker(aAddon, aListener, aReason, aAppVersion, aPlatformVersion
   this.syncCompatibility = (aReason == AddonManager.UPDATE_WHEN_NEW_APP_INSTALLED);
 
   let updateURL = aAddon.updateURL;
-  if (!updateURL) {
+  // Add-ons that ship inside the application (Darkside's built-in Modern and
+  // Classic themes) are updated with it. Never ask an update server about
+  // them: someone else could publish an add-on under the same ID.
+  let builtIn = aAddon._installLocation &&
+                aAddon._installLocation.name == KEY_APP_GLOBAL;
+  if (builtIn) {
+    updateURL = null;
+  } else if (!updateURL) {
     if (aReason == AddonManager.UPDATE_WHEN_PERIODIC_UPDATE &&
         Services.prefs.getPrefType(PREF_EM_UPDATE_BACKGROUND_URL) == Services.prefs.PREF_STRING) {
       updateURL = Services.prefs.getCharPref(PREF_EM_UPDATE_BACKGROUND_URL);

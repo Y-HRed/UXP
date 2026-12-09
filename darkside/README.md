@@ -43,9 +43,18 @@ Navigator, the browser part of the suite, is laid out like Netscape 7:
 - My Sidebar has Search, Bookmarks and History panels stacked as tabs.
 - The tab strip sits on top of the page, with New Tab at its left and Close
   Tab at its right.
-- The status bar starts with the component bar.
+- The status bar starts with the component bar and, once a page has
+  loaded, says "Document: Done" with the time it took.
 - The window menu is File, Edit, View, Go, Bookmarks, Tools, Window, Help,
   with Preferences under Edit.
+- Tools > Download Manager (Ctrl+J) opens a Download Manager window, which
+  also opens by itself when a download starts.
+- Clicking the site icon or padlock opens Page Info on its Security tab.
+  Ctrl+I opens Page Info.
+- Bookmarks > Manage Bookmarks (Ctrl+B) opens the bookmarks manager.
+- Ctrl+1 brings up Navigator, as in Netscape; Ctrl+2 to Ctrl+5 are kept for
+  the other suite components. Ctrl+1 to Ctrl+5 no longer pick tabs; use
+  Ctrl+Page Up/Page Down or Ctrl+6 to Ctrl+9.
 
 Reload and Stop can be merged into one button, Pale Moon style, by setting
 `browser.toolbars.combineStopReload` to true in about:config.
@@ -91,6 +100,10 @@ enter its address in the "Use a custom server" field of the sync setup.
   try Preferences > Content > "Faster video decoding for slow computers",
   which skips H.264 deblocking: decoding takes about 40% of the time, the
   picture gets slightly blockier.
+- Videos do not start playing until you press play (set
+  `media.autoplay.enabled` to true in about:config to allow autoplay), and
+  page animations run at 30 frames a second (`layout.frame_rate`). Both
+  save a slow machine a lot of work on news and video sites.
 - No automatic updates; check the releases page.
 - If Darkside crashes, `C:\w9xcrash.txt` has details worth attaching to an
   issue.

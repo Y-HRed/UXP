@@ -17,3 +17,4 @@ browser.jar:
   content/browser/downloads/contentAreaDownloadsView.js       (content/contentAreaDownloadsView.js)
   content/browser/downloads/contentAreaDownloadsView.css      (content/contentAreaDownloadsView.css)
   content/browser/downloads/downloadManager.xul               (content/downloadManager.xul)
+  content/browser/downloads/downloadManager.css               (content/downloadManager.css)

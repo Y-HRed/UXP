@@ -98,6 +98,7 @@ S4EProgressService.prototype =
     && !(aStateFlags & nsIWPL.STATE_RESTORING))
     {
       this._busyUI = true;
+      this._loadStart = (aRequest instanceof CI.nsIChannel) ? Date.now() : 0;
       this.value = 0;
       this.collapsed = false;
     }
@@ -126,8 +127,19 @@ S4EProgressService.prototype =
 
         if(!msg && (!location || location.spec != "about:blank"))
         {
-          msg = this._getters.strings.getString("nv_done");
+          // Netscape/Mozilla Suite: "Document: Done (1.23 secs)" after a real
+          // page load; plain "Done" when switching tabs.
+          if(this._loadStart && aRequest instanceof CI.nsIChannel)
+          {
+            let secs = ((Date.now() - this._loadStart) / 1000).toFixed(2);
+            msg = this._getters.strings.getFormattedString("nv_done_secs", [secs]);
+          }
+          else
+          {
+            msg = this._getters.strings.getString("nv_done");
+          }
         }
+        this._loadStart = 0;
 
         this._statusService.setDefaultStatus(msg);
         this._statusService.setNetworkStatus("", this._busyUI);

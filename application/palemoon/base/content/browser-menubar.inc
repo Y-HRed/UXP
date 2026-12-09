@@ -534,6 +534,7 @@
                 <menuitem id="menu_windowNavigator"
                           label="&navigatorCmd.label;"
                           accesskey="&navigatorCmd.accesskey;"
+                          key="key_navigator"
                           oncommand="DarksideComponents.openNavigator();"/>
                 <menuseparator id="windowMenuWindowsSeparator"/>
               </menupopup>

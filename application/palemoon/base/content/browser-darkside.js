@@ -427,13 +427,32 @@ var DarksideThemes = {
 };
 
 var DarksideComponents = {
+  // Mozilla Suite's toNavigator(): bring the most recent Navigator window
+  // forward; from a Navigator window, cycle to the next one; with only one
+  // Navigator window open, open a new one.
   openNavigator: function() {
-    let win = Services.wm.getMostRecentWindow("navigator:browser");
-    if (win && win != window) {
-      win.focus();
-    } else {
+    let type = "navigator:browser";
+    let topOfType = Services.wm.getMostRecentWindow(type);
+    let top = Services.wm.getMostRecentWindow(null);
+    if (!topOfType) {
       OpenBrowserWindow();
+      return;
     }
+    if (topOfType != top) {
+      topOfType.focus();
+      return;
+    }
+    let wins = [];
+    let e = Services.wm.getEnumerator(type);
+    while (e.hasMoreElements()) {
+      wins.push(e.getNext());
+    }
+    if (wins.length < 2) {
+      OpenBrowserWindow();
+      return;
+    }
+    let i = wins.indexOf(top);
+    wins[(i + 1) % wins.length].focus();
   },
 
   fillWindowMenu: function(aPopup) {

@@ -1,0 +1,14 @@
+/* Darkside Download Manager window.  The list rows come from the theme's
+ * allDownloadsViewOverlay.css (as in the Library); the window itself keeps
+ * the theme's ordinary window background instead of the in-content page
+ * texture that about:downloads uses. */
+
+#downloadsRichListBox {
+  margin: 6px 6px 0 6px;
+}
+
+#downloadsListEmptyDescription {
+  margin: 1em;
+  text-align: center;
+  color: GrayText;
+}

@@ -549,11 +549,17 @@ toolbargrippy.toolbar-grippy:hover {
 /* ::::: status bar ::::: */
 
 #addon-bar {
-  -moz-appearance: statusbar !important;
+  /* Netscape 7 / Mozilla 1.4 Classic: CSS bevels rather than the native
+     status bar look, which on Windows 9x draws sunken panels */
+  -moz-appearance: none !important;
   -moz-box-align: stretch !important;
   min-height: 0 !important;
   margin: 0 !important;
   padding: 0 !important;
+  border-top: 1px solid ThreeDLightShadow !important;
+  border-left: 1px solid ThreeDShadow !important;
+  border-right: 1px solid ThreeDHighlight !important;
+  border-bottom: 1px solid ThreeDHighlight !important;
   border-radius: 0 !important;
   background-color: -moz-Dialog !important;
   background-image: none !important;
@@ -567,13 +573,17 @@ toolbargrippy.toolbar-grippy:hover {
 
 #addon-bar > toolbaritem,
 #addon-bar > toolbarbutton {
-  -moz-appearance: statusbarpanel !important;
+  -moz-appearance: none !important;
   -moz-box-align: center !important;
   -moz-box-pack: center;
   margin: 0 !important;
   padding: 0 4px !important;
   min-width: 0 !important;
-  min-height: 0 !important;
+  min-height: 21px !important;
+  border-top: 1px solid ThreeDHighlight !important;
+  border-left: 1px solid ThreeDHighlight !important;
+  border-right: 1px solid ThreeDShadow !important;
+  border-bottom: 1px solid ThreeDShadow !important;
   border-radius: 0 !important;
   background: none !important;
   box-shadow: none !important;
@@ -593,7 +603,14 @@ toolbargrippy.toolbar-grippy:hover {
 }
 
 #addon-bar > #status4evar-progress-widget {
-  width: 130px;
+  width: 135px;
+  min-width: 135px !important;
+  max-width: 135px !important;
+}
+
+#status-bar {
+  min-width: 0 !important;
+  border: none !important;
 }
 
 #addon-bar > #component-bar {
@@ -634,7 +651,7 @@ toolbargrippy.toolbar-grippy:hover {
 
 #addon-bar > #offline-button,
 #addon-bar > #security-button {
-  padding: 0 1px !important;
+  padding: 0 !important;
 }
 
 #offline-button {
@@ -665,4 +682,10 @@ toolbargrippy.toolbar-grippy:hover {
 /* the New Tab button lives at the start of the tab strip */
 .tabs-newtab-button {
   visibility: collapse;
+}
+
+
+/* the progress panel keeps its width while a page loads, as in Netscape */
+#status4evar-progress-bar {
+  min-width: 0 !important;
 }
