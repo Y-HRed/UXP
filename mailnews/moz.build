@@ -2,6 +2,13 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
+if CONFIG['MOZ_BUILD_APP'] == 'application/palemoon':
+    # Darkside: the mail front end and the engine's own scripts load modules
+    # as resource:///modules/, which is the application directory (browser/)
+    # there rather than the GRE directory as in SeaMonkey and Thunderbird.
+    DIST_SUBDIR = 'browser'
+    export('DIST_SUBDIR')
+
 DIRS += [
     'addrbook',
     'base',

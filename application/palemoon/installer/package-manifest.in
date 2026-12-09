@@ -240,6 +240,32 @@
 @RESPATH@/defaults/pref/services-sync.js
 #endif
 
+#ifdef MOZ_MAILNEWS
+; [Mail & Newsgroups]
+; The mail engine installs under browser/ (see mailnews/moz.build); its
+; components and modules are covered by the browser/ wildcards above.
+@RESPATH@/browser/chrome/messenger@JAREXT@
+@RESPATH@/browser/chrome/messenger.manifest
+@RESPATH@/browser/chrome/newsblog@JAREXT@
+@RESPATH@/browser/chrome/newsblog.manifest
+@RESPATH@/browser/chrome/gloda@JAREXT@
+@RESPATH@/browser/chrome/gloda.manifest
+@RESPATH@/browser/defaults/messenger/mailViews.dat
+@RESPATH@/browser/@PREF_DIR@/mailnews.js
+@RESPATH@/browser/@PREF_DIR@/mdn.js
+@RESPATH@/browser/@PREF_DIR@/smime.js
+@RESPATH@/browser/@PREF_DIR@/darkside-mail.js
+@RESPATH@/isp/rss.rdf
+@RESPATH@/isp/Bogofilter.sfd
+@RESPATH@/isp/DSPAM.sfd
+@RESPATH@/isp/POPFile.sfd
+@RESPATH@/isp/SpamAssassin.sfd
+@RESPATH@/isp/SpamPal.sfd
+@BINPATH@/@DLL_PREFIX@ldap60@DLL_SUFFIX@
+@BINPATH@/@DLL_PREFIX@ldif60@DLL_SUFFIX@
+@BINPATH@/@DLL_PREFIX@prldap60@DLL_SUFFIX@
+#endif
+
 ; [Layout Engine Resources]
 ; Style Sheets, Graphics and other Resources used by the layout engine.
 @RESPATH@/res/EditorOverride.css

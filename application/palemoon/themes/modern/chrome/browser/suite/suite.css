@@ -870,6 +870,27 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
   -moz-image-region: auto !important;
 }
 
+#mini-mail {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mail.gif") !important;
+  -moz-image-region: auto !important;
+}
+#mini-mail:hover:active {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mail-act.gif") !important;
+}
+#mini-mail[BiffState="NewMail"] {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mailnew.gif") !important;
+}
+#mini-mail[BiffState="NewMail"]:hover:active {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mailnew-act.gif") !important;
+}
+#mini-addr {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook.gif") !important;
+  -moz-image-region: auto !important;
+}
+#mini-addr:hover:active {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook-act.gif") !important;
+}
+
 /* ..... online/offline and the padlock ..... */
 
 #addon-bar > #offline-button,

@@ -427,15 +427,15 @@ var DarksideThemes = {
 };
 
 var DarksideComponents = {
-  // Mozilla Suite's toNavigator(): bring the most recent Navigator window
-  // forward; from a Navigator window, cycle to the next one; with only one
-  // Navigator window open, open a new one.
-  openNavigator: function() {
-    let type = "navigator:browser";
-    let topOfType = Services.wm.getMostRecentWindow(type);
+  // Mozilla Suite's toNavigator()/toMessengerWindow(): bring the most recent
+  // window of a component forward; from a window of that component, cycle to
+  // the next one; with only one of them open, open a new one (Navigator) or
+  // keep it (the others, which are single-window).
+  _cycleOrOpen: function(aType, aOpen, aOpenAnother) {
+    let topOfType = Services.wm.getMostRecentWindow(aType);
     let top = Services.wm.getMostRecentWindow(null);
     if (!topOfType) {
-      OpenBrowserWindow();
+      aOpen();
       return;
     }
     if (topOfType != top) {
@@ -443,16 +443,38 @@ var DarksideComponents = {
       return;
     }
     let wins = [];
-    let e = Services.wm.getEnumerator(type);
+    let e = Services.wm.getEnumerator(aType);
     while (e.hasMoreElements()) {
       wins.push(e.getNext());
     }
     if (wins.length < 2) {
-      OpenBrowserWindow();
+      if (aOpenAnother) {
+        aOpen();
+      }
       return;
     }
     let i = wins.indexOf(top);
     wins[(i + 1) % wins.length].focus();
+  },
+
+  openNavigator: function() {
+    this._cycleOrOpen("navigator:browser", () => OpenBrowserWindow(), true);
+  },
+
+  // Mail & Newsgroups (Ctrl+2) and Address Book (Ctrl+5), when built
+  openMail: function() {
+    this._cycleOrOpen("mail:3pane", function() {
+      Services.ww.openWindow(null, "chrome://messenger/content/messenger.xul",
+                             "_blank", "chrome,all,dialog=no", null);
+    }, false);
+  },
+
+  openAddressBook: function() {
+    this._cycleOrOpen("mail:addressbook", function() {
+      Services.ww.openWindow(null,
+                             "chrome://messenger/content/addressbook/addressbook.xul",
+                             "_blank", "chrome,all,dialog=no", null);
+    }, false);
   },
 
   fillWindowMenu: function(aPopup) {
@@ -485,7 +507,50 @@ var DarksideComponents = {
   }
 };
 
+/**
+ * Debugging aid for Windows 9x, where there is no debugger to watch
+ * OutputDebugString: with darkside.debug.consoleLog set to a file path, every
+ * console message is appended to that file. The file is opened and closed
+ * for each message so it survives a crash. Registered once per session.
+ */
+function DarksideConsoleLog() {
+  let path = Services.prefs.getCharPref("darkside.debug.consoleLog", "");
+  if (Services._darksideConsoleLog || !path) {
+    return;
+  }
+  Services._darksideConsoleLog = true;
+  let {FileUtils} = Cu.import("resource://gre/modules/FileUtils.jsm", {});
+  let file = new FileUtils.File(path);
+  let write = function(aText) {
+    let stream = FileUtils.openFileOutputStream(file,
+      FileUtils.MODE_WRONLY | FileUtils.MODE_CREATE | FileUtils.MODE_APPEND);
+    let data = unescape(encodeURIComponent(aText + "\r\n"));
+    stream.write(data, data.length);
+    stream.close();
+  };
+  Services.console.registerListener({
+    observe: function(aMessage) {
+      let text;
+      if (aMessage instanceof Ci.nsIScriptError) {
+        text = aMessage.errorMessage + " @ " + aMessage.sourceName + ":" +
+               aMessage.lineNumber;
+      } else {
+        text = aMessage.message;
+      }
+      try {
+        write(text);
+      } catch (e) {}
+    }
+  });
+  write("--- console log started");
+}
+
 function DarksideDelayedStartup() {
+  try {
+    DarksideConsoleLog();
+  } catch (e) {
+    Cu.reportError(e);
+  }
   try {
     DarksideGrippy.init();
   } catch (e) {

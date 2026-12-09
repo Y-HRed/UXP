@@ -1010,6 +1010,14 @@
         <toolbarbutton id="mini-nav" class="component-button"
                        tooltiptext="&navigatorComponent.tooltip;"
                        oncommand="DarksideComponents.openNavigator();"/>
+#ifdef MOZ_MAILNEWS
+        <toolbarbutton id="mini-mail" class="component-button"
+                       tooltiptext="&mailComponent.tooltip;"
+                       oncommand="DarksideComponents.openMail();"/>
+        <toolbarbutton id="mini-addr" class="component-button"
+                       tooltiptext="&addressBookComponent.tooltip;"
+                       oncommand="DarksideComponents.openAddressBook();"/>
+#endif
       </toolbaritem>
       <toolbarbutton id="offline-button" removable="true"
                      class="chromeclass-toolbar-additional"

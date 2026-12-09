@@ -32,3 +32,7 @@ charsetalias.inputs = ['charsetalias.properties']
 FINAL_LIBRARY = 'mail'
 
 JAR_MANIFESTS += ['jar.mn']
+
+if CONFIG['MOZ_BUILD_APP'] == 'application/palemoon':
+    # jar.mn adds to the GRE's toolkit.jar, not the application's.
+    DIST_SUBDIR = ''

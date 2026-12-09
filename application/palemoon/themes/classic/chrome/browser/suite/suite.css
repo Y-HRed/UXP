@@ -649,6 +649,27 @@ toolbargrippy.toolbar-grippy:hover {
   list-style-image: url("chrome://browser/skin/suite/taskbar-navigator-hov.gif") !important;
 }
 
+#mini-mail {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mail.gif") !important;
+  -moz-image-region: auto !important;
+}
+#mini-mail:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mail-hov.gif") !important;
+}
+#mini-mail[BiffState="NewMail"] {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mailnew.gif") !important;
+}
+#mini-mail[BiffState="NewMail"]:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mailnew-hov.gif") !important;
+}
+#mini-addr {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook.gif") !important;
+  -moz-image-region: auto !important;
+}
+#mini-addr:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook-hov.gif") !important;
+}
+
 #addon-bar > #offline-button,
 #addon-bar > #security-button {
   padding: 0 !important;

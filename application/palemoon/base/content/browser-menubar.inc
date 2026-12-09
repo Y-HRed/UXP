@@ -536,6 +536,18 @@
                           accesskey="&navigatorCmd.accesskey;"
                           key="key_navigator"
                           oncommand="DarksideComponents.openNavigator();"/>
+#ifdef MOZ_MAILNEWS
+                <menuitem id="menu_windowMail"
+                          label="&mailCmd.label;"
+                          accesskey="&mailCmd.accesskey;"
+                          key="key_mail"
+                          oncommand="DarksideComponents.openMail();"/>
+                <menuitem id="menu_windowAddressBook"
+                          label="&addressBookCmd.label;"
+                          accesskey="&addressBookCmd.accesskey;"
+                          key="key_addressBook"
+                          oncommand="DarksideComponents.openAddressBook();"/>
+#endif
                 <menuseparator id="windowMenuWindowsSeparator"/>
               </menupopup>
             </menu>

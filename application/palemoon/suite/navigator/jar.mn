@@ -1,0 +1,13 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Darkside: the few files of SeaMonkey's "navigator" package that the mail
+# windows use (the browser itself is chrome://browser).
+browser.jar:
+% content navigator %content/navigator/
+% content navigator-platform %content/navigator-platform/ platform
+    content/navigator/tabbrowser.xml
+    content/navigator/metadata.xul
+    content/navigator/metadata.js
+    content/navigator/platformMailOverlay.xul                      (win/platformMailOverlay.xul)

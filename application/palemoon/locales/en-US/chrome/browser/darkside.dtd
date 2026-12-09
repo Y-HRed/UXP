@@ -23,6 +23,10 @@
 <!ENTITY navigatorCmd.label           "Navigator">
 <!ENTITY navigatorCmd.accesskey       "N">
 <!ENTITY navigatorCmd.key             "1">
+<!ENTITY mailCmd.label                "Mail &amp; Newsgroups">
+<!ENTITY mailCmd.accesskey            "M">
+<!ENTITY addressBookCmd.label         "Address Book">
+<!ENTITY addressBookCmd.accesskey     "A">
 <!ENTITY newNavigatorWindow.label     "Navigator Window">
 <!ENTITY newNavigatorWindow.accesskey "N">
 <!ENTITY newNavigatorTab.label        "Navigator Tab">
@@ -36,6 +40,8 @@
 <!ENTITY componentBar.label           "Component Bar">
 <!ENTITY componentBar.accesskey       "C">
 <!ENTITY navigatorComponent.tooltip   "Navigator">
+<!ENTITY mailComponent.tooltip        "Mail &amp; Newsgroups">
+<!ENTITY addressBookComponent.tooltip "Address Book">
 <!ENTITY onlineStatus.tooltip         "You are online. Click to work offline.">
 <!ENTITY offlineStatus.tooltip        "You are offline. Click to go online.">
 <!ENTITY applyTheme.label             "Apply Theme">

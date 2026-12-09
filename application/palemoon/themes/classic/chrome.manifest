@@ -9,6 +9,7 @@ skin    mozapps                 darkside-classic        chrome/mozapps/
 #------------------------------------------------------------------------------
 skin    browser                 darkside-classic        chrome/browser/
 skin    messenger               darkside-classic        chrome/messenger/
+skin    navigator               darkside-classic        chrome/navigator/
 skin    messenger-newsblog      darkside-classic        chrome/messenger-newsblog/
 skin    editor                  darkside-classic        chrome/editor/
 skin    ambassador              darkside-classic        chrome/ambassador/
