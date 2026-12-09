@@ -377,7 +377,7 @@ var DarksideThemes = {
       let ps = Services.prompt;
       let flags = ps.BUTTON_POS_0 * ps.BUTTON_TITLE_IS_STRING +
                   ps.BUTTON_POS_1 * ps.BUTTON_TITLE_IS_STRING +
-                  ps.BUTTON_POS_1_DEFAULT;
+                  ps.BUTTON_POS_0_DEFAULT;
       let button = ps.confirmEx(window, menu.getAttribute("restarttitle"),
                                 menu.getAttribute("restarttext"), flags,
                                 menu.getAttribute("restartnow"),
