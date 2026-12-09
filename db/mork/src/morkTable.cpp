@@ -945,7 +945,7 @@ morkTable::DisableIndexOnSort( // prevent future index creation on sort
 
 // we override these so that we'll use the xpcom add and release ref.
 #ifndef _MSC_VER
-mork_refs
+NS_IMETHODIMP_(mork_refs)
 morkTable::AddStrongRef(nsIMdbEnv *ev)
 {
   return (mork_refs) AddRef();
@@ -959,7 +959,7 @@ morkTable::AddStrongRef(morkEnv *ev)
 }
 
 #ifndef _MSC_VER
-nsresult
+NS_IMETHODIMP
 morkTable::CutStrongRef(nsIMdbEnv *ev)
 {
   return (nsresult) Release();

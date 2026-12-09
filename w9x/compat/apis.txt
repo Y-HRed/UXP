@@ -301,3 +301,6 @@ msvcrt     free                        F
 msvcrt     realloc                     F
 msvcrt     calloc                      F
 msvcrt     _msize                      F
+# mail unread counts on the Welcome screen (XP+): not on 9x
+shell32    SHEnumerateUnreadMailAccountsW s:0x80004001
+shell32    SHSetUnreadMailCountW       s:0x80004001

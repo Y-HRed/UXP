@@ -99,7 +99,7 @@ morkCursor::AddWeakRef(nsIMdbEnv* mev)
 }
 
 #ifndef _MSC_VER
-NS_IMETHODIMP_(mork_uses)
+mork_uses
 morkCursor::AddStrongRef(morkEnv* mev)
 {
   return morkNode::AddStrongRef(mev);
@@ -120,7 +120,7 @@ morkCursor::CutWeakRef(nsIMdbEnv* mev)
 }
 
 #ifndef _MSC_VER
-NS_IMETHODIMP_(mork_uses)
+mork_uses
 morkCursor::CutStrongRef(morkEnv* mev)
 {
   return morkNode::CutStrongRef(mev);

@@ -51,14 +51,14 @@ public: // state is public because the entire Mork system is private
   NS_IMETHOD AddWeakRef(nsIMdbEnv* ev) override;
 #ifndef _MSC_VER
   // The first declaration of AddStrongRef is to suppress -Werror,-Woverloaded-virtual.
-  NS_IMETHOD_(mork_uses) AddStrongRef(morkEnv* ev) override;
+  virtual mork_uses AddStrongRef(morkEnv* ev) override;
 #endif
   NS_IMETHOD_(mork_uses) AddStrongRef(nsIMdbEnv* ev) override;
 
   NS_IMETHOD CutWeakRef(nsIMdbEnv* ev) override;
 #ifndef _MSC_VER
   // The first declaration of CutStrongRef is to suppress -Werror,-Woverloaded-virtual.
-  NS_IMETHOD_(mork_uses) CutStrongRef(morkEnv* ev) override;
+  virtual mork_uses CutStrongRef(morkEnv* ev) override;
 #endif
   NS_IMETHOD CutStrongRef(nsIMdbEnv* ev) override;
 

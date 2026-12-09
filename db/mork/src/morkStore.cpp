@@ -1304,7 +1304,7 @@ morkStore::AddWeakRef(nsIMdbEnv* mev)
   return static_cast<nsresult>(morkNode::AddWeakRef(ev));
 }
 #ifndef _MSC_VER
-NS_IMETHODIMP_(mork_uses)
+mork_uses
 morkStore::AddStrongRef(morkEnv* mev)
 {
   return AddRef();
@@ -1323,7 +1323,7 @@ morkStore::CutWeakRef(nsIMdbEnv* mev)
   return static_cast<nsresult>(morkNode::CutWeakRef(ev));
 }
 #ifndef _MSC_VER
-NS_IMETHODIMP_(mork_uses)
+mork_uses
 morkStore::CutStrongRef(morkEnv* mev)
 {
   return Release();

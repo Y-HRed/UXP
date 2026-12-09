@@ -45,7 +45,7 @@ NS_DEFINE_NAMED_CID(NS_APPLEMAILIMPL_CID);
 ////////////////////////////////////////////////////////////////////////////////
 // outlook import Include Files
 ////////////////////////////////////////////////////////////////////////////////
-#ifdef XP_WIN
+#if defined(XP_WIN) && !defined(MOZ_NO_OE_IMPORT)
 #include "nsOEImport.h"
 #include "nsOEStringBundle.h"
 #ifdef MOZ_MAPI_SUPPORT
@@ -99,7 +99,7 @@ NS_GENERIC_FACTORY_CONSTRUCTOR_INIT(nsAppleMailImportMail, Initialize)
 ////////////////////////////////////////////////////////////////////////////////
 // outlook import factories
 ////////////////////////////////////////////////////////////////////////////////
-#ifdef XP_WIN
+#if defined(XP_WIN) && !defined(MOZ_NO_OE_IMPORT)
 NS_GENERIC_FACTORY_CONSTRUCTOR(nsOEImport)
 NS_GENERIC_FACTORY_CONSTRUCTOR(nsWMImport)
 #ifdef MOZ_MAPI_SUPPORT
@@ -119,8 +119,10 @@ static const mozilla::Module::CategoryEntry kMailNewsImportCategories[] = {
   { "mailnewsimport", "{A5991D01-ADA7-11d3-A9C2-00A0CC26DA63}", NS_IMPORT_ADDRESS_STR },
   { "mailnewsimport", "{0eb034a3-964a-4e2f-92eb-cc55d9ae9dd2}", NS_IMPORT_ADDRESS_STR },
 #ifdef XP_WIN
+#ifndef MOZ_NO_OE_IMPORT
   { "mailnewsimport", "{42bc82bc-8e9f-4597-8b6e-e529daaf3af1}", kWMSupportsString },
   { "mailnewsimport", "{be0bc880-1742-11d3-a206-00a0cc26da63}", kOESupportsString },
+#endif
   { "mailnewsimport", "{7952a6cf-2442-4c04-9f02-150b15a0a841}", kBeckySupportsString },
 #ifdef MOZ_MAPI_SUPPORT
   { "mailnewsimport", "{1DB469A0-8B00-11d3-A206-00A0CC26DA63}", kOutlookSupportsString },
@@ -143,8 +145,10 @@ const mozilla::Module::CIDEntry kMailNewsImportCIDs[] = {
 #endif
 
 #ifdef XP_WIN
+#ifndef MOZ_NO_OE_IMPORT
   { &kNS_OEIMPORT_CID, false, NULL, nsOEImportConstructor },
   { &kNS_WMIMPORT_CID, false, NULL, nsWMImportConstructor },
+#endif
   { &kNS_BECKYIMPORT_CID, false, NULL, nsBeckyImportConstructor },
 #ifdef MOZ_MAPI_SUPPORT
   { &kNS_OUTLOOKIMPORT_CID, false, NULL, nsOutlookImportConstructor },
@@ -164,8 +168,10 @@ const mozilla::Module::ContractIDEntry kMailNewsImportContracts[] = {
 #endif
 
 #ifdef XP_WIN
+#ifndef MOZ_NO_OE_IMPORT
   { "@mozilla.org/import/import-oe;1", &kNS_OEIMPORT_CID },
   { "@mozilla.org/import/import-wm;1", &kNS_WMIMPORT_CID },
+#endif
   { "@mozilla.org/import/import-becky;1", &kNS_BECKYIMPORT_CID },
 #ifdef MOZ_MAPI_SUPPORT
   { "@mozilla.org/import/import-outlook;1", &kNS_OUTLOOKIMPORT_CID },
@@ -179,8 +185,10 @@ static void importModuleDtor()
 {
 #ifdef XP_WIN
 
+#ifndef MOZ_NO_OE_IMPORT
     nsOEStringBundle::Cleanup();
     nsWMStringBundle::Cleanup();
+#endif
     nsBeckyStringBundle::Cleanup();
 #ifdef MOZ_MAPI_SUPPORT
     nsOutlookStringBundle::Cleanup();

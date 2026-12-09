@@ -104,12 +104,12 @@ public: // bead color setter & getter replace obsolete member mTable_Id:
   // we override these so we use xpcom ref-counting semantics.
 #ifndef _MSC_VER
   // The first declaration of AddStrongRef is to suppress -Werror,-Woverloaded-virtual.
-  virtual mork_refs    AddStrongRef(nsIMdbEnv* ev) override;
+  NS_IMETHOD_(mork_refs) AddStrongRef(nsIMdbEnv* ev) override;
 #endif
   virtual mork_refs    AddStrongRef(morkEnv* ev) override;
 #ifndef _MSC_VER
   // The first declaration of CutStrongRef is to suppress -Werror,-Woverloaded-virtual.
-  virtual nsresult     CutStrongRef(nsIMdbEnv* ev) override;
+  NS_IMETHOD CutStrongRef(nsIMdbEnv* ev) override;
 #endif
   virtual mork_refs    CutStrongRef(morkEnv* ev) override;
 public: // state is public because the entire Mork system is private

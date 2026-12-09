@@ -70,8 +70,13 @@ SOURCES += [
 if CONFIG['OS_TARGET'] == 'WINNT':
     SOURCES += [
         'dllmain.c',
-        'mozock.c',
     ]
+    # mozock.c loads wsock32.dll at run time and defines the socket calls
+    # itself; MinGW links wsock32 for everything (OS_LIBS), so the two clash.
+    if not CONFIG['GNU_CC']:
+        SOURCES += [
+            'mozock.c',
+        ]
     DEFFILE = SRCDIR + '/libldap.def'
 
 if CONFIG['OS_TARGET'] != 'WINNT':

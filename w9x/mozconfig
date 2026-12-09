@@ -21,3 +21,4 @@ export CXX="/home/claude/src/tc/mgw-g++ -march=pentium3 -mfpmath=387"
 export HOST_CC=gcc
 export HOST_CXX=g++
 ac_add_options --disable-accessibility
+ac_add_options --enable-mailnews

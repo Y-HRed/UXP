@@ -45,13 +45,19 @@ if CONFIG['MOZ_WIDGET_TOOLKIT'] == 'cocoa':
 if CONFIG['OS_ARCH'] == 'WINNT':
     LOCAL_INCLUDES += [
     ]
+    LOCAL_INCLUDES += [
+        '../becky/src',
+    ]
     if not CONFIG['GNU_CC']:
         LOCAL_INCLUDES += [
-            '../becky/src',
             '../oexpress',
             '../outlook/src',
             '../winlivemail',
         ]
+    else:
+        # MinGW lacks the Windows Address Book headers the Outlook Express
+        # and Windows Live Mail importers use (Darkside: to be ported).
+        DEFINES['MOZ_NO_OE_IMPORT'] = True
     if CONFIG['MOZ_MAPI_SUPPORT']:
         LOCAL_INCLUDES += [
             '../outlook/src',

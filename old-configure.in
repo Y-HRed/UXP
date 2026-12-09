@@ -2549,15 +2549,23 @@ if test -n "$MOZ_MAILNEWS"; then
     MOZ_LDAP_XPCOM=1
 
     if test "$OS_ARCH" = "WINNT"; then
-        MOZ_MAPI_SUPPORT=1
+        dnl Darkside (MinGW, Windows 9x): no Simple MAPI server for now
+        if test -z "$GNU_CC"; then
+            MOZ_MAPI_SUPPORT=1
+        fi
     else
       MOZ_MOVEMAIL=1
       HAVE_MOVEMAIL=1
       AC_DEFINE(HAVE_MOVEMAIL)
     fi
 
-    AC_DEFINE(MOZ_MAILNEWS)
-    AC_DEFINE(MOZ_MORK)
+    dnl Darkside: MOZ_MAILNEWS and MOZ_MORK are only needed by the mailnews
+    dnl build files (CONFIG), so keep them out of mozilla-config.h; there
+    dnl they would make enabling mailnews rebuild the whole platform.
+    if test -z "$GNU_CC"; then
+        AC_DEFINE(MOZ_MAILNEWS)
+        AC_DEFINE(MOZ_MORK)
+    fi
 fi
 
 AC_SUBST(MOZ_MAILNEWS)
@@ -2585,7 +2593,8 @@ MOZ_ARG_DISABLE_BOOL(ldap,
 [  --disable-ldap          Disable LDAP support],
     MOZ_LDAP_XPCOM= )
 
-if test -n "$MOZ_LDAP_XPCOM"; then
+if test -n "$MOZ_LDAP_XPCOM" -a -z "$GNU_CC"; then
+    dnl Darkside: the mailnews build files set this where it is needed
     AC_DEFINE(MOZ_LDAP_XPCOM)
 fi
 

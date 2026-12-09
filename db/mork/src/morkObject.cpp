@@ -143,7 +143,7 @@ morkObject::AddWeakRef(nsIMdbEnv* mev)
 }
 
 #ifndef _MSC_VER
-NS_IMETHODIMP_(mork_uses)
+mork_uses
 morkObject::AddStrongRef(morkEnv* mev)
 {
   return morkNode::AddStrongRef(mev);
@@ -164,7 +164,7 @@ morkObject::CutWeakRef(nsIMdbEnv* mev)
 }
 
 #ifndef _MSC_VER
-NS_IMETHODIMP_(mork_uses)
+mork_uses
 morkObject::CutStrongRef(morkEnv* mev)
 {
   return morkNode::CutStrongRef(mev);
