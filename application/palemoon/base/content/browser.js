@@ -2985,12 +2985,15 @@ const BrowserSearch = {
     if (searchBar && window.fullScreen) {
       FullScreen.showNavToolbox();
     }
-    if (searchBar) {
+    if (searchBar && isElementVisible(searchBar)) {
       searchBar.select();
+      if (document.activeElement == searchBar.textbox.inputField) {
+        return;
+      }
     }
-    if (!searchBar || document.activeElement != searchBar.textbox.inputField) {
-      openUILinkIn(Services.search.defaultEngine.searchForm, "current");
-    }
+    // Darkside: as in the Mozilla Suite, search the web from the Search
+    // panel of My Sidebar instead of leaving the current page.
+    DarksideSidebar.openSearchPanel();
   },
 
   /**
@@ -3169,7 +3172,9 @@ function BrowserDownloadsUI() {
   if (PrivateBrowsingUtils.isWindowPrivate(window)) {
     openUILinkIn("about:downloads", "tab");
   } else {
-    PlacesCommandHook.showPlacesOrganizer("Downloads");
+    // Darkside: Netscape 7's Download Manager window
+    Cu.import("resource:///modules/DownloadsCommon.jsm", {})
+      .DownloadsCommon.openDownloadManager(window);
   }
 }
 
@@ -6846,11 +6851,15 @@ var gIdentityHandler = {
     }
 
     // Don't allow left click, space or enter if the location
-    // is chrome UI or the location has been modified.
-    if (this._mode == this.IDENTITY_MODE_CHROMEUI ||
-        gURLBar.getAttribute("pageproxystate") != "valid") {
+    // has been modified.
+    if (gURLBar.getAttribute("pageproxystate") != "valid") {
       return;
     }
+
+    // Darkside: as the padlock in Netscape 7 and the Mozilla Suite, open
+    // the page's security information in Page Info rather than a popup.
+    BrowserPageInfo(null, "securityTab");
+    return;
 
     // Make sure that the display:none style we set in xul is removed now that
     // the popup is actually needed

@@ -130,17 +130,9 @@ DownloadsUI.prototype = {
     if (PrivateBrowsingUtils.isWindowPrivate(parentWindow)) {
       parentWindow.openUILinkIn("about:downloads", "tab");
       return;
-    } else {
-      let organizer = Services.wm.getMostRecentWindow("Places:Organizer");
-      if (!organizer) {
-        parentWindow.openDialog("chrome://browser/content/places/places.xul",
-                                "", "chrome,toolbar=yes,dialog=no,resizable",
-                                "Downloads");
-      } else {
-        organizer.PlacesOrganizer.selectLeftPaneQuery("Downloads");
-        organizer.focus();
-      }
     }
+    // Darkside: Netscape 7's Download Manager window
+    DownloadsCommon.openDownloadManager(parentWindow);
   }
 };
 

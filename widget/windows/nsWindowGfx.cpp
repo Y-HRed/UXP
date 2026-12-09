@@ -170,6 +170,39 @@ void nsWindow::ForcePresent()
   }
 }
 
+// Windows 9x: the compositor draws to the window from its own thread, after
+// WM_PAINT has already validated the area. Now and then that composite misses
+// part of an area that was just uncovered (the bottom of a menu that closed,
+// a window dragged across), and it stays stale on screen. So, on 9x, each
+// WM_PAINT is followed a moment later by one more repaint of the window,
+// which redraws it from the retained layers. Timers with the same id
+// coalesce; the repaint the timer asks for doesn't schedule another.
+static const UINT_PTR kW9xRepaintTimerID = 0x9F9A;
+static const wchar_t kW9xRepaintProp[] = L"MozW9xSecondPaint";
+
+static VOID CALLBACK
+W9xRepaintTimerProc(HWND aWnd, UINT, UINT_PTR aID, DWORD)
+{
+  ::KillTimer(aWnd, aID);
+  if (!::IsWindow(aWnd) || !::IsWindowVisible(aWnd)) {
+    return;
+  }
+  ::SetPropW(aWnd, kW9xRepaintProp, (HANDLE)1);
+  ::InvalidateRect(aWnd, nullptr, FALSE);
+}
+
+static void
+W9xScheduleSecondPaint(HWND aWnd)
+{
+  if (!(::GetVersion() & 0x80000000)) {
+    return;
+  }
+  if (::RemovePropW(aWnd, kW9xRepaintProp)) {
+    return; // this paint is the second one
+  }
+  ::SetTimer(aWnd, kW9xRepaintTimerID, 150, W9xRepaintTimerProc);
+}
+
 bool nsWindow::OnPaint(HDC aDC, uint32_t aNestingLevel)
 {
   // We never have reentrant paint events, except when we're running our RPC
@@ -282,6 +315,10 @@ bool nsWindow::OnPaint(HDC aDC, uint32_t aNestingLevel)
   bool forceRepaint = nullptr != aDC;
 #endif
   nsIntRegion region = GetRegionToPaint(forceRepaint, ps, hDC);
+
+  if (!aDC && aNestingLevel == 0 && !region.IsEmpty()) {
+    W9xScheduleSecondPaint(mWnd);
+  }
 
   if (clientLayerManager) {
     // We need to paint to the screen even if nothing changed, since if we

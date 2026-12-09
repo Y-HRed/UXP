@@ -42,6 +42,9 @@
 #include "prprf.h"
 #include "nsProxyRelease.h"
 #include <algorithm>
+#ifdef XP_WIN
+#include <windows.h>
+#endif
 
 #define MIN_AVAILABLE_BYTES_PER_CHUNKED_GROWTH 524288000 // 500 MiB
 
@@ -67,6 +70,12 @@ mozilla::LazyLogModule gStorageLog("mozStorage");
 
 namespace mozilla {
 namespace storage {
+
+#ifdef XP_WIN
+// Busy timeout given to every connection on Windows 9x (see
+// Connection::initializeInternal).
+static const int kWin9xBusyTimeoutMS = 5000;
+#endif
 
 using mozilla::dom::quota::QuotaObject;
 
@@ -710,6 +719,18 @@ Connection::initializeInternal()
 
   // Properly wrap the database handle's mutex.
   sharedDBMutex.initWithMutex(sqlite3_db_mutex(mDBConn));
+
+#ifdef XP_WIN
+  // Windows 9x has no WAL support, so every database uses a rollback journal
+  // and readers are locked out while another connection writes.  Without a
+  // busy handler a reader (including the read-only clones Places hands to
+  // front-end code) fails at once with SQLITE_BUSY, which shows up as empty
+  // bookmark toolbars, missing search engines and lost history visits.  Give
+  // every connection a busy timeout; callers may still raise it.
+  if (::GetVersion() & 0x80000000) {
+    (void)::sqlite3_busy_timeout(mDBConn, kWin9xBusyTimeoutMS);
+  }
+#endif
 
   int64_t pageSize = Service::getDefaultPageSize();
 
@@ -1371,9 +1392,11 @@ Connection::initializeClone(Connection* aClone, bool aReadOnly)
     "busy_timeout"
   };
   for (uint32_t i = 0; i < ArrayLength(pragmas); ++i) {
-    // Read-only connections just need cache_size and temp_store pragmas.
+    // Read-only connections just need cache_size and temp_store pragmas,
+    // plus busy_timeout: without WAL (Windows 9x) readers can be blocked.
     if (aReadOnly && ::strcmp(pragmas[i], "cache_size") != 0 &&
-                     ::strcmp(pragmas[i], "temp_store") != 0) {
+                     ::strcmp(pragmas[i], "temp_store") != 0 &&
+                     ::strcmp(pragmas[i], "busy_timeout") != 0) {
       continue;
     }
 

@@ -35,6 +35,9 @@
 #include "prtime.h"
 
 #include "nsXULAppAPI.h"
+#ifdef XP_WIN
+#include <windows.h>
+#endif
 
 // Time between corrupt database backups.
 #define RECENT_BACKUP_TIME_MICROSEC (int64_t)86400 * PR_USEC_PER_SEC // 24H
@@ -729,7 +732,15 @@ Database::InitSchema(bool* aDatabaseMigrated)
   }
 
   nsAutoCString busyTimeoutPragma("PRAGMA busy_timeout = ");
-  busyTimeoutPragma.AppendInt(DATABASE_BUSY_TIMEOUT_MS);
+  int32_t busyTimeout = DATABASE_BUSY_TIMEOUT_MS;
+#ifdef XP_WIN
+  // Windows 9x: no WAL, so readers and writers block each other.  Wait much
+  // longer before giving up; clones inherit this value.
+  if (::GetVersion() & 0x80000000) {
+    busyTimeout = 5000;
+  }
+#endif
+  busyTimeoutPragma.AppendInt(busyTimeout);
   (void)mMainConn->ExecuteSimpleSQL(busyTimeoutPragma);
 
   // We use our functions during migration, so initialize them now.

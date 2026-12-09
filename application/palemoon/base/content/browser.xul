@@ -888,7 +888,7 @@
         <label id="sidebar-title" persist="value" crop="end" control="sidebar" hidden="true"/>
         <image id="sidebar-throbber"/>
         <toolbarbutton id="sidebar-tabs-button" type="menu"
-                       label="&mySidebarTabs.label;" accesskey="&mySidebarTabs.accesskey;">
+                       label="&mySidebarTabs.label;">
           <menupopup onpopupshowing="DarksideSidebar.fillTabsMenu(this);"/>
         </toolbarbutton>
         <toolbarbutton class="tabs-closebutton close-icon" tooltiptext="&sidebarCloseButton.tooltip;" oncommand="toggleSidebar();"/>

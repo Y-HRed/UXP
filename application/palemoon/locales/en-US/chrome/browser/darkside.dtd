@@ -50,3 +50,9 @@
 <!ENTITY applyThemeRestart.later      "Later">
 <!ENTITY securityButton.label "Security">
 <!ENTITY securityButton.tooltip "Show the security information for this page">
+<!ENTITY downloadManager.title        "Download Manager">
+<!ENTITY downloadManagerCleanUp.label "Clean Up">
+<!ENTITY downloadManagerCleanUp.accesskey "C">
+<!ENTITY downloadManagerCloseButton.label "Close">
+<!ENTITY downloadManagerClose.commandkey "w">
+<!ENTITY manageBookmarks.label      "Manage Bookmarks…">

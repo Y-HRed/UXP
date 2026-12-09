@@ -395,19 +395,46 @@ bool Pickle::ReadWString(PickleIterator* iter, std::wstring* result) const {
   return true;
 }
 
+// Returns how far |aTarget| is from the start of |aBuffers|, counting only
+// the bytes held in the segments, not where they sit in memory.
+static size_t
+LogicalOffset(const Pickle::BufferList& aBuffers,
+              const Pickle::BufferList::IterImpl& aTarget)
+{
+  const char* want = aTarget.Data();
+  Pickle::BufferList::IterImpl it = aBuffers.Iter();
+  size_t offset = 0;
+  while (!it.Done()) {
+    const char* start = it.Data();
+    size_t remaining = it.RemainingInSegment();
+    if (want >= start && want < start + remaining) {
+      return offset + (want - start);
+    }
+    offset += remaining;
+    if (!it.AdvanceAcrossSegments(aBuffers, remaining)) {
+      break;
+    }
+  }
+  return offset;
+}
+
 bool Pickle::ExtractBuffers(PickleIterator* iter, size_t length, BufferList* buffers,
                             uint32_t alignment) const
 {
   DCHECK(iter);
   DCHECK(buffers);
   DCHECK(alignment == 4 || alignment == 8);
-  DCHECK(intptr_t(header_) % alignment == 0);
 
   if (AlignInt(length) < length) {
     return false;
   }
 
-  uint32_t padding_len = intptr_t(iter->iter_.Data()) % alignment;
+  // The writer (BeginWrite) pads relative to the start of the message, not
+  // to an absolute address.  Compute the padding the same way: segment
+  // addresses are only as aligned as malloc makes them, and the Windows 9x
+  // MSVCRT heap hands out 4-byte aligned blocks, which made the reader skip
+  // 4 bytes the writer never wrote and fail every IndexedDB cursor message.
+  uint32_t padding_len = LogicalOffset(buffers_, iter->iter_) % alignment;
   if (!iter->iter_.AdvanceAcrossSegments(buffers_, padding_len)) {
     return false;
   }

@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+     License, v. 2.0. If a copy of the MPL was not distributed with this
+     file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+
+<!-- Darkside: Netscape 7's Download Manager, a window of its own with the
+     download list (the same list as about:downloads) and a Clean Up button
+     that clears finished downloads from it. -->
+
+<?xml-stylesheet href="chrome://global/skin/"?>
+<?xml-stylesheet href="chrome://browser/content/downloads/contentAreaDownloadsView.css"?>
+<?xml-stylesheet href="chrome://browser/skin/downloads/contentAreaDownloadsView.css"?>
+
+<?xul-overlay href="chrome://browser/content/downloads/allDownloadsViewOverlay.xul"?>
+
+<?xul-overlay href="chrome://global/content/editMenuOverlay.xul"?>
+
+<!DOCTYPE window [
+<!ENTITY % downloadsDTD SYSTEM "chrome://browser/locale/downloads/downloads.dtd">
+%downloadsDTD;
+<!ENTITY % darksideDTD SYSTEM "chrome://browser/locale/darkside.dtd">
+%darksideDTD;
+]>
+
+<window id="downloadManager"
+        xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+        windowtype="Download:Manager"
+        title="&downloadManager.title;"
+        width="480" height="320"
+        persist="width height screenX screenY sizemode"
+        onload="ContentAreaDownloadsView.init();">
+
+  <script type="application/javascript"
+          src="chrome://global/content/globalOverlay.js"/>
+  <script type="application/javascript"
+          src="chrome://browser/content/downloads/contentAreaDownloadsView.js"/>
+
+  <commandset id="editMenuCommands"/>
+
+  <keyset id="editMenuKeys">
+    <key id="key_closeDownloadManager" keycode="VK_ESCAPE" oncommand="window.close();"/>
+    <key id="key_closeDownloadManager2" key="&downloadManagerClose.commandkey;"
+         modifiers="accel" oncommand="window.close();"/>
+  </keyset>
+
+  <stack flex="1">
+    <richlistbox id="downloadsRichListBox"/>
+    <description id="downloadsListEmptyDescription"
+                 value="&downloadsListEmpty.label;"/>
+  </stack>
+  <hbox id="downloadManagerButtons" align="center" style="padding: 4px 4px 4px 2px;">
+    <button id="downloadManagerCleanUp"
+            label="&downloadManagerCleanUp.label;"
+            accesskey="&downloadManagerCleanUp.accesskey;"
+            command="downloadsCmd_clearDownloads"/>
+    <spacer flex="1"/>
+    <button id="downloadManagerClose"
+            label="&downloadManagerCloseButton.label;"
+            oncommand="window.close();"/>
+  </hbox>
+  <commandset id="downloadCommands"/>
+  <menupopup id="downloadsContextMenu"/>
+</window>

@@ -230,6 +230,25 @@ this.DownloadsCommon = {
    * instead of the simplified panel interface.  The behavior of downloads
    * across browsing session is consistent with the selected interface.
    */
+  /**
+   * Darkside: opens Netscape 7's Download Manager, a window of its own with
+   * the download list, or brings it forward if it is already open.
+   *
+   * @param aParent
+   *        The window to open it from.
+   */
+  openDownloadManager: function DC_openDownloadManager(aParent)
+  {
+    let manager = Services.wm.getMostRecentWindow("Download:Manager");
+    if (manager) {
+      manager.focus();
+      return;
+    }
+    aParent.openDialog("chrome://browser/content/downloads/downloadManager.xul",
+                       "Download:Manager",
+                       "chrome,dialog=no,resizable,centerscreen");
+  },
+
   get useToolkitUI()
   {
     /* Toolkit UI is currently incompatible.
@@ -1271,6 +1290,16 @@ DownloadsDataCtor.prototype = {
     // Show the panel in the most recent browser window, if present.
     let browserWin = RecentWindow.getMostRecentBrowserWindow({ private: this._isPrivate });
     if (!browserWin) {
+      return;
+    }
+
+    // Darkside: as Netscape 7, open the Download Manager when a download
+    // starts (unless browser.download.manager.showWhenStarting is false).
+    if (!this._isPrivate) {
+      if (aType == "start" &&
+          Services.prefs.getBoolPref("browser.download.manager.showWhenStarting", true)) {
+        DownloadsCommon.openDownloadManager(browserWin);
+      }
       return;
     }
 

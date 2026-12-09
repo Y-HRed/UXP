@@ -412,17 +412,17 @@
                                if (!this.parentNode._placesView)
                                  new PlacesMenu(event, 'place:folder=BOOKMARKS_MENU');"
                tooltip="bhTooltip" popupsinherittooltip="true">
-      <menuitem id="bookmarksShowAll"
-                class="menuitem-iconic"
-                label="&organizeBookmarks.label;"
-                command="Browser:ShowAllBookmarks"
-                key="manBookmarkKb"/>
-      <menuseparator id="organizeBookmarksSeparator"/>
       <menuitem id="menu_bookmarkThisPage"
                 class="menuitem-iconic"
                 label="&bookmarkThisPageCmd.label;"
                 command="Browser:AddBookmarkAs"
                 key="addBookmarkAsKb"/>
+      <menuitem id="bookmarksShowAll"
+                class="menuitem-iconic"
+                label="&manageBookmarks.label;"
+                command="Browser:ShowAllBookmarks"
+                key="viewBookmarksSidebarKb"/>
+      <menuseparator id="organizeBookmarksSeparator"/>
       <menuitem id="subscribeToPageMenuitem"
                 class="menuitem-iconic"
                 label="&subscribeToPageMenuitem.label;"
@@ -482,7 +482,7 @@
               <menuseparator id="browserToolsSeparator"
                              class="show-only-for-keyboard"/>
               <menuitem id="menu_openDownloads"
-                        label="&downloads.label;"
+                        label="&downloadManager.title;"
                         accesskey="&downloads.accesskey;"
                         key="key_openDownloads"
                         command="Tools:Downloads"/>

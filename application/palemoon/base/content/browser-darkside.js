@@ -195,6 +195,28 @@ var DarksideSearch = {
  * the "sidebar" group broadcasters; Pale Moon's toggleSidebar loads them.
  */
 var DarksideSidebar = {
+  // Open My Sidebar on its Search panel and put the cursor in its box.
+  openSearchPanel: function() {
+    toggleSidebar("viewSearchSidebar", true);
+    let focusBox = function() {
+      let doc = document.getElementById("sidebar").contentDocument;
+      let box = doc && doc.getElementById("search-text");
+      if (box) {
+        box.focus();
+        box.select();
+        return true;
+      }
+      return false;
+    };
+    if (!focusBox()) {
+      let sidebar = document.getElementById("sidebar");
+      sidebar.addEventListener("load", function onLoad() {
+        sidebar.removeEventListener("load", onLoad, true);
+        setTimeout(focusBox, 0);
+      }, true);
+    }
+  },
+
   PANELS: ["viewSearchSidebar", "viewBookmarksSidebar", "viewHistorySidebar"],
 
   init: function() {
@@ -343,7 +365,10 @@ var DarksideThemes = {
       sep.nextSibling.remove();
     }
     AddonManager.getAddonsByTypes(["theme"], function(aThemes) {
-      aThemes.sort((a, b) => a.name.localeCompare(b.name));
+      // Modern and Classic first, in Netscape 7's order, then the rest
+      const builtIn = ["modern@darkside", "classic@darkside"];
+      let rank = t => (builtIn.indexOf(t.id) + 1) || builtIn.length + 1;
+      aThemes.sort((a, b) => (rank(a) - rank(b)) || a.name.localeCompare(b.name));
       for (let theme of aThemes) {
         let item = document.createElement("menuitem");
         item.setAttribute("type", "radio");
