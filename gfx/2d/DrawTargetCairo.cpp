@@ -1862,8 +1862,16 @@ DrawTargetCairo::CreateSimilarDrawTarget(const IntSize &aSize, SurfaceFormat aFo
   switch (cairo_surface_get_type(mSurface)) {
 #ifdef CAIRO_HAS_WIN32_SURFACE
     case CAIRO_SURFACE_TYPE_WIN32:
-      similar = cairo_win32_surface_create_with_dib(
-        GfxFormatToCairoFormat(aFormat), aSize.width, aSize.height);
+      if (aFormat == SurfaceFormat::A8) {
+        // An A8 win32 surface is an 8bpp palettized DIB as far as GDI is
+        // concerned; nothing ever needs GDI on an alpha mask (CSS mask-image
+        // layers are painted into these), so keep it in plain memory.
+        similar = cairo_image_surface_create(CAIRO_FORMAT_A8,
+                                             aSize.width, aSize.height);
+      } else {
+        similar = cairo_win32_surface_create_with_dib(
+          GfxFormatToCairoFormat(aFormat), aSize.width, aSize.height);
+      }
       break;
 #endif
 #ifdef CAIRO_HAS_QUARTZ_SURFACE

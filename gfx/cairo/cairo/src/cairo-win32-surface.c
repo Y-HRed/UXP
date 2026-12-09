@@ -266,6 +266,32 @@ _create_dc_and_bitmap (cairo_win32_surface_t *surface,
 
     GdiFlush();
 
+    /* Cairo treats a new surface as cleared (transparent black), like an
+     * image surface.  Windows NT happens to hand out zero-filled DIB
+     * sections, but Windows 9x does not, so transparent parts of SVG
+     * images, CSS masks and other offscreen surfaces showed whatever was
+     * in that memory before.  Clear the bits explicitly. */
+    if (bits) {
+	int stride;
+	switch (format) {
+	case CAIRO_FORMAT_ARGB32:
+	case CAIRO_FORMAT_RGB24:
+	    stride = width * 4;
+	    break;
+	case CAIRO_FORMAT_A8:
+	    stride = (width + 3) & ~3;
+	    break;
+	case CAIRO_FORMAT_A1:
+	    stride = ((width + 31) & ~31) / 8;
+	    break;
+	default:
+	    stride = 0;
+	    break;
+	}
+	if (stride > 0 && height > 0)
+	    memset (bits, 0, (size_t) stride * height);
+    }
+
     surface->saved_dc_bitmap = SelectObject (surface->dc,
 					     surface->bitmap);
     if (!surface->saved_dc_bitmap)

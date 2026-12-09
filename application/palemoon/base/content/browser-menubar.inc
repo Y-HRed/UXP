@@ -524,9 +524,7 @@
               <menuitem id="menu_pageInfo"
                         accesskey="&pageInfoCmd.accesskey;"
                         label="&pageInfoCmd.label;"
-#ifndef XP_WIN
                         key="key_viewInfo"
-#endif
                         command="View:PageInfo"/>
               </menupopup>
             </menu>
