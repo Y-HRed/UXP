@@ -20,6 +20,7 @@
       <xul:toolbargrippy class="toolbar-grippy" anonid="grippy"
                          xbl:inherits="hidden=grippyhidden,customizing,tooltiptext=toolbarname,grippyfor=id">
         <xul:image class="toolbargrippy-arrow"/>
+        <xul:spacer class="toolbargrippy-texture" flex="1"/>
       </xul:toolbargrippy>
       <children/>
     </content>

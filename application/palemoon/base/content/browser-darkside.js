@@ -67,6 +67,10 @@ var DarksideGrippy = {
     let arrow = document.createElement("image");
     arrow.className = "toolbargrippy-arrow";
     tab.appendChild(arrow);
+    let texture = document.createElement("spacer");
+    texture.className = "toolbargrippy-texture";
+    texture.setAttribute("flex", "1");
+    tab.appendChild(texture);
     let toolbarId = aToolbar.id;
     tab.addEventListener("click", function(aEvent) {
       if (aEvent.button == 0) {
@@ -203,10 +207,15 @@ var DarksideSidebar = {
         continue;
       }
       // Laid out like the Mozilla Suite sidebar tab: left cap, text, and
-      // the curved right end (top image over a stretchy bottom).
+      // the curved right end (top image over a stretchy bottom) for Modern;
+      // twisty, text and grip texture for Classic. Each theme hides the
+      // parts it doesn't use.
       let header = document.createElement("hbox");
       header.className = "sidebar-panel-header";
       header.setAttribute("panel", id);
+      let twisty = document.createElement("image");
+      twisty.className = "sidebar-tab-twisty";
+      header.appendChild(twisty);
       let leftBox = document.createElement("hbox");
       leftBox.className = "sidebar-tab-left-box";
       let left = document.createElement("box");
@@ -237,6 +246,9 @@ var DarksideSidebar = {
       rightBtm.setAttribute("flex", "1");
       rightBox.appendChild(rightBtm);
       header.appendChild(rightBox);
+      let texture = document.createElement("box");
+      texture.className = "sidebar-tab-texture";
+      header.appendChild(texture);
       header.addEventListener("click", function() {
         toggleSidebar(id, true);
       }, false);
@@ -322,6 +334,73 @@ var DarksideSidebar = {
  * Component bar (left end of the status bar) and Window menu: the parts of
  * the suite. Navigator only, for now.
  */
+// View > Apply Theme, as in Netscape 7: the installed themes as radio
+// items; picking one applies it at the next restart.
+var DarksideThemes = {
+  fillMenu: function(aPopup) {
+    let sep = document.getElementById("applyThemeSeparator");
+    while (sep.nextSibling) {
+      sep.nextSibling.remove();
+    }
+    AddonManager.getAddonsByTypes(["theme"], function(aThemes) {
+      aThemes.sort((a, b) => a.name.localeCompare(b.name));
+      for (let theme of aThemes) {
+        let item = document.createElement("menuitem");
+        item.setAttribute("type", "radio");
+        item.setAttribute("name", "applyTheme");
+        item.setAttribute("label", theme.name);
+        item.setAttribute("themeid", theme.id);
+        // the theme that will be in use after a restart is the checked one;
+        // exactly one theme is not user-disabled
+        if (!theme.userDisabled) {
+          item.setAttribute("checked", "true");
+        }
+        aPopup.appendChild(item);
+      }
+    });
+  },
+
+  onCommand: function(aEvent) {
+    let id = aEvent.target.getAttribute("themeid");
+    if (!id) {
+      return;
+    }
+    AddonManager.getAddonByID(id, function(aTheme) {
+      if (!aTheme || (aTheme.isActive && !aTheme.userDisabled)) {
+        return;
+      }
+      aTheme.userDisabled = false;
+      if (!(aTheme.pendingOperations & AddonManager.PENDING_ENABLE)) {
+        return; // applied at once
+      }
+      let menu = document.getElementById("applyThemeMenu");
+      let ps = Services.prompt;
+      let flags = ps.BUTTON_POS_0 * ps.BUTTON_TITLE_IS_STRING +
+                  ps.BUTTON_POS_1 * ps.BUTTON_TITLE_IS_STRING +
+                  ps.BUTTON_POS_1_DEFAULT;
+      let button = ps.confirmEx(window, menu.getAttribute("restarttitle"),
+                                menu.getAttribute("restarttext"), flags,
+                                menu.getAttribute("restartnow"),
+                                menu.getAttribute("restartlater"),
+                                null, null, {});
+      if (button == 0) {
+        DarksideThemes._restart();
+      }
+    });
+  },
+
+  _restart: function() {
+    let cancel = Cc["@mozilla.org/supports-PRBool;1"]
+                   .createInstance(Ci.nsISupportsPRBool);
+    Services.obs.notifyObservers(cancel, "quit-application-requested", "restart");
+    if (cancel.data) {
+      return;
+    }
+    Services.startup.quit(Ci.nsIAppStartup.eAttemptQuit |
+                          Ci.nsIAppStartup.eRestart);
+  }
+};
+
 var DarksideComponents = {
   openNavigator: function() {
     let win = Services.wm.getMostRecentWindow("navigator:browser");

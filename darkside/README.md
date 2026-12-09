@@ -50,8 +50,8 @@ Navigator, the browser part of the suite, is laid out like Netscape 7:
 Reload and Stop can be merged into one button, Pale Moon style, by setting
 `browser.toolbars.combineStopReload` to true in about:config.
 
-Mail & Newsgroups, the Address Book, Composer, ChatZilla and a Classic
-theme are planned for later builds.
+Mail & Newsgroups, the Address Book, Composer and ChatZilla are planned
+for later builds.
 
 ## Themes and add-ons
 
@@ -63,7 +63,15 @@ The default theme is **Modern**, a copy of Lootyhoof's
 [Past Modern Revisited](https://github.com/Lootyhoof/pastmodern-revisited)
 (MPL 2.0) with Darkside's throbber. The Netscape 7 look of the Navigator
 window (`chrome/browser/suite/` in the theme) uses images and rules from the
-Mozilla 1.4 Modern theme (NPL 1.1 / GPL 2.0 / LGPL 2.1). The built-in Pale Moon theme, Strata, is
+Mozilla 1.4 Modern theme (NPL 1.1 / GPL 2.0 / LGPL 2.1).
+
+**Classic** is also built in: Netscape 7's Classic look, drawn in your
+Windows colours. Switch with View > Apply Theme, as in Netscape 7 (the
+change takes effect after a restart). It is based on
+[XPFE-Classic](https://addons.palemoon.org/addon/xpfeclassic/) by 길고, a
+fork of FranklinDM's Moonscape (GPL 3.0), with the Netscape 7 window layout
+drawn from the Mozilla 1.4 Classic theme and the Darkside moon in place of
+the Netscape throbber. The built-in Pale Moon theme, Strata, is
 still there: pick it in Tools > Add-ons > Themes. Safe Mode always uses
 Strata.
 

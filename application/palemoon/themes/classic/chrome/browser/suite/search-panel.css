@@ -1,0 +1,33 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+/* The Search panel of My Sidebar, spaced like Netscape 7's (Classic). */
+
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+#search-panel-box {
+  padding: 10px 2px 4px 8px;
+  background-color: -moz-Dialog;
+}
+
+#search-text {
+  margin: 0 8px 0 0;
+  min-height: 0;
+  height: 18px;
+}
+
+#search-go {
+  margin: 0;
+  min-width: 0;
+}
+
+#engine-list {
+  margin: 6px 0 0 4px;
+}
+
+#engine-list .menulist-icon,
+#engine-list .menu-iconic-icon {
+  width: 16px;
+  height: 16px;
+}

@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<RDF xmlns="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:em="http://www.mozilla.org/2004/em-rdf#">
+    <Description about="urn:mozilla:install-manifest">
+        <!-- General -->
+        <em:id>classic@darkside</em:id>
+        <em:version>1.0.10.1</em:version>
+        <em:type>4</em:type>
+        <em:internalName>darkside-classic</em:internalName>
+        <em:skinnable>true</em:skinnable>
+
+        <!-- Front-end metadata -->
+        <em:name>Classic</em:name>
+        <em:description>The Netscape 7 and Mozilla Suite Classic theme for Darkside, in your Windows colours. Based on XPFE-Classic by 길고, a fork of Moonscape by FranklinDM.</em:description>
+        <em:homepageURL>http://franklindm.github.io/</em:homepageURL>
+
+        <!-- Authors -->
+        <em:creator>FranklinDM (Original), Netscape Navigator Developers (Extra Source Codes), 길고 (Fork)</em:creator>
+        <em:contributor>Michael Walden (creator of FOXSCAPE)</em:contributor>
+        <em:contributor>Netscape</em:contributor>
+        <em:contributor>The Darkside project (Darkside adaptation)</em:contributor>
+        <em:contributor>Lootyhoof (for Windows 10 support)</em:contributor>
+
+        <!-- Targeted applications -->
+        <em:targetApplication>
+            <!-- Pale Moon -->
+            <Description>
+                <em:id>{8de7fcbb-c55c-4fbe-bfc5-fc555c87dbc4}</em:id>
+                <em:minVersion>28.0.0a1</em:minVersion>
+                <em:maxVersion>35.*</em:maxVersion>
+            </Description>
+        </em:targetApplication>
+        <em:targetApplication>
+            <!-- Applications using Thunderbird GUID -->
+            <Description>
+                <em:id>{3550f703-e582-4d05-9a08-453d09bdfdc6}</em:id>
+                <em:minVersion>52.0.0a1</em:minVersion>
+                <em:maxVersion>52.*</em:maxVersion>
+            </Description>
+        </em:targetApplication>
+        <em:targetApplication>
+            <!-- Ambassador -->
+            <Description>
+                <em:id>{4523665a-317f-4a66-9376-3763d1ad1978}</em:id>
+                <em:minVersion>1.0.0</em:minVersion>
+                <em:maxVersion>1.*</em:maxVersion>
+            </Description>
+        </em:targetApplication>
+        <em:targetApplication>
+            <!-- Epyrus -->
+            <Description>
+                <em:id>{29877c1d-27df-4421-9a79-382c31470151}</em:id>
+                <em:minVersion>2.0.0a1</em:minVersion>
+                <em:maxVersion>2.*</em:maxVersion>
+            </Description>
+        </em:targetApplication>
+    </Description>
+</RDF>

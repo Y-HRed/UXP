@@ -300,6 +300,29 @@
                           label="&bidiSwitchPageDirectionItem.label;"
                           accesskey="&bidiSwitchPageDirectionItem.accesskey;"
                           oncommand="SwitchDocumentDirection(window.content)"/>
+                <menuseparator/>
+                <!-- Darkside: Netscape 7's theme menu -->
+                <menu id="applyThemeMenu"
+                      label="&applyTheme.label;"
+                      accesskey="&applyTheme.accesskey;"
+                      restarttitle="&applyThemeRestart.title;"
+                      restarttext="&applyThemeRestart.text;"
+                      restartnow="&applyThemeRestart.now;"
+                      restartlater="&applyThemeRestart.later;">
+                  <menupopup id="applyThemePopup"
+                             onpopupshowing="DarksideThemes.fillMenu(this);"
+                             oncommand="DarksideThemes.onCommand(event);">
+                    <menuitem id="menu_themePreferences"
+                              label="&themePreferences.label;"
+                              accesskey="&themePreferences.accesskey;"
+                              oncommand="event.stopPropagation(); BrowserOpenAddonsMgr('addons://list/theme');"/>
+                    <menuitem id="menu_getNewThemes"
+                              label="&getNewThemes.label;"
+                              accesskey="&getNewThemes.accesskey;"
+                              oncommand="event.stopPropagation(); openUILinkIn('https://addons.palemoon.org/themes/', 'tab');"/>
+                    <menuseparator id="applyThemeSeparator"/>
+                  </menupopup>
+                </menu>
               </menupopup>
             </menu>
 

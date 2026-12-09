@@ -907,3 +907,10 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
   background: none !important;
   box-shadow: none !important;
 }
+
+/* parts of the grippies and sidebar tabs that only the Classic theme uses */
+.toolbargrippy-texture,
+.sidebar-tab-twisty,
+.sidebar-tab-texture {
+  display: none;
+}

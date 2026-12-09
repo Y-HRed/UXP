@@ -1,0 +1,32 @@
+#------------------------------------------------------------------------------
+# Toolkit
+#------------------------------------------------------------------------------
+skin    global                  darkside-classic        chrome/global/
+skin    mozapps                 darkside-classic        chrome/mozapps/
+
+#------------------------------------------------------------------------------
+# Application
+#------------------------------------------------------------------------------
+skin    browser                 darkside-classic        chrome/browser/
+skin    messenger               darkside-classic        chrome/messenger/
+skin    messenger-newsblog      darkside-classic        chrome/messenger-newsblog/
+skin    editor                  darkside-classic        chrome/editor/
+skin    ambassador              darkside-classic        chrome/ambassador/
+skin    communicator            darkside-classic        chrome/communicator/
+
+#------------------------------------------------------------------------------
+# OS-specific skin
+#------------------------------------------------------------------------------
+# Fallback skin for unmatched systems
+skin    os_target               darkside-classic        chrome/os_target/windows/
+
+# Skin content overrides
+skin    os_target               darkside-classic        chrome/os_target/windows/     os=WINNT
+skin    os_target               darkside-classic        chrome/os_target/mac/         os=Darwin
+skin    os_target               darkside-classic        chrome/os_target/linux/       os=Linux
+
+#------------------------------------------------------------------------------
+# Overrides
+#------------------------------------------------------------------------------
+# Another loading icon (with the same dimensions, seemingly redundant) is referenced by some applications
+override    chrome://global/skin/icons/loading.png    chrome://global/skin/icons/loading_16.png

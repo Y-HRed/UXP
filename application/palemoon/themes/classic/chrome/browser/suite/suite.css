@@ -1,0 +1,668 @@
+/* ***** BEGIN LICENSE BLOCK *****
+ * Version: NPL 1.1/GPL 2.0/LGPL 2.1
+ *
+ * The contents of this file are subject to the Netscape Public License
+ * Version 1.1 (the "License"); you may not use this file except in
+ * compliance with the License. You may obtain a copy of the License at
+ * http://www.mozilla.org/NPL/
+ *
+ * Software distributed under the License is distributed on an "AS IS" basis,
+ * WITHOUT WARRANTY OF ANY KIND, either express or implied. See the License
+ * for the specific language governing rights and limitations under the
+ * License.
+ *
+ * The Original Code is mozilla.org code.
+ *
+ * The Initial Developer of the Original Code is
+ * Netscape Communications Corporation.
+ * Portions created by the Initial Developer are Copyright (C) 1998-2003
+ * the Initial Developer. All Rights Reserved.
+ *
+ * Contributor(s):
+ *   Joe Hewitt <hewitt@netscape.com>
+ *   Darkside contributors (adaptation to the UXP browser window)
+ *
+ * Alternatively, the contents of this file may be used under the terms of
+ * either the GNU General Public License Version 2 or later (the "GPL"), or
+ * the GNU Lesser General Public License Version 2.1 or later (the "LGPL"),
+ * in which case the provisions of the GPL or the LGPL are applicable instead
+ * of those above.
+ *
+ * ***** END LICENSE BLOCK ***** */
+
+/* ===== suite.css ======================================================
+   == The Darkside internet suite browser window in the Classic theme.
+   == Loaded by browser.xul after the theme's browser.css. Rules and
+   == images come from the Mozilla 1.4 Classic theme (themes/classic/
+   == navigator, communicator and global), so the window looks like
+   == Netscape 7 with its Classic theme. Colours are the Windows system
+   == colours, as in the original.
+   ====================================================================== */
+
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+/* ::::: grippies ::::: */
+
+toolbargrippy.toolbar-grippy {
+  -moz-appearance: none;
+  -moz-box-orient: vertical;
+  -moz-box-direction: normal;
+  -moz-box-align: center;
+  -moz-box-pack: start;
+  width: 10px;
+  min-width: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 1px;
+  border: 1px solid;
+  border-color: ThreeDHighlight ThreeDShadow ThreeDShadow ThreeDHighlight;
+  background: none;
+  list-style-image: url("chrome://browser/skin/suite/tbgrip-arrow.gif");
+}
+
+toolbargrippy.toolbar-grippy:hover {
+  background-color: #CCCCFF;
+}
+
+.toolbar-grippy > .toolbargrippy-arrow {
+  margin: 0;
+  width: 6px;
+  height: 3px;
+}
+
+.toolbar-grippy > .toolbargrippy-texture {
+  margin-top: 2px;
+  width: 6px;
+  background: url("chrome://browser/skin/suite/tbgrip-texture.gif");
+}
+
+/* a folded toolbar's tab in the tray under the toolbars */
+#collapsed-tray > toolbargrippy.toolbar-grippy {
+  -moz-box-orient: horizontal;
+  -moz-box-align: center;
+  width: 40px;
+  height: 11px;
+  padding: 1px 2px;
+  border-bottom: none;
+  list-style-image: url("chrome://browser/skin/suite/tbgrip-arrow-clps.gif");
+}
+
+#collapsed-tray > toolbargrippy > .toolbargrippy-arrow {
+  width: 3px;
+  height: 5px;
+}
+
+#collapsed-tray > toolbargrippy > .toolbargrippy-texture {
+  display: none;
+}
+
+#collapsed-tray-holder {
+  border-bottom: 1px solid ThreeDShadow;
+  background-color: -moz-Dialog;
+}
+
+/* ::::: navigation toolbar ::::: */
+
+/* heights measured against Netscape 7.02 with its Classic theme */
+#navigator-toolbox > #toolbar-menubar {
+  min-height: 24px;
+}
+
+#navigator-toolbox > #nav-bar {
+  -moz-box-align: stretch;
+  padding: 0;
+  min-height: 44px;
+}
+
+#navigator-toolbox > #PersonalToolbar {
+  min-height: 26px;
+}
+
+/* Back, Forward, Reload, Stop and Print show their labels under the icon,
+   whatever the toolbar's own mode says */
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-text {
+  display: -moz-box !important;
+  margin: 0 !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#reload-button, #stop-button),
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-button {
+  -moz-box-orient: vertical !important;
+  -moz-box-align: center !important;
+  -moz-box-pack: center !important;
+  min-width: 46px !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #reload-button, #stop-button, #print-button) .toolbarbutton-icon {
+  margin: 0 !important;
+  opacity: 1 !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #reload-button) {
+  list-style-image: url("chrome://browser/skin/suite/nav-buttons.gif") !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#stop-button, #print-button) {
+  list-style-image: url("chrome://browser/skin/suite/print-stop-buttons.gif") !important;
+}
+
+#navigator-toolbox #nav-bar #back-button {
+  -moz-image-region: rect(0 19px 20px 0) !important;
+}
+#navigator-toolbox #nav-bar #back-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover {
+  -moz-image-region: rect(0 38px 20px 19px) !important;
+}
+#navigator-toolbox #nav-bar #back-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover:active {
+  -moz-image-region: rect(0 57px 20px 38px) !important;
+}
+#navigator-toolbox #nav-bar #back-button[disabled="true"] > .toolbarbutton-menubutton-button {
+  -moz-image-region: rect(0 76px 20px 57px) !important;
+}
+
+#navigator-toolbox #nav-bar #forward-button {
+  -moz-image-region: rect(20px 19px 40px 0) !important;
+}
+#navigator-toolbox #nav-bar #forward-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover {
+  -moz-image-region: rect(20px 38px 40px 19px) !important;
+}
+#navigator-toolbox #nav-bar #forward-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover:active {
+  -moz-image-region: rect(20px 57px 40px 38px) !important;
+}
+#navigator-toolbox #nav-bar #forward-button[disabled="true"] > .toolbarbutton-menubutton-button {
+  -moz-image-region: rect(20px 76px 40px 57px) !important;
+}
+
+#navigator-toolbox #nav-bar #reload-button {
+  -moz-image-region: rect(40px 22px 60px 0) !important;
+}
+#navigator-toolbox #nav-bar #reload-button:not([disabled="true"]):hover {
+  -moz-image-region: rect(40px 44px 60px 22px) !important;
+}
+#navigator-toolbox #nav-bar #reload-button:not([disabled="true"]):hover:active {
+  -moz-image-region: rect(40px 66px 60px 44px) !important;
+}
+#navigator-toolbox #nav-bar #reload-button[disabled="true"] {
+  -moz-image-region: rect(40px 88px 60px 66px) !important;
+}
+
+#navigator-toolbox #nav-bar #stop-button {
+  -moz-image-region: rect(21px 22px 41px 0) !important;
+}
+#navigator-toolbox #nav-bar #stop-button:not([disabled="true"]):hover {
+  -moz-image-region: rect(21px 44px 41px 22px) !important;
+}
+#navigator-toolbox #nav-bar #stop-button:not([disabled="true"]):hover:active {
+  -moz-image-region: rect(21px 66px 41px 44px) !important;
+}
+#navigator-toolbox #nav-bar #stop-button[disabled="true"] {
+  -moz-image-region: rect(21px 88px 41px 66px) !important;
+}
+
+#navigator-toolbox #nav-bar #print-button {
+  -moz-image-region: rect(0 23px 21px 0) !important;
+}
+#navigator-toolbox #nav-bar #print-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover {
+  -moz-image-region: rect(0 46px 21px 23px) !important;
+}
+#navigator-toolbox #nav-bar #print-button:not([disabled="true"]) > .toolbarbutton-menubutton-button:hover:active {
+  -moz-image-region: rect(0 69px 21px 46px) !important;
+}
+#navigator-toolbox #nav-bar #print-button[disabled="true"] > .toolbarbutton-menubutton-button {
+  -moz-image-region: rect(0 92px 21px 69px) !important;
+}
+
+/* menu-buttons: the button and its arrow get separate raised borders */
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button) {
+  -moz-appearance: none !important;
+  -moz-box-align: stretch !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: none !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-button,
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker {
+  -moz-appearance: none !important;
+  margin: 0 !important;
+  padding: 2px !important;
+  border: 1px solid transparent !important;
+  background: none !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker {
+  -moz-box-align: center !important;
+  padding: 2px 3px !important;
+  list-style-image: url("chrome://browser/skin/suite/arrow-dn.gif") !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker[disabled="true"] {
+  list-style-image: url("chrome://browser/skin/suite/arrow-dn-dis.gif") !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button):not([disabled="true"]):hover > .toolbarbutton-menubutton-button,
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button):not([disabled="true"]):hover > .toolbarbutton-menubutton-dropmarker {
+  border-color: ThreeDHighlight ThreeDShadow ThreeDShadow ThreeDHighlight !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-button:not([disabled="true"]):hover:active,
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button)[open="true"] > .toolbarbutton-menubutton-dropmarker,
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker:not([disabled="true"]):hover:active {
+  border-color: ThreeDShadow ThreeDHighlight ThreeDHighlight ThreeDShadow !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#back-button, #forward-button, #print-button) > .toolbarbutton-menubutton-dropmarker > .dropmarker-icon {
+  margin: 0 !important;
+}
+
+#navigator-toolbox #nav-bar :-moz-any(#reload-button, #stop-button) {
+  margin: 0 !important;
+  padding: 2px !important;
+}
+
+/* spacing measured against Netscape 7.02 */
+#navigator-toolbox #nav-bar #back-button {
+  margin-left: 2px !important;
+}
+
+#navigator-toolbox #nav-bar #stop-button {
+  margin-left: 3px !important;
+}
+
+/* ..... location area (no groove in Classic) ..... */
+
+#nav-bar #urlbar-container {
+  -moz-box-align: center;
+  margin: 0 0 0 8px !important;
+  padding: 0;
+  border: none;
+}
+
+#search-engines-button {
+  -moz-appearance: none !important;
+  margin: 0 8px 0 0;
+  padding: 3px !important;
+  min-width: 0 !important;
+  border: 1px solid transparent !important;
+  background: none !important;
+  list-style-image: url("chrome://browser/skin/suite/arrow-dn.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#search-engines-button:hover {
+  border-color: ThreeDHighlight ThreeDShadow ThreeDShadow ThreeDHighlight !important;
+}
+
+#search-engines-button[open="true"],
+#search-engines-button:hover:active {
+  border-color: ThreeDShadow ThreeDHighlight ThreeDHighlight ThreeDShadow !important;
+}
+
+#search-engines-button > .toolbarbutton-text,
+#search-engines-button > .toolbarbutton-menu-dropmarker {
+  display: none !important;
+}
+
+#search-engines-button > .toolbarbutton-icon {
+  margin: 0 !important;
+}
+
+#nav-bar #urlbar {
+  margin: 0 6px 0 0 !important;
+}
+
+#search-button {
+  -moz-appearance: none;
+  margin: 0 11px 0 0;
+  padding: 0 1px 0 2px;
+  min-width: 0;
+  min-height: 24px;
+  border: 1px solid;
+  border-color: ThreeDHighlight ThreeDShadow ThreeDShadow ThreeDHighlight;
+  background-color: -moz-Dialog;
+  color: ButtonText;
+  font: message-box;
+  font-weight: bold;
+  list-style-image: url("chrome://browser/skin/suite/search.gif");
+}
+
+#search-button:hover {
+  list-style-image: url("chrome://browser/skin/suite/search-hov.gif");
+}
+
+#search-button:hover:active {
+  border-color: ThreeDShadow ThreeDHighlight ThreeDHighlight ThreeDShadow;
+  list-style-image: url("chrome://browser/skin/suite/search-act.gif");
+}
+
+#search-button > .button-box {
+  margin: 0;
+  padding: 0 4px;
+  border: none;
+}
+
+#search-button .button-icon {
+  margin-inline-end: 2px;
+}
+
+/* Netscape 7 had no bookmark star; Ctrl+D and the Bookmarks menu remain */
+#star-button {
+  display: none;
+}
+
+/* ..... throbber ..... */
+
+#nav-bar #navigator-throbber {
+  -moz-box-pack: center;
+  -moz-box-align: center;
+  margin: 0 2px 0 4px !important;
+  padding: 0 !important;
+  list-style-image: url("chrome://branding/content/throbber/throbber36-still.png") !important;
+}
+
+#nav-bar #navigator-throbber[busy="true"] {
+  list-style-image: url("chrome://branding/content/throbber/throbber36.png") !important;
+}
+
+#nav-bar #navigator-throbber > image {
+  width: 36px;
+  height: 36px;
+  border: none !important;
+}
+
+/* ::::: personal toolbar ::::: */
+
+#mysidebar-button {
+  list-style-image: url("chrome://browser/skin/suite/mysidebar.png") !important;
+  -moz-image-region: auto !important;
+}
+
+#mysidebar-button > .toolbarbutton-text {
+  display: none !important;
+}
+
+/* flat even while the sidebar is open, as in Netscape 7 */
+#mysidebar-button[checked="true"] {
+  -moz-border-top-colors: transparent !important;
+  -moz-border-right-colors: transparent !important;
+  -moz-border-bottom-colors: transparent !important;
+  -moz-border-left-colors: transparent !important;
+  border-color: transparent !important;
+  background: none !important;
+}
+
+#PersonalToolbar #home-button {
+  list-style-image: url("chrome://browser/skin/suite/home.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#PersonalToolbar #home-button:hover {
+  list-style-image: url("chrome://browser/skin/suite/home-hover.gif") !important;
+}
+
+#PersonalToolbar #home-button:hover:active {
+  list-style-image: url("chrome://browser/skin/suite/home-active.gif") !important;
+}
+
+#PersonalToolbar #bookmarks-menu-button {
+  list-style-image: url("chrome://browser/skin/suite/bookmark-folder-button.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#PersonalToolbar #bookmarks-menu-button > .toolbarbutton-icon {
+  width: 22px !important;
+  height: 16px !important;
+}
+
+#PersonalToolbar :-moz-any(#home-button, #bookmarks-menu-button) {
+  -moz-box-orient: horizontal !important;
+}
+
+#PersonalToolbar :-moz-any(#home-button, #bookmarks-menu-button) .toolbarbutton-text {
+  display: -moz-box !important;
+  margin: 0 0 0 2px !important;
+}
+
+#PersonalToolbar #bookmarks-menu-button {
+  -moz-binding: url("chrome://global/content/bindings/toolbarbutton.xml#menu") !important;
+}
+
+#PersonalToolbar #bookmarks-menu-button > .toolbarbutton-menu-dropmarker {
+  display: none;
+}
+
+/* ::::: sidebar ::::: */
+
+#browser #sidebar-box {
+  border-left: 1px solid ThreeDShadow;
+  border-right: none !important;
+  background-color: AppWorkspace;
+}
+
+#browser #sidebar-box #sidebar-header {
+  -moz-box-align: center;
+  padding: 0 2px 3px 6px !important; /* text sits above centre */
+  border: 1px solid !important;
+  border-top: none !important;
+  border-color: ThreeDHighlight ThreeDShadow ThreeDDarkShadow ThreeDHighlight !important;
+  background: InactiveCaption !important;
+  color: InactiveCaptionText !important;
+}
+
+#sidebar-mysidebar-title {
+  margin: 0;
+  font-weight: bold;
+  color: inherit;
+}
+
+#sidebar-tabs-button {
+  -moz-appearance: none;
+  font-weight: normal;
+  margin: 0;
+  padding: 1px 2px;
+  border: 1px solid transparent;
+  background: none;
+  color: inherit;
+  list-style-image: none;
+}
+
+#sidebar-tabs-button > .toolbarbutton-menu-dropmarker {
+  padding: 0 2px;
+  list-style-image: url("chrome://browser/skin/suite/arrow-dn.gif");
+}
+
+#sidebar-header .close-icon,
+#sidebar-header toolbarbutton.tabs-closebutton {
+  list-style-image: url("chrome://browser/skin/suite/close-button.gif");
+  -moz-image-region: auto;
+}
+
+/* a panel's tab: twisty, name and grip texture on a raised bar */
+.sidebar-panel-header {
+  -moz-box-align: center;
+  cursor: pointer;
+  padding: 2px 1px 2px 0;
+  border: 2px solid;
+  -moz-border-top-colors: ThreeDHighlight ThreeDLightShadow;
+  -moz-border-right-colors: ThreeDShadow ThreeDLightShadow;
+  -moz-border-bottom-colors: ThreeDShadow ThreeDLightShadow;
+  -moz-border-left-colors: ThreeDHighlight ThreeDLightShadow;
+  background-color: -moz-Dialog;
+  color: -moz-DialogText;
+}
+
+.sidebar-panel-header:hover {
+  -moz-border-right-colors: ThreeDDarkShadow ThreeDShadow;
+  -moz-border-bottom-colors: ThreeDDarkShadow ThreeDShadow;
+}
+
+.sidebar-panel-header:hover:active {
+  -moz-border-top-colors: ThreeDShadow ThreeDLightShadow;
+  -moz-border-right-colors: ThreeDShadow ThreeDLightShadow;
+  -moz-border-bottom-colors: ThreeDShadow ThreeDLightShadow;
+  -moz-border-left-colors: ThreeDShadow ThreeDLightShadow;
+}
+
+.sidebar-panel-header[selected="true"] {
+  font-weight: bold;
+  cursor: default;
+}
+
+.sidebar-tab-twisty {
+  margin: 0 7px;
+  width: 7px;
+  height: 7px;
+  list-style-image: url("chrome://browser/skin/suite/sbtab-twisty.gif");
+}
+
+.sidebar-panel-header[selected="true"] > .sidebar-tab-twisty {
+  list-style-image: url("chrome://browser/skin/suite/sbtab-twisty-open.gif");
+}
+
+.sidebar-tab-left,
+.sidebar-tab-right-top-box,
+.sidebar-tab-right-btm {
+  display: none;
+}
+
+.sidebar-tab-text {
+  margin: 0 !important;
+}
+
+.sidebar-tab-texture {
+  margin: 2px 4px 2px 0;
+  width: 12px;
+  height: 12px;
+  background: url("chrome://browser/skin/suite/tbgrip-texture.gif") repeat-y;
+}
+
+#browser #sidebar-splitter {
+  -moz-appearance: none;
+  min-width: 5px;
+  max-width: 5px;
+  border: none !important;
+  border-left: 2px solid !important;
+  -moz-border-left-colors: -moz-Dialog ThreeDHighlight !important;
+  background-color: -moz-Dialog;
+}
+
+/* ::::: status bar ::::: */
+
+#addon-bar {
+  -moz-appearance: statusbar !important;
+  -moz-box-align: stretch !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background-color: -moz-Dialog !important;
+  background-image: none !important;
+}
+
+#addonbar-closebutton,
+#status4evar-window-gripper,
+#padlock-sb-panel {
+  display: none;
+}
+
+#addon-bar > toolbaritem,
+#addon-bar > toolbarbutton {
+  -moz-appearance: statusbarpanel !important;
+  -moz-box-align: center !important;
+  -moz-box-pack: center;
+  margin: 0 !important;
+  padding: 0 4px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+#addon-bar > toolbarbutton > .toolbarbutton-text {
+  display: none !important;
+}
+
+#addon-bar > toolbarbutton > .toolbarbutton-icon {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#status4evar-status-text {
+  margin: 0 !important;
+}
+
+#addon-bar > #status4evar-progress-widget {
+  width: 130px;
+}
+
+#addon-bar > #component-bar {
+  -moz-box-pack: start;
+  padding: 0 2px !important;
+}
+
+.component-button {
+  -moz-appearance: none !important;
+  margin: 0 3px !important;
+  padding: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: none !important;
+  background: none !important;
+}
+
+.component-button:hover:active {
+  padding: 2px 0 0 2px !important;
+}
+
+.component-button > .toolbarbutton-text {
+  display: none !important;
+}
+
+.component-button > .toolbarbutton-icon {
+  margin: 0 !important;
+}
+
+#mini-nav {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-navigator.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#mini-nav:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-navigator-hov.gif") !important;
+}
+
+#addon-bar > #offline-button,
+#addon-bar > #security-button {
+  padding: 0 1px !important;
+}
+
+#offline-button {
+  list-style-image: url("chrome://browser/skin/suite/online.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#offline-button[checked="true"] {
+  list-style-image: url("chrome://browser/skin/suite/offline.gif") !important;
+}
+
+#security-button {
+  list-style-image: url("chrome://browser/skin/suite/lock-insecure.gif") !important;
+  -moz-image-region: auto !important;
+}
+
+#security-button[level="high"],
+#security-button[level="low"] {
+  list-style-image: url("chrome://browser/skin/suite/lock-secure.gif") !important;
+}
+
+#security-button[level="broken"] {
+  list-style-image: url("chrome://browser/skin/suite/lock-broken.gif") !important;
+}
+
+/* ::::: odds and ends ::::: */
+
+/* the New Tab button lives at the start of the tab strip */
+.tabs-newtab-button {
+  visibility: collapse;
+}

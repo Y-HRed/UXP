@@ -39,7 +39,14 @@
 <!ENTITY onlineStatus.tooltip         "You are online. Click to work offline.">
 <!ENTITY offlineStatus.tooltip        "You are offline. Click to go online.">
 <!ENTITY applyTheme.label             "Apply Theme">
-<!ENTITY applyTheme.accesskey         "y">
+<!ENTITY applyTheme.accesskey         "T">
 <!ENTITY getNewThemes.label           "Get New Themes">
+<!ENTITY getNewThemes.accesskey       "G">
+<!ENTITY themePreferences.label       "Theme Preferences…">
+<!ENTITY themePreferences.accesskey   "T">
+<!ENTITY applyThemeRestart.title      "Apply Theme">
+<!ENTITY applyThemeRestart.text       "The new theme will be applied when you restart Darkside.">
+<!ENTITY applyThemeRestart.now        "Restart Now">
+<!ENTITY applyThemeRestart.later      "Later">
 <!ENTITY securityButton.label "Security">
 <!ENTITY securityButton.tooltip "Show the security information for this page">
