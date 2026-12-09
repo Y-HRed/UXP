@@ -313,12 +313,64 @@ PR_Now(void)
 
 #else
 
+/*
+ * Windows 9x: GetSystemTime and SystemTimeToFileTime are slow there, and
+ * PR_Now is called on every JS request begin/end (XPConnect's watchdog),
+ * for every cookie and DOM event. Read the system clock at most once a
+ * second and add the tick count in between; the system clock itself only
+ * advances every 55 ms on 9x, so nothing is lost. Two slots let readers on
+ * other threads never see a half-written base; one writer at a time.
+ */
+typedef struct {
+    DWORD tick;
+    PRTime prt;
+} _PRW9xNowBase;
+
+static _PRW9xNowBase _pr_w9x_now_base[2];
+static volatile LONG _pr_w9x_now_slot = -1;   /* -1: no base yet */
+static volatile LONG _pr_w9x_now_writer = 0;
+
+static PRTime
+_PR_W9xNow(void)
+{
+    DWORD tick = GetTickCount();
+    LONG slot = _pr_w9x_now_slot;
+    FILETIME ft;
+    PRTime prt;
+
+    if (slot >= 0) {
+        const _PRW9xNowBase *b = &_pr_w9x_now_base[slot];
+        DWORD delta = tick - b->tick;
+        if (delta < 1000) {
+            return b->prt + (PRTime)delta * 1000;
+        }
+    }
+    GetSystemTimeAsFileTime(&ft);
+    _PR_FileTimeToPRTime(&ft, &prt);
+    if (InterlockedExchange((LONG *)&_pr_w9x_now_writer, 1) == 0) {
+        LONG next = (slot == 0) ? 1 : 0;
+        _pr_w9x_now_base[next].tick = tick;
+        _pr_w9x_now_base[next].prt = prt;
+        InterlockedExchange((LONG *)&_pr_w9x_now_slot, next);
+        InterlockedExchange((LONG *)&_pr_w9x_now_writer, 0);
+    }
+    return prt;
+}
+
 PR_IMPLEMENT(PRTime)
 PR_Now(void)
 {
     PRTime prt;
     FILETIME ft;
     SYSTEMTIME st;
+    static int win9x = -1;
+
+    if (win9x < 0) {
+        win9x = (GetVersion() & 0x80000000) ? 1 : 0;
+    }
+    if (win9x) {
+        return _PR_W9xNow();
+    }
 
     GetSystemTime(&st);
     SystemTimeToFileTime(&st, &ft);

@@ -39,3 +39,15 @@ pref("general.useragent.app_version", "@MOZ_APP_VERSION@");
 // New profiles start with the bundled Modern theme (modern@darkside).
 // Safe mode and "Restore default" still use the built-in Strata theme.
 pref("extensions.initialSkin", "darkside-modern");
+
+// Performance on Windows 9x-era machines:
+// - videos start only when you press play (news and video sites autoplay
+//   clips that take most of the CPU of a Pentium II/III while a page loads)
+pref("media.autoplay.enabled", false);
+// - animations and requestAnimationFrame at 30 frames a second instead of
+//   60; halves the work for pages that animate constantly (loading
+//   placeholders, carousels)
+pref("layout.frame_rate", 30);
+
+// Netscape keeps "Document: Done" in the status bar until the next load
+pref("status4evar.status.timeout", 0);

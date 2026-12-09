@@ -295,3 +295,9 @@ kernel32   CreateIoCompletionPort      F
 kernel32   GetQueuedCompletionStatus   F
 kernel32   PostQueuedCompletionStatus  F
 msvcrt     _beginthreadex              F
+# small-block allocator in mozglue (mozglue/build/W9xAlloc.c)
+msvcrt     malloc                      F
+msvcrt     free                        F
+msvcrt     realloc                     F
+msvcrt     calloc                      F
+msvcrt     _msize                      F

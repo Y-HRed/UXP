@@ -160,26 +160,38 @@ PRMJ_Now()
         return int64_t(FileTimeToUnixMicroseconds(ft));
     }
 
-    // Windows 9x: the system clock ticks every 55 ms and every
-    // GetSystemTimeAsFileTime call is a trip into the VMM, so the skew check
-    // below (tuned for NT's 15.6 ms tick) fails all the time and each call
-    // spins in NowCalibrate for up to a tick. Use the performance counter
-    // and compare against the system clock at most twice a second.
+    // Windows 9x: the system clock ticks every 55 ms and reading it
+    // (GetSystemTimeAsFileTime) is a trip into the VMM that costs hundreds of
+    // thousands of cycles; QueryPerformanceCounter costs tens of thousands.
+    // The skew check below (tuned for NT's 15.6 ms tick) would also fail all
+    // the time and spin in NowCalibrate. Read the system clock at most once
+    // a second and add GetTickCount (a memory read) in between; two slots
+    // keep readers on other threads from seeing a half-written base.
     static const bool sWin9x = (GetVersion() & 0x80000000) != 0;
-    static DWORD sLastSkewCheck = 0;
-    if (sWin9x && calibration.calibrated) {
+    if (sWin9x) {
+        struct Base { DWORD tick; int64_t now; };
+        static Base sBase[2];
+        static volatile LONG sSlot = -1;
+        static volatile LONG sWriter = 0;
         DWORD tick = GetTickCount();
-        if (tick - sLastSkewCheck < 500) {
-            LARGE_INTEGER now;
-            QueryPerformanceCounter(&now);
-            MUTEX_LOCK(&calibration.data_lock);
-            double t = calibration.offset +
-                PRMJ_USEC_PER_SEC * (double(now.QuadPart) - calibration.timer_offset) /
-                calibration.freq;
-            MUTEX_UNLOCK(&calibration.data_lock);
-            return int64_t(t);
+        LONG slot = sSlot;
+        if (slot >= 0) {
+            const Base& b = sBase[slot];
+            DWORD delta = tick - b.tick;
+            if (delta < 1000)
+                return b.now + int64_t(delta) * 1000;
         }
-        sLastSkewCheck = tick;
+        FILETIME ft;
+        GetSystemTimeAsFileTime(&ft);
+        int64_t now = int64_t(FileTimeToUnixMicroseconds(ft));
+        if (InterlockedExchange(&sWriter, 1) == 0) {
+            LONG next = (slot == 0) ? 1 : 0;
+            sBase[next].tick = tick;
+            sBase[next].now = now;
+            InterlockedExchange(&sSlot, next);
+            InterlockedExchange(&sWriter, 0);
+        }
+        return now;
     }
 
     bool calibrated = false;

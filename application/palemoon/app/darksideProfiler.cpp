@@ -54,6 +54,9 @@ Put(const void* aData, DWORD aLen)
   if (sLen + aLen > kBufSize) {
     DWORD w;
     WriteFile(sFile, sBuf, sLen, &w, nullptr);
+    // commit, so the file's size on disk is current even if the process
+    // never exits cleanly (FAT only records it on close or commit)
+    FlushFileBuffers(sFile);
     sLen = 0;
   }
   memcpy(sBuf + sLen, aData, aLen);
@@ -67,6 +70,14 @@ Flush()
     DWORD w;
     WriteFile(sFile, sBuf, sLen, &w, nullptr);
     sLen = 0;
+  }
+  // commit every few seconds so the file's size on disk stays current when
+  // the browser is killed or the machine is switched off
+  static DWORD sLastCommit;
+  DWORD now = GetTickCount();
+  if (now - sLastCommit > 5000) {
+    FlushFileBuffers(sFile);
+    sLastCommit = now;
   }
 }
 

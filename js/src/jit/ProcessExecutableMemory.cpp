@@ -232,9 +232,22 @@ DeallocateProcessExecutableMemory(void* addr, size_t bytes)
     VirtualFree(addr, 0, MEM_RELEASE);
 }
 
+// Windows 9x has no no-execute bit, so flipping JIT code between writable
+// and executable (W^X) protects nothing there, and every VirtualProtect is a
+// costly trip into the VMM: JIT code is patched constantly while a page
+// runs. Keep JIT pages read-write-execute on 9x and skip the flips.
+static bool
+IsWin9xJit()
+{
+    static const bool sWin9x = (GetVersion() & 0x80000000) != 0;
+    return sWin9x;
+}
+
 static DWORD
 ProtectionSettingToFlags(ProtectionSetting protection)
 {
+    if (IsWin9xJit() && protection != ProtectionSetting::Protected)
+        return PAGE_EXECUTE_READWRITE;
     switch (protection) {
       case ProtectionSetting::Protected:  return PAGE_NOACCESS;
       case ProtectionSetting::Writable:   return PAGE_READWRITE;
@@ -669,6 +682,8 @@ js::jit::ReprotectRegion(void* start, size_t size, ProtectionSetting protection)
     execMemory.assertValidAddress(pageStart, size);
 
 #ifdef XP_WIN
+    if (IsWin9xJit() && protection != ProtectionSetting::Protected)
+        return true; // already read-write-execute, see IsWin9xJit
     DWORD oldProtect;
     DWORD flags = ProtectionSettingToFlags(protection);
     if (!VirtualProtect(pageStart, size, flags, &oldProtect))

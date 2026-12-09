@@ -827,6 +827,103 @@ FixupSymbolEncodedFont(uint8_t* aFontData, uint32_t aLength)
     return false;
 }
 
+// Windows 9x has no AddFontMemResourceEx, so web fonts are added with
+// AddFontResource and are visible to the whole system font mapper. Its
+// mapper weighs a weight or style mismatch above a face name mismatch: a
+// request for the uniquely named web font at weight 200 (see
+// gfxGDIFont::FillLogFont) came back as whichever other web font was
+// lightest, and the glyph indices shaped for one font were drawn with
+// another (CNN's text came out as shifted letters). Mark every web font
+// as a plain Regular (weight 400, upright) in its own OS/2 and head tables,
+// so that the only thing telling them apart is the unique name. The CSS
+// descriptors, not these fields, decide which face a page gets.
+static inline uint32_t
+W9xReadBE32(const uint8_t* p)
+{
+    return (uint32_t(p[0]) << 24) | (uint32_t(p[1]) << 16) |
+           (uint32_t(p[2]) << 8) | uint32_t(p[3]);
+}
+
+static inline void
+W9xWriteBE32(uint8_t* p, uint32_t v)
+{
+    p[0] = uint8_t(v >> 24); p[1] = uint8_t(v >> 16);
+    p[2] = uint8_t(v >> 8);  p[3] = uint8_t(v);
+}
+
+static uint8_t*
+W9xFindTable(uint8_t* aData, uint32_t aLen, uint32_t aTag,
+             uint32_t* aTableLen, uint8_t** aDirEntry)
+{
+    if (aLen < 12) {
+        return nullptr;
+    }
+    uint32_t numTables = (uint32_t(aData[4]) << 8) | aData[5];
+    if (12 + numTables * 16 > aLen) {
+        return nullptr;
+    }
+    for (uint32_t i = 0; i < numTables; i++) {
+        uint8_t* e = aData + 12 + i * 16;
+        if (W9xReadBE32(e) != aTag) {
+            continue;
+        }
+        uint32_t off = W9xReadBE32(e + 8);
+        uint32_t len = W9xReadBE32(e + 12);
+        if (off > aLen || len > aLen - off) {
+            return nullptr;
+        }
+        *aTableLen = len;
+        *aDirEntry = e;
+        return aData + off;
+    }
+    return nullptr;
+}
+
+static void
+W9xFixTableChecksum(uint8_t* aData, uint32_t aLen, uint8_t* aTable,
+                    uint32_t aTableLen, uint8_t* aDirEntry, bool aIsHead)
+{
+    uint32_t sum = 0;
+    uint32_t padded = (aTableLen + 3) & ~3u;
+    uint32_t avail = uint32_t(aData + aLen - aTable);
+    for (uint32_t i = 0; i < padded; i += 4) {
+        uint8_t b[4] = {0, 0, 0, 0};
+        for (uint32_t k = 0; k < 4; k++) {
+            if (i + k < aTableLen && i + k < avail) {
+                b[k] = aTable[i + k];
+            }
+        }
+        if (aIsHead && i == 8) {
+            continue; // checkSumAdjustment counts as zero
+        }
+        sum += W9xReadBE32(b);
+    }
+    W9xWriteBE32(aDirEntry + 4, sum);
+}
+
+static void
+W9xNormalizeUserFontStyle(uint8_t* aData, uint32_t aLen)
+{
+    uint32_t len;
+    uint8_t* dir;
+    uint8_t* os2 = W9xFindTable(aData, aLen, TRUETYPE_TAG('O','S','/','2'),
+                                &len, &dir);
+    if (os2 && len >= 64) {
+        os2[4] = 0x01; os2[5] = 0x90;                 // usWeightClass = 400
+        uint16_t sel = (uint16_t(os2[62]) << 8) | os2[63];
+        sel &= ~((1 << 0) | (1 << 5) | (1 << 9));     // italic, bold, oblique
+        sel |= (1 << 6);                              // regular
+        os2[62] = uint8_t(sel >> 8); os2[63] = uint8_t(sel);
+        W9xFixTableChecksum(aData, aLen, os2, len, dir, false);
+    }
+    uint8_t* head = W9xFindTable(aData, aLen, TRUETYPE_TAG('h','e','a','d'),
+                                 &len, &dir);
+    if (head && len >= 46) {
+        head[45] &= ~0x03;                            // macStyle bold, italic
+        W9xFixTableChecksum(aData, aLen, head, len, dir, true);
+    }
+}
+
 gfxFontEntry*
 gfxGDIFontList::MakePlatformFont(const nsAString& aFontName,
                                  uint16_t aWeight,
@@ -857,6 +954,11 @@ gfxGDIFontList::MakePlatformFont(const nsAString& aFontName,
         return nullptr;
 
     FallibleTArray<uint8_t> newFontData;
+
+    if (::GetVersion() & 0x80000000) {
+        // we own aFontData (freed by autoDelete above)
+        W9xNormalizeUserFontStyle(const_cast<uint8_t*>(aFontData), aLength);
+    }
 
     rv = gfxFontUtils::RenameFont(uniqueName, aFontData, aLength, &newFontData);
 
@@ -904,6 +1006,10 @@ gfxGDIFontList::MakePlatformFont(const nsAString& aFontName,
         return fe;
 
     fe->mIsDataUserFont = true;
+
+    if (::GetVersion() & 0x80000000) {
+        fe->UseW9xUserFontLogFont();
+    }
 
     // Uniscribe doesn't place CFF fonts loaded privately
     // via AddFontMemResourceEx on XP/Vista

@@ -262,6 +262,15 @@ public:
     gfxSparseBitSet mCharset;
     gfxSparseBitSet mUnicodeRanges;
 
+    // Windows 9x: web fonts are loaded as plain Regular faces (see
+    // W9xNormalizeUserFontStyle), so every HFONT made from this entry, also
+    // the ones used to read its cmap and layout tables, must ask for weight
+    // 400 upright, or the system font mapper may return another web font.
+    void UseW9xUserFontLogFont() {
+        mLogFont.lfWeight = 400;
+        mLogFont.lfItalic = 0;
+    }
+
 protected:
     friend class gfxWindowsFont;
 

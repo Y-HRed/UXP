@@ -477,6 +477,13 @@ gfxGDIFont::FillLogFont(LOGFONTW& aLogFont, gfxFloat aSize,
             // avoid GDI synthetic bold which occurs when weight
             // specified is >= font data weight + 200
             weight = mNeedsBold ? 700 : 200;
+            // Windows 9x: web fonts are marked Regular (400) when they are
+            // loaded (W9xNormalizeUserFontStyle in gfxGDIFontList.cpp) and
+            // the system font mapper must see an exact weight match, or it
+            // may hand back a different web font of the "right" weight.
+            if (::GetVersion() & 0x80000000) {
+                weight = mNeedsBold ? 700 : 400;
+            }
         }
     } else {
         weight = mNeedsBold ? 700 : fe->Weight();

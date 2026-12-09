@@ -40,6 +40,19 @@ _PR_MD_GET_INTERVAL()
 #ifdef WINCE
     return (*intervalFunc)();
 #else
+    /*
+     * Windows 9x: timeGetTime is a call into the multimedia timer VxD and
+     * costs about as much as a page fault; GetTickCount reads a counter the
+     * VMM keeps in memory and is over a hundred times cheaper. Gecko asks
+     * for the interval time on every event it processes.
+     */
+    static int win9x = -1;
+    if (win9x < 0) {
+        win9x = (GetVersion() & 0x80000000) ? 1 : 0;
+    }
+    if (win9x) {
+        return GetTickCount();
+    }
     return timeGetTime();
 #endif
 }

@@ -38,7 +38,7 @@ if not CONFIG['JS_STANDALONE']:
 
     if CONFIG['OS_TARGET'] == 'WINNT':
         LOCAL_INCLUDES += ['/memory/build']
-        SOURCES += ['WindowsDllBlocklist.cpp']
+        SOURCES += ['W9xAlloc.c', 'WindowsDllBlocklist.cpp']
         DISABLE_STL_WRAPPING = True
         OS_LIBS += ['version']
 
