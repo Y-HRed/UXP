@@ -6,14 +6,15 @@
    == Styles shared throughout the Editor application.
    ========================================================================== */
 
-@import url("chrome://global/skin/");
+@import url("chrome://communicator/skin/");
+
 @namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
 
-#content-frame {
-  min-width: 10px;
+#content-frame { 
+  min-width: 10px; 
   min-height: 10px;
   height: 400px;
-}
+} 
 
 .source-editor,
 .source-editor:focus {
@@ -22,7 +23,7 @@
   margin-inline-start: 0px;
   margin-inline-end: 5px;
   border: 0px;
-  /* Scroll bars are in content,
+  /* Scroll bars are in content, 
      so we can't use right and bottom padding! */
   padding-top: 5px;
   padding-bottom: 0px;
@@ -47,3 +48,38 @@
   border-left: 1px solid ThreeDDarkShadow;
   border-right: 1px solid ThreeDLightShadow;
 }
+
+/* ::::: struct toolbar ::::: */
+
+#structToolbar {
+  min-width: 1px;
+  overflow: -moz-hidden-unscrollable;
+}
+
+#structSpacer {
+  margin: 2px 0px;
+}
+
+.struct-button {
+  padding: 2px;
+}
+
+.struct-button[checked="true"] {
+  font-weight: bold;
+}
+
+.struct-textbox {
+  -moz-appearance: none !important;
+  padding: 0px !important;
+  margin: 0px !important;
+  border: none !important;
+}
+
+/* ::::: lightweight themes ::::: */
+
+#EditModeToolbar:-moz-lwtheme {
+  text-shadow: none;
+  color: -moz-dialogtext;
+  background-color: -moz-dialog;
+}
+

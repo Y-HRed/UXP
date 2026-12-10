@@ -353,6 +353,14 @@ function PageDataToAccountData(pageData, accountData)
     if (pageData.server.port &&
         pageData.server.port.value)
     {
+      // The page only asks for a port. The servers default to SSL/TLS, so
+      // the standard plain ports (POP3 110, IMAP 143) would never connect;
+      // use STARTTLS when the server offers it on those.
+      let port = parseInt(pageData.server.port.value, 10);
+      if (port == 110 || port == 143)
+        server.socketType = Components.interfaces.nsMsgSocketType.trySTARTTLS;
+      else if (port == 995 || port == 993)
+        server.socketType = Components.interfaces.nsMsgSocketType.SSL;
       if (server.type == 'imap')
       {
         imap.port = pageData.server.port.value;

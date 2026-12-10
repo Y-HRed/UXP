@@ -75,6 +75,10 @@ pref("extensions.autoDisableScopes", 15);
 
 // Dictionary download preference
 pref("browser.dictionaries.download.url", "https://@AM_DOMAIN@/dictionaries/");
+#ifdef MOZ_MAILNEWS
+// Composer's "Download more dictionaries" link
+pref("spellchecker.dictionaries.download.url", "https://@AM_DOMAIN@/dictionaries/");
+#endif
 
 // Get More Tools link URL
 pref("browser.getdevtools.url","https://@AM_DOMAIN@/?component=integration&type=external&request=devtools");
@@ -647,11 +651,19 @@ pref("browser.xul.error_pages.expert_bad_cert", false);
 // Work Offline is best manually managed by the user.
 pref("network.manage-offline-status", false);
 
+#ifdef MOZ_MAILNEWS
+// Darkside with Mail & Newsgroups handles mail and news links itself.
+pref("network.protocol-handler.external.mailto", false);
+pref("network.protocol-handler.external.news", false);
+pref("network.protocol-handler.external.snews", false);
+pref("network.protocol-handler.external.nntp", false);
+#else
 // We want to make sure known external protocol URLs are handled externally.
 pref("network.protocol-handler.external.mailto", true); // for mail
 pref("network.protocol-handler.external.news", true);   // for news
 pref("network.protocol-handler.external.snews", true);  // for secure news
 pref("network.protocol-handler.external.nntp", true);   // also news
+#endif
 #ifdef XP_WIN
 pref("network.protocol-handler.external.ms-windows-store", true);
 #endif
@@ -670,10 +682,12 @@ pref("network.protocol-handler.warn-external.ms-windows-store", false);
 // It will also try to open link clicks inside the browser before
 // failing over to the system handlers.
 pref("network.protocol-handler.expose-all", true);
+#ifndef MOZ_MAILNEWS
 pref("network.protocol-handler.expose.mailto", false);
 pref("network.protocol-handler.expose.news", false);
 pref("network.protocol-handler.expose.snews", false);
 pref("network.protocol-handler.expose.nntp", false);
+#endif
 
 pref("accessibility.typeaheadfind", false);
 pref("accessibility.typeaheadfind.timeout", 5000);

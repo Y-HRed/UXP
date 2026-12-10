@@ -60,19 +60,6 @@
           <menuitem id="addonsmgr" label="&addOnsManagerCmd.label;"
                     accesskey="&addOnsManagerCmd.accesskey;"
                     key="key_addOnsManager" oncommand="toEM();"/>
-          <!-- only one of sync-setup or sync-syncnowitem will be showing at once -->
-          <menuitem id="sync-setup"
-                    label="&syncSetup.label;"
-                    accesskey="&syncSetup.accesskey;"
-                    observes="sync-setup-state"
-                    oncommand="gSyncUI.openSetup();"
-                    hidden="true"/>
-          <menuitem id="sync-syncnowitem"
-                    label="&syncSyncNowItem.label;"
-                    accesskey="&syncSyncNowItem.accesskey;"
-                    observes="sync-syncnow-state"
-                    oncommand="gSyncUI.doSync(event);"
-                    hidden="true"/>
           <menuseparator id="devToolsSeparator"/>
               <menu id="webDeveloperMenu"
                     label="&webDeveloperMenu.label;"

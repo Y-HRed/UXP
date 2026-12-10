@@ -1836,3 +1836,9 @@ function CopyImage()
           .QueryInterface(Components.interfaces.nsICommandController)
           .doCommandWithParams("cmd_copyImage", param);
 }
+
+// Darkside: console-to-file debugging aid (darkside.debug.consoleLog).
+try {
+  Components.utils.import("resource:///modules/DarksideConsoleLog.jsm", {})
+            .DarksideConsoleLog.init();
+} catch (e) {}

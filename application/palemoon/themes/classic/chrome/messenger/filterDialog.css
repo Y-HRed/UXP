@@ -12,16 +12,12 @@
 
 /* ::::: columns :::::: */
 
-listcell[enabled="false"] {
-  list-style-image: url("chrome://messenger/skin/icons/notchecked.gif");
+treechildren::-moz-tree-image(activeColumn) {
+  list-style-image: url("chrome://messenger/skin/icons/dot.png");
 }
 
-listcell[enabled="true"] {
-  list-style-image: url("chrome://messenger/skin/icons/check.gif");
-}
-
-#FilterEditor {
-  padding: 0px;
+treechildren::-moz-tree-image(activeColumn, Enabled-true) {
+ list-style-image: url("chrome://messenger/skin/icons/check.png");
 }
 
 .small-button {
@@ -42,6 +38,14 @@ textbox {
   margin: 1px 4px;
 }
 
+#FilterEditor {
+  padding: 0px;
+}
+
+#filterListDialog {
+  padding: 0px;
+}
+
 .filler {
   padding-inline-end: 22px;
 }
@@ -56,12 +60,4 @@ textbox {
 
 .ruleaction-type {
   min-width: 15em;
-}
-
-#countBox[filterActive="matches"] {
-  color: #4e9a06;
-}
-
-#countBox[filterActive="nomatches"] {
-  color: #cc0000;
 }

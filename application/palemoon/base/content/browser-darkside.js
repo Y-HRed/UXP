@@ -469,6 +469,35 @@ var DarksideComponents = {
     }, false);
   },
 
+  // Composer (Ctrl+4), File > New > Composer Page and File > Edit Page
+  _newComposer: function(aURL) {
+    window.openDialog("chrome://editor/content", "_blank",
+                      "chrome,all,dialog=no", aURL || "about:blank");
+  },
+
+  openComposer: function() {
+    this._cycleOrOpen("composer:html", () => this._newComposer(), false);
+  },
+
+  newMessage: function() {
+    let msgComposeService = Cc["@mozilla.org/messengercompose;1"]
+                              .getService(Ci.nsIMsgComposeService);
+    msgComposeService.OpenComposeWindow(null, null, null,
+                                        Ci.nsIMsgCompType.New,
+                                        Ci.nsIMsgCompFormat.Default,
+                                        null, null);
+  },
+
+  newComposerPage: function() {
+    this._newComposer();
+  },
+
+  editPage: function() {
+    let uri = gBrowser.currentURI;
+    let url = uri && !uri.schemeIs("about") ? uri.spec : "about:blank";
+    this._newComposer(url.replace(/^view-source:/, "").replace(/#.*/, ""));
+  },
+
   openAddressBook: function() {
     this._cycleOrOpen("mail:addressbook", function() {
       Services.ww.openWindow(null,
@@ -507,47 +536,9 @@ var DarksideComponents = {
   }
 };
 
-/**
- * Debugging aid for Windows 9x, where there is no debugger to watch
- * OutputDebugString: with darkside.debug.consoleLog set to a file path, every
- * console message is appended to that file. The file is opened and closed
- * for each message so it survives a crash. Registered once per session.
- */
-function DarksideConsoleLog() {
-  let path = Services.prefs.getCharPref("darkside.debug.consoleLog", "");
-  if (Services._darksideConsoleLog || !path) {
-    return;
-  }
-  Services._darksideConsoleLog = true;
-  let {FileUtils} = Cu.import("resource://gre/modules/FileUtils.jsm", {});
-  let file = new FileUtils.File(path);
-  let write = function(aText) {
-    let stream = FileUtils.openFileOutputStream(file,
-      FileUtils.MODE_WRONLY | FileUtils.MODE_CREATE | FileUtils.MODE_APPEND);
-    let data = unescape(encodeURIComponent(aText + "\r\n"));
-    stream.write(data, data.length);
-    stream.close();
-  };
-  Services.console.registerListener({
-    observe: function(aMessage) {
-      let text;
-      if (aMessage instanceof Ci.nsIScriptError) {
-        text = aMessage.errorMessage + " @ " + aMessage.sourceName + ":" +
-               aMessage.lineNumber;
-      } else {
-        text = aMessage.message;
-      }
-      try {
-        write(text);
-      } catch (e) {}
-    }
-  });
-  write("--- console log started");
-}
-
 function DarksideDelayedStartup() {
   try {
-    DarksideConsoleLog();
+    Cu.import("resource:///modules/DarksideConsoleLog.jsm", {}).DarksideConsoleLog.init();
   } catch (e) {
     Cu.reportError(e);
   }

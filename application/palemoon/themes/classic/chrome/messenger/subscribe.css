@@ -10,17 +10,17 @@
 
 @namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
 
-/* ::::: Subscription Icons  :::::: */
+/* ::::: subscribed icons  :::::: */
 
 treechildren::-moz-tree-image(subscribedColumn),
 treechildren::-moz-tree-image(subscribedColumn2) {
   margin-inline-end: 2px;
-  list-style-image: url("chrome://messenger/skin/icons/notchecked.gif");
+  list-style-image: url("chrome://messenger/skin/icons/dot.png");
 }
 
 treechildren::-moz-tree-image(subscribedColumn, Subscribed-true),
 treechildren::-moz-tree-image(subscribedColumn2, subscribed) {
-  list-style-image: url("chrome://messenger/skin/icons/check.gif");
+  list-style-image: url("chrome://messenger/skin/icons/check.png");
 }
 
 treechildren::-moz-tree-image(subscribedColumn, Subscribable-false) {
@@ -32,35 +32,39 @@ treechildren::-moz-tree-cell-text(nameColumn, Subscribable-false) {
   font-style: italic;
 }
 
-/* ::::: Folders :::::: */
+/* ::::: folder icons :::::: */
 
 treechildren::-moz-tree-image(nameColumn) {
   margin-inline-end: 2px;
-  list-style-image: url("chrome://messenger/skin/icons/folder.png");
-  -moz-image-region: rect(0 16px 16px 0);
+  list-style-image: url("chrome://messenger/skin/icons/folder-closed.png");
 }
 
 treechildren::-moz-tree-image(nameColumn, ServerType-nntp),
 treechildren::-moz-tree-image(nameColumn2, nntp) {
   margin-inline-end: 2px;
-  -moz-image-region: rect(0 160px 16px 144px);
+  list-style-image: url("chrome://messenger/skin/icons/folder-newsgroup.png");
 }
 
-/* ::::: Servers :::::: */
+/* ::::: server icons :::::: */
 
 .subscribeMenuItem {
-  list-style-image: url("chrome://messenger/skin/icons/server.png");
-  -moz-image-region: rect(0 16px 16px 0);
+  list-style-image: url("chrome://messenger/skin/icons/server-mail.png");
 }
 
 .subscribeMenuItem[ServerType="imap"][IsSecure="true"] {
-  -moz-image-region: rect(0 32px 16px 16px);
+  list-style-image: url("chrome://messenger/skin/icons/server-remote-lock.png");
 }
 
 .subscribeMenuItem[ServerType="nntp"] {
-  -moz-image-region: rect(0 64px 16px 48px);
+  list-style-image: url("chrome://messenger/skin/icons/server-news.png");
 }
 
 .subscribeMenuItem[ServerType="nntp"][IsSecure="true"] {
-  -moz-image-region: rect(0 80px 16px 64px);
+  list-style-image: url("chrome://messenger/skin/icons/server-news-lock.png");
+}
+
+/* ::::: statusbar adjustments :::::: */
+
+#statusContainerBox {
+  margin: 0px 4px;
 }

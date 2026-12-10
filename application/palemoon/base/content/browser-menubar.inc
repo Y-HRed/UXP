@@ -33,6 +33,17 @@
                               accesskey="&newPrivateWindow.accesskey;"
                               command="Tools:PrivateBrowsing"
                               key="key_privatebrowsing"/>
+#ifdef MOZ_MAILNEWS
+                    <menuitem id="menu_newMessage"
+                              label="&newMessage.label;"
+                              accesskey="&newMessage.accesskey;"
+                              key="key_newMessage"
+                              oncommand="DarksideComponents.newMessage();"/>
+                    <menuitem id="menu_newComposer"
+                              label="&newComposerPage.label;"
+                              accesskey="&newComposerPage.accesskey;"
+                              oncommand="DarksideComponents.newComposerPage();"/>
+#endif
                   </menupopup>
                 </menu>
                 <menuitem id="menu_openLocation"
@@ -45,6 +56,13 @@
                           command="Browser:OpenFile"
                           key="openFileKb"
                           accesskey="&openFileCmd.accesskey;"/>
+#ifdef MOZ_MAILNEWS
+                <menuitem id="menu_editPage"
+                          label="&editPageCmd.label;"
+                          accesskey="&editPageCmd.accesskey;"
+                          key="key_editPage"
+                          oncommand="DarksideComponents.editPage();"/>
+#endif
                 <menuitem id="menu_close"
                           class="show-only-for-keyboard"
                           label="&closeCmd.label;"
@@ -542,6 +560,11 @@
                           accesskey="&mailCmd.accesskey;"
                           key="key_mail"
                           oncommand="DarksideComponents.openMail();"/>
+                <menuitem id="menu_windowComposer"
+                          label="&composerCmd.label;"
+                          accesskey="&composerCmd.accesskey;"
+                          key="key_composer"
+                          oncommand="DarksideComponents.openComposer();"/>
                 <menuitem id="menu_windowAddressBook"
                           label="&addressBookCmd.label;"
                           accesskey="&addressBookCmd.accesskey;"

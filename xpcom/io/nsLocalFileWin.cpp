@@ -2810,6 +2810,34 @@ nsLocalFile::GetDiskSpaceAvailable(int64_t* aDiskSpaceAvailable)
     *aDiskSpaceAvailable = liFreeBytesAvailableToCaller.QuadPart;
     return NS_OK;
   }
+  // Windows 9x only accepts a directory with a trailing backslash or a
+  // drive root here; without this the mail engine sees 0 bytes free and
+  // refuses to download messages.
+  nsAutoString dir(mResolvedPath);
+  if (!dir.IsEmpty() && dir.Last() != L'\\') {
+    dir.Append(L'\\');
+    if (::GetDiskFreeSpaceExW(dir.get(), &liFreeBytesAvailableToCaller,
+                              &liTotalNumberOfBytes, nullptr)) {
+      *aDiskSpaceAvailable = liFreeBytesAvailableToCaller.QuadPart;
+      return NS_OK;
+    }
+  }
+  if (mResolvedPath.Length() >= 2 && mResolvedPath[1] == L':') {
+    nsAutoString root(Substring(mResolvedPath, 0, 2));
+    root.Append(L'\\');
+    if (::GetDiskFreeSpaceExW(root.get(), &liFreeBytesAvailableToCaller,
+                              &liTotalNumberOfBytes, nullptr)) {
+      *aDiskSpaceAvailable = liFreeBytesAvailableToCaller.QuadPart;
+      return NS_OK;
+    }
+    DWORD sectorsPerCluster, bytesPerSector, freeClusters, totalClusters;
+    if (::GetDiskFreeSpaceW(root.get(), &sectorsPerCluster, &bytesPerSector,
+                            &freeClusters, &totalClusters)) {
+      *aDiskSpaceAvailable = int64_t(freeClusters) * sectorsPerCluster *
+                             bytesPerSector;
+      return NS_OK;
+    }
+  }
   *aDiskSpaceAvailable = 0;
   return NS_OK;
 }

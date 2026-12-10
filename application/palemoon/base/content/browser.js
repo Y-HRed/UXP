@@ -4559,7 +4559,11 @@ var AudioIndicator = {
 
   syncUI: function() {
     document.getElementById("context_toggleMuteTab").setAttribute("hidden", this.enabled);
-    document.getElementById("key_toggleMute").setAttribute("disabled", this.enabled);
+    // Not present in suite builds, where Ctrl+M is New Message
+    let muteKey = document.getElementById("key_toggleMute");
+    if (muteKey) {
+      muteKey.setAttribute("disabled", this.enabled);
+    }
   },
 
   get enabled () {

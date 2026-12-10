@@ -27,6 +27,9 @@ FINAL_TARGET_FILES.defaults.profile += ['profile/prefs.js']
 
 DEFINES['APP_VERSION'] = CONFIG['MOZ_APP_VERSION']
 
+if CONFIG['MOZ_MAILNEWS']:
+    DEFINES['MOZ_MAILNEWS'] = 1
+
 LOCAL_INCLUDES += ['!/build']
 
 LOCAL_INCLUDES += [

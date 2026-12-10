@@ -42,6 +42,7 @@ browser.jar:
    content/communicator/tasksOverlay.xul
    content/communicator/utilityOverlay.js
    content/communicator/contextHelp.js
+   content/communicator/sidebar/sidebarOverlay.xul                  (sidebarOverlayStub.xul)
    content/communicator/utilityOverlay.xul
    content/communicator/viewApplyThemeOverlay.xul
    content/communicator/viewApplyThemeOverlay.js

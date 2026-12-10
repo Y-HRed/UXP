@@ -1,6 +1,7 @@
 skin 	browser 	darkside-modern chrome/browser/
 skin 	communicator 	darkside-modern chrome/communicator/
 skin 	messenger 	darkside-modern chrome/messenger/
+skin 	messenger-newsblog 	darkside-modern chrome/messenger-newsblog/
 skin 	navigator 	darkside-modern chrome/navigator/
 skin 	editor 	darkside-modern chrome/editor/
 skin 	global 	darkside-modern chrome/global/

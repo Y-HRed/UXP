@@ -11,10 +11,6 @@
 
 @namespace url("http://www.w3.org/1999/xhtml");
 
-mailattachcount {
-  display: none;
-}
-
 /* :::: message header ::::: */
 
 .header-part1 {
@@ -74,31 +70,26 @@ mailattachcount {
   height: 100%;
 }
 
-/* ::::: images ::::: */
-img {
-  image-orientation: from-image;
-}
+/* ::::: signature ::::: */
 
-img[overflowing]:not([shrinktofit]) {
-  cursor: zoom-out;
-  width: auto !important;
-}
+@media not print {
+  .moz-txt-sig,
+  .moz-signature {
+    opacity: 0.5;
+  }
 
-img[overflowing][shrinktofit] {
-  cursor: zoom-in;
-  max-width: 100% !important;
-  height: auto !important;
+  .moz-txt-sig .moz-txt-sig,
+  .moz-signature .moz-signature {
+    opacity: 1.0;
+  }
 }
 
 /* ::::: vcard ::::: */
 
 .moz-vcard-table {
+  border-radius: 8px;
+  border: thin solid gray;
   margin-top: 10px;
-  border-radius: 5px;
-  border-color: ThreeDLightShadow;
-  border-width: 1px;
-  border-style: solid;
-  background-color: rgba(0, 0, 0, .1);
 }
 
 .moz-vcard-property {
@@ -106,30 +97,41 @@ img[overflowing][shrinktofit] {
   color: gray;
 }
 
+.moz-vcard-title-property {
+} 
+
 .moz-vcard-badge {
-  margin-top: 2px;
-  height: 32px;
-  width: 32px;
-  background-image: url("chrome://messenger/skin/addressbook/icons/contact-generic.png");
-  background-size: 100% 100%;
-  background-color: transparent;
+  height: 30px;
+  width: 30px;
   display: block;
-  opacity: .7;
+  background-image: url("chrome://messenger/skin/icons/messengericons.png");
+  background-position: 0px -270px;
 }
 
 .moz-vcard-badge:hover {
-  opacity: .8;
+  background-position: -30px -270px;
+  outline: 1px dotted;
 }
 
-.moz-vcard-badge:active {
-  opacity: 1;
+.moz-vcard-badge:hover:active {
+  background-position: -60px -270px;
 }
 
-.moz-vcard-badge:focus {
-  outline: none;
+/* ::::: attached images ::::: */
+.moz-attached-image {
+  image-orientation: from-image;
 }
 
-/* Old style feeds, pre Tb3.0 */
+.moz-attached-image[overflowing="true"] { 
+  cursor: zoom-out;
+}
+
+.moz-attached-image[isshrunk="true"] { 
+  cursor: zoom-in;
+  max-width: 100%;
+}
+
+/* Old style feeds. */
 #_mailrssiframe {
   position: fixed;
   top: 0;
@@ -142,13 +144,12 @@ img[overflowing][shrinktofit] {
 /* Attachment display styling (for inline attachments and printing) */
 .mimeAttachmentHeader {
   border-style: none;
-  border-top: 1px solid GrayText;
+  border-top: 1px solid gray;
 }
 
 .mimeAttachmentHeaderName {
-  color: GrayText;
+  color: gray;
   font-size: 80%;
-  font-family: Arial, sans-serif;
 }
 
 .mimeAttachmentWrap {
@@ -162,7 +163,7 @@ img[overflowing][shrinktofit] {
 }
 
 .mimeAttachmentTable tr + tr > td {
-  border-top: 1px solid GrayText;
+  border-top: 1px solid gray;
 }
 
 .mimeAttachmentFile {

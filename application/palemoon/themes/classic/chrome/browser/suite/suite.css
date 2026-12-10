@@ -662,6 +662,13 @@ toolbargrippy.toolbar-grippy:hover {
 #mini-mail[BiffState="NewMail"]:hover {
   list-style-image: url("chrome://browser/skin/suite/taskbar-mailnew-hov.gif") !important;
 }
+#mini-comp {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-composer.gif") !important;
+  -moz-image-region: auto !important;
+}
+#mini-comp:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-composer-hov.gif") !important;
+}
 #mini-addr {
   list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook.gif") !important;
   -moz-image-region: auto !important;

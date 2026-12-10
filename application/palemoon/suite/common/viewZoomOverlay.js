@@ -398,7 +398,9 @@ function registerZoomManager() {
 }
 
 function unregisterZoomManager() {
-  FullZoom.destroy();
+  // Another FullZoom (without destroy) may already be defined in this window.
+  if (typeof FullZoom.destroy == "function")
+    FullZoom.destroy();
 }
 
 function updateViewMenu() {

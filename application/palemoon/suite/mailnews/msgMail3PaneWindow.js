@@ -766,9 +766,6 @@ function OnLoadMessenger()
   mailToolbox.customizeDone = MailToolboxCustomizeDone;
   mailToolbox.customizeChange = MailToolboxCustomizeChange;
 
-  // initialize the sync UI
-  gSyncUI.init();
-
   window.addEventListener("AppCommand", HandleAppCommandEvent, true);
 }
 
@@ -1048,7 +1045,12 @@ function UpdateAttachmentCol()
 
 function OnLoadLocationTree()
 {
-  var locationTree = document.getElementById("folderLocationPopup").tree;
+  // The folder location box is a toolbar palette item; it is not in the
+  // document unless a toolbar holds it.
+  var locationPopup = document.getElementById("folderLocationPopup");
+  if (!locationPopup)
+    return;
+  var locationTree = locationPopup.tree;
   if (locationTree)
   {
     locationTree.database.AddDataSource(accountManagerDataSource);

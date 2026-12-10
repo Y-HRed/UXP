@@ -883,6 +883,13 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
 #mini-mail[BiffState="NewMail"]:hover:active {
   list-style-image: url("chrome://browser/skin/suite/taskbar-mailnew-act.gif") !important;
 }
+#mini-comp {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-composer.gif") !important;
+  -moz-image-region: auto !important;
+}
+#mini-comp:hover:active {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-composer-act.gif") !important;
+}
 #mini-addr {
   list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook.gif") !important;
   -moz-image-region: auto !important;

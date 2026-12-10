@@ -7,9 +7,10 @@
 # (SeaMonkey's suite mail UI); see UPSTREAM-COMMIT.
 DIRS += [
     'common',
+    'editor',
     'locales',
     'mailnews',
     'navigator',
 ]
 
-JS_PREFERENCE_FILES += ['darkside-mail.js']
+JS_PREFERENCE_FILES += ['darkside-suite.js']

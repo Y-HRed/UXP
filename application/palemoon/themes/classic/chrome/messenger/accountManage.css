@@ -21,24 +21,29 @@
 }
 
 .selectForOfflineUseButton {
-  list-style-image: url("chrome://communicator/skin/icons/offline.png");
+  list-style-image: url("chrome://communicator/skin/icons/offline.gif");
 }
 
 .selectForOfflineUseButton > .button-box > .button-icon {
-  margin: 0 4px;
+  margin-inline-start: 4px;
+  margin-inline-end: 4px;
 }
 
 .signatureBox {
   font-family: -moz-fixed;
 }
 
-#identitiesList > listitem:first-child,
-treechildren::-moz-tree-cell-text(isDefaultServer-true) {
+listitem[default="true"],
+#identitiesList > listitem:first-child {
   font-weight: bold;
 }
 
-#accountActionsDropdown {
-  min-width: 30ch;
+treechildren::-moz-tree-cell-text(isDefaultServer-true) {
+  text-decoration: underline;
+}
+
+#accounttree treechildren::-moz-tree-indentation {
+  width: 1ch;
 }
 
 /* ::::: SMTP Server Panel :::::: */
@@ -48,14 +53,9 @@ treechildren::-moz-tree-cell-text(isDefaultServer-true) {
 }
 
 #backgroundBox {
-  background-color: #FFFFFF;
-  opacity: 0.5;
+  background-color: ThreeDLightShadow;
 }
 
 #smtpServerInfoBox textbox {
   background-color: transparent;
-}
-
-#archiveTree > treechildren {
-  background-color: -moz-Field;
 }

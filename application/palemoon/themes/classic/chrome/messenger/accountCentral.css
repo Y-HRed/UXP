@@ -11,26 +11,31 @@
 @namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
 
 #acctCentralGrid {
-  background-color: Window;
+  background-color: #FFFFFF;
 }
 
-spacer,
-spacer.big {
+spacer {
   max-height: .5em;
+}
+
+spacer.big {
+  max-height: 4em;
 }
 
 /* ::::: rows ::::: */
 
 #acctCentralHeaderRow {
   padding-top: 10px;
+  padding-bottom: 10px;
   padding-inline-start: 10px;
   padding-inline-end: 0px;
   font-size: 180%;
   font-weight: bold;
-  color: WindowText;
+  color: #000000;
 }
 
 .acctCentralRow {
+  -moz-binding: url("chrome://communicator/skin/communicatorBindings.xml#row-iconic");
   margin-inline-start: 10px;
   font-size: 125%;
   color: #000000;
@@ -42,50 +47,74 @@ spacer.big {
 }
 
 .acctCentralRowTitleBox {
-  background-color: ButtonFace;
-  margin: 15px 6px 0px;
-  color: -moz-DialogText;
-  padding-top: 2px;
-  padding-bottom: 0;
-  padding-inline-start: 8px;
-  padding-inline-end: 4px;
+  background-color: -moz-dialog;
   font-size: 150%;
   font-weight: bold;
+  color: -moz-fieldtext;
 }
 
 /* ::::: links ::::: */
 
-.acctCentralText {
-  color: WindowText;
-  padding-inline-start: 15px;
-  margin-top: .35em;
-  margin-bottom: .35em;
-  text-decoration: underline;
-  
-}
-
-.acctCentralNewAcctText {
-  color: WindowText;
-  padding-inline-start: 20px;
-  padding-inline-end: 10px;
-  background-position: 0 2px;
-}
-
 .acctCentralLinkText {
   cursor: pointer;
+  color: #212731;
+  text-decoration: underline;
 }
 
-.acctCentralLinkText:hover,
-.acctCentralLinkText:focus {
-  color: -moz-NativehyperlinkText;
+.acctCentralLinkText:hover {
+  color: #39598E;
 }
 
 .acctCentralLinkText:hover:active {
-  color: -moz-html-CellHighlight;
+  color: #000000;
 }
 
-#CreateAccountsList {
-  display: block;
-  padding-inline-start: 45px;
-  margin-bottom: .6em;
+/* ::::: row icons ::::: */
+
+#ReadMessages {
+  list-style-image: url("chrome://messenger/skin/icons/acct-read.png");
+}
+
+#ComposeMessage {
+  list-style-image: url("chrome://messenger/skin/icons/acct-compose.png");
+}
+
+#SubscribeNewsgroups {
+  list-style-image: url("chrome://messenger/skin/icons/acct-subscribe.png");
+}
+
+#SubscribeImapFolders {
+  list-style-image: url("chrome://messenger/skin/icons/acct-subscribe.png");
+}
+
+#SubscribeRSS {
+  list-style-image: url("chrome://messenger/skin/icons/acct-subscribe.png");
+}
+
+#SearchMessages {
+  list-style-image: url("chrome://messenger/skin/icons/acct-search.png");
+}
+
+#AccountSettings {
+  list-style-image: url("chrome://messenger/skin/icons/acct-prefs.png");
+}
+
+#CreateAccount {
+  list-style-image: url("chrome://messenger/skin/icons/acct-newaccount.png");
+}
+
+#CreateFilters {
+  list-style-image: url("chrome://messenger/skin/icons/acct-filters.png");
+}
+
+#OfflineSettings {
+  list-style-image: url("chrome://messenger/skin/icons/acct-prefs.png");
+}
+
+#JunkSettingsMail {
+  list-style-image: url("chrome://messenger/skin/icons/acct-filters.png");
+}
+
+#JunkSettingsNews {
+  list-style-image: url("chrome://messenger/skin/icons/acct-filters.png");
 }

@@ -254,7 +254,8 @@
 @RESPATH@/browser/@PREF_DIR@/mailnews.js
 @RESPATH@/browser/@PREF_DIR@/mdn.js
 @RESPATH@/browser/@PREF_DIR@/smime.js
-@RESPATH@/browser/@PREF_DIR@/darkside-mail.js
+@RESPATH@/browser/@PREF_DIR@/darkside-suite.js
+@RESPATH@/browser/@PREF_DIR@/composer.js
 @RESPATH@/isp/rss.rdf
 @RESPATH@/isp/Bogofilter.sfd
 @RESPATH@/isp/DSPAM.sfd

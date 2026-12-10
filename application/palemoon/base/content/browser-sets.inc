@@ -198,7 +198,13 @@
 #
     <key id="key_search" key="&searchFocus.commandkey;" command="Tools:Search" modifiers="accel"/>
 #ifdef XP_WIN
+#ifdef MOZ_MAILNEWS
+    <!-- Darkside: Ctrl+E is File > Edit Page, as in Netscape 7; Ctrl+K searches. -->
+    <key id="key_editPage" key="e" modifiers="accel"
+         oncommand="DarksideComponents.editPage();"/>
+#else
     <key id="key_search2" key="&searchFocus.commandkey2;" command="Tools:Search" modifiers="accel"/>
+#endif
 #endif
 #ifdef XP_GNOME
     <key id="key_search2" key="&searchFocusUnix.commandkey;" command="Tools:Search" modifiers="accel"/>
@@ -212,7 +218,14 @@
     <key id="printKb" key="&printCmd.commandkey;" command="cmd_print"  modifiers="accel"/>
     <key id="key_close" key="&closeCmd.key;" command="cmd_close" modifiers="accel"/>
     <key id="key_closeWindow" key="&closeCmd.key;" command="cmd_closeWindow" modifiers="accel,shift"/>
+#ifdef MOZ_MAILNEWS
+    <!-- Darkside: Ctrl+M is File > New > Message, as in Netscape 7; muting a
+         tab stays on the tab's context menu. -->
+    <key id="key_newMessage" key="m" modifiers="accel"
+         oncommand="DarksideComponents.newMessage();"/>
+#else
 	<key id="key_toggleMute" key="&toggleMuteCmd.key;" command="cmd_toggleMute" modifiers="control"/>
+#endif
     <key id="key_undo"
          key="&undoCmd.key;"
          modifiers="accel"/>
@@ -317,6 +330,8 @@
 #ifdef MOZ_MAILNEWS
     <key id="key_mail" key="2" modifiers="accel"
          oncommand="DarksideComponents.openMail();"/>
+    <key id="key_composer" key="4" modifiers="accel"
+         oncommand="DarksideComponents.openComposer();"/>
     <key id="key_addressBook" key="5" modifiers="accel"
          oncommand="DarksideComponents.openAddressBook();"/>
 #endif

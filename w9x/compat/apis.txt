@@ -89,6 +89,7 @@ kernel32   GetCurrencyFormatW          u
 kernel32   GetCurrentDirectoryW        u
 kernel32   GetDateFormatW              u
 kernel32   GetDiskFreeSpaceExW         u
+kernel32   GetDiskFreeSpaceW           u
 kernel32   GetDriveTypeW               u
 kernel32   GetEnvironmentVariableW     u
 kernel32   GetFileAttributesExW        u
@@ -304,3 +305,4 @@ msvcrt     _msize                      F
 # mail unread counts on the Welcome screen (XP+): not on 9x
 shell32    SHEnumerateUnreadMailAccountsW s:0x80004001
 shell32    SHSetUnreadMailCountW       s:0x80004001
+shell32    Shell_NotifyIconW           u

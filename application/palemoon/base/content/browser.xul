@@ -1014,6 +1014,9 @@
         <toolbarbutton id="mini-mail" class="component-button"
                        tooltiptext="&mailComponent.tooltip;"
                        oncommand="DarksideComponents.openMail();"/>
+        <toolbarbutton id="mini-comp" class="component-button"
+                       tooltiptext="&composerComponent.tooltip;"
+                       oncommand="DarksideComponents.openComposer();"/>
         <toolbarbutton id="mini-addr" class="component-button"
                        tooltiptext="&addressBookComponent.tooltip;"
                        oncommand="DarksideComponents.openAddressBook();"/>

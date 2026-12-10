@@ -8,6 +8,10 @@ if CONFIG['MOZ_BUILD_APP'] == 'application/palemoon':
     # there rather than the GRE directory as in SeaMonkey and Thunderbird.
     DIST_SUBDIR = 'browser'
     export('DIST_SUBDIR')
+    # Darkside is a suite: take SeaMonkey's side of the engine's MOZ_SUITE
+    # switches (suite prefs, S/MIME and DSN chrome, Windows tray biff).
+    DEFINES['MOZ_SUITE'] = True
+    export('DEFINES')
 
 DIRS += [
     'addrbook',
