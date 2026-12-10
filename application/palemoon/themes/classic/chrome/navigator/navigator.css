@@ -11,88 +11,105 @@
 /* ::::: primary toolbar buttons ::::: */
 
 #back-button {
-  list-style-image: url("chrome://communicator/skin/icons/communicatoricons.png");
-  -moz-image-region: rect(60px 29px 89px 0);
+  list-style-image: url("chrome://navigator/skin/icons/btn1.gif");
+  -moz-image-region: rect(0px 19px 20px 0px);
 }
 
 #back-button:hover {
-  -moz-image-region: rect(60px 59px 89px 30px);
+  -moz-image-region: rect(0px 38px 20px 19px);
 }
 
 #back-button:hover:active {
-  -moz-image-region: rect(60px 89px 89px 60px);
+  -moz-image-region: rect(0px 57px 20px 38px);
 }
 
 #back-button[disabled="true"] {
-  -moz-image-region: rect(60px 119px 89px 90px) !important;
+  -moz-image-region: rect(0px 76px 20px 57px) !important;
 }
 
 #forward-button {
-  list-style-image: url("chrome://communicator/skin/icons/communicatoricons.png");
-  -moz-image-region: rect(90px 29px 119px 0);
+  list-style-image: url("chrome://navigator/skin/icons/btn1.gif");
+  -moz-image-region: rect(20px 19px 40px 0px);
 }
 
 #forward-button:hover {
-  -moz-image-region: rect(90px 59px 119px 30px);
+  -moz-image-region: rect(20px 38px 40px 19px);
 }
 
 #forward-button:hover:active {
-  -moz-image-region: rect(90px 89px 119px 60px);
+  -moz-image-region: rect(20px 57px 40px 38px);
 }
 
 #forward-button[disabled="true"] {
-  -moz-image-region: rect(90px 119px 119px 90px) !important;
+  -moz-image-region: rect(20px 76px 40px 57px) !important;
 }
 
 #reload-button {
-  list-style-image: url("chrome://navigator/skin/icons/navigatoricons.png");
-  -moz-image-region: rect(0 29px 29px 0);
+  list-style-image: url("chrome://navigator/skin/icons/btn1.gif");
+  -moz-image-region: rect(40px 22px 60px 0px);
 }
 
 #reload-button:hover {
-  -moz-image-region: rect(0 59px 29px 30px);
+  -moz-image-region: rect(40px 44px 60px 22px);
 }
 
 #reload-button:hover:active {
-  -moz-image-region: rect(0 89px 29px 60px);
+  -moz-image-region: rect(40px 66px 60px 44px);
 }
 
 #reload-button[disabled="true"] {
-  -moz-image-region: rect(0 119px 29px 90px) !important;
+  -moz-image-region: rect(40px 88px 60px 66px) !important;
 }
 
 #stop-button {
-  list-style-image: url("chrome://communicator/skin/icons/communicatoricons.png");
-  -moz-image-region: rect(30px 29px 59px 0);
+  list-style-image: url("chrome://communicator/skin/icons/btn1.gif");
+  -moz-image-region: rect(21px 22px 41px 0px);
 }
 
 #stop-button:hover {
-  -moz-image-region: rect(30px 59px 59px 30px);
+  -moz-image-region: rect(21px 44px 41px 22px);
 }
 
 #stop-button:hover:active {
-  -moz-image-region: rect(30px 89px 59px 60px);
+  -moz-image-region: rect(21px 66px 41px 44px);
 }
 
 #stop-button[disabled="true"] {
-  -moz-image-region: rect(30px 119px 59px 90px) !important;
+  -moz-image-region: rect(21px 88px 41px 66px) !important;
 }
 
 #home-button {
-  list-style-image: url("chrome://communicator/skin/icons/communicatoricons.png");
-  -moz-image-region: rect(120px 29px 149px 0);
+  list-style-image: url("chrome://communicator/skin/icons/home.gif");
+  -moz-image-region: rect(0px 23px 20px 0px);
 }
 
 #home-button:hover {
-  -moz-image-region: rect(120px 59px 149px 30px);
+  -moz-image-region: rect(0px 46px 20px 23px);
 } 
 
 #home-button:hover:active {
-  -moz-image-region: rect(120px 89px 149px 60px);
+  -moz-image-region: rect(0px 69px 20px 46px);
 }
 
 #home-button[disabled="true"] {
-  -moz-image-region: rect(120px 119px 149px 90px) !important;
+  -moz-image-region: rect(0px 92px 20px 69px) !important;
+}
+
+/* Small home button for personal toolbar */
+toolbar[iconsize="small"] > #home-button,
+toolbar[iconsize="small"] > toolbarpaletteitem > #home-button {
+  list-style-image: url("chrome://communicator/skin/bookmarks/home.gif");
+  -moz-image-region: auto;
+}
+
+toolbar[iconsize="small"] > #home-button:hover {
+  list-style-image: url("chrome://communicator/skin/bookmarks/home-hover.gif");
+  -moz-image-region: auto;
+}
+
+toolbar[iconsize="small"] > #home-button:hover:active {
+  list-style-image: url("chrome://communicator/skin/bookmarks/home-active.gif");
+  -moz-image-region: auto;
 }
 
 #sync-button {
@@ -101,122 +118,6 @@
 
 #sync-button[status=active] {
   list-style-image: url("chrome://communicator/skin/sync/sync-32-throbber.png");
-}
-
-/* ::::: small primary toolbar buttons ::::: */
-
-toolbar[iconsize="small"] > toolbarpaletteitem > #back-button,
-toolbar[iconsize="small"] > #back-button {
-  list-style-image: url("chrome://communicator/skin/icons/communicatoricons-small.png");
-  -moz-image-region: rect(40px 19px 59px 0);
-}
-
-toolbar[iconsize="small"] > #back-button:hover {
-  -moz-image-region: rect(40px 39px 59px 20px);
-}
-
-toolbar[iconsize="small"] > #back-button:hover:active {
-  -moz-image-region: rect(40px 59px 59px 40px);
-}
-
-toolbar[iconsize="small"] > #back-button[disabled="true"] {
-  -moz-image-region: rect(40px 79px 59px 60px) !important;
-}
-
-toolbar[iconsize="small"] > toolbarpaletteitem > #forward-button,
-toolbar[iconsize="small"] > #forward-button {
-  list-style-image: url("chrome://communicator/skin/icons/communicatoricons-small.png");
-  -moz-image-region: rect(60px 19px 79px 0);
-}
-
-toolbar[iconsize="small"] > #forward-button:hover {
-  -moz-image-region: rect(60px 39px 79px 20px);
-}
-
-toolbar[iconsize="small"] > #forward-button:hover:active {
-  -moz-image-region: rect(60px 59px 79px 40px);
-}
-
-toolbar[iconsize="small"] > #forward-button[disabled="true"] {
-  -moz-image-region: rect(60px 79px 79px 60px) !important;
-}
-
-toolbar[iconsize="small"] > toolbarpaletteitem > #reload-button,
-toolbar[iconsize="small"] > #reload-button {
-  list-style-image: url("chrome://navigator/skin/icons/navigatoricons-small.png");
-  -moz-image-region: rect(0 19px 19px 0);
-}
-
-toolbar[iconsize="small"] > #reload-button:hover {
-  -moz-image-region: rect(0 39px 19px 20px);
-}
-
-toolbar[iconsize="small"] > #reload-button:hover:active {
-  -moz-image-region: rect(0 59px 19px 40px);
-}
-
-toolbar[iconsize="small"] > #reload-button[disabled="true"] {
-  -moz-image-region: rect(0 79px 19px 60px) !important;
-}
-
-toolbar[iconsize="small"] > toolbarpaletteitem > #stop-button,
-toolbar[iconsize="small"] > #stop-button {
-  list-style-image: url("chrome://communicator/skin/icons/communicatoricons-small.png");
-  -moz-image-region: rect(20px 19px 39px 0);
-}
-
-toolbar[iconsize="small"] > #stop-button:hover {
-  -moz-image-region: rect(20px 39px 39px 20px);
-}
-
-toolbar[iconsize="small"] > #stop-button:hover:active {
-  -moz-image-region: rect(20px 59px 39px 40px);
-}
-
-toolbar[iconsize="small"] > #stop-button[disabled="true"] {
-  -moz-image-region: rect(20px 79px 39px 60px) !important;
-}
-
-toolbar[iconsize="small"] > toolbarpaletteitem > #home-button,
-toolbar[iconsize="small"] > #home-button {
-  list-style-image: url("chrome://communicator/skin/icons/communicatoricons-small.png");
-  -moz-image-region: rect(80px 19px 99px 0);
-}
-
-toolbar[iconsize="small"] > #home-button:hover {
-  -moz-image-region: rect(80px 39px 99px 20px);
-}
-
-toolbar[iconsize="small"] > #home-button:hover:active {
-  -moz-image-region: rect(80px 59px 99px 40px);
-}
-
-toolbar[iconsize="small"] > #home-button[disabled="true"] {
-  -moz-image-region: rect(80px 79px 99px 60px) !important;
-}
-
-toolbar[iconsize="small"] > toolbarpaletteitem > #sync-button,
-toolbar[iconsize="small"] > #sync-button {
-  list-style-image: url("chrome://communicator/skin/sync/sync-16.png");
-}
-
-toolbar[iconsize="small"] > toolbarpaletteitem > #sync-button[status=active],
-toolbar[iconsize="small"] > #sync-button[status=active] {
-  list-style-image: url("chrome://communicator/skin/sync/sync-16-throbber.png");
-}
-
-#FindToolbar {
-  -moz-border-top-colors: ThreeDHighlight;
-  border-top-width: 1px;
-  border-bottom: 2px solid;
-  -moz-border-bottom-colors: ThreeDShadow ThreeDHighlight;
-  padding-top: 1px;
-  padding-bottom: 0px;
-}
-
-#FindToolbar:-moz-lwtheme {
-  -moz-border-top-colors: transparent;
-  -moz-border-bottom-colors: transparent;
 }
 
 /* ::::: fullscreen window controls ::::: */
@@ -260,25 +161,11 @@ toolbar[mode="text"] > #window-controls > toolbarbutton > .toolbarbutton-icon {
   color: #000000;
 }
 
-@media (-moz-windows-theme: aero) {
-  #urlbar {
-    padding: 1px;
-  }
-}
-
 #wrapper-nav-bar-inner[place="palette"] > #nav-bar-inner
   > .button-toolbar,
 #wrapper-nav-bar-inner[place="palette"] > #nav-bar-inner
   > #urlbar > .urlbar-icons {
   display: none;
-}
-
-#urlbar-search-splitter {
-  -moz-appearance: none;
-  min-width: 6px;
-  margin: 0 -3px;
-  border: none;
-  background-color: transparent;
 }
 
 /* ::::: notification popups ::::: */
@@ -312,11 +199,13 @@ toolbar[mode="text"] > #window-controls > toolbarbutton > .toolbarbutton-icon {
 
 .popup-notification-icon[popupid="indexedDB-permissions-prompt"],
 .popup-notification-icon[popupid="indexedDB-quota-prompt"] {
-  list-style-image: url("chrome://global/skin/icons/question-64.png");
+  list-style-image: url("chrome://global/skin/icons/alert-question.gif");
+  width: 32px;
+  height: 32px;
 }
 
 .popup-notification-icon[popupid="password"] {
-  list-style-image: url("chrome://communicator/skin/icons/key-64.png");
+  list-style-image: url("chrome://mozapps/skin/passwordmgr/key-64.png");
 }
 
 .popup-notification-icon[popupid="click-to-play-plugins"] {
@@ -341,7 +230,7 @@ toolbar[mode="text"] > #window-controls > toolbarbutton > .toolbarbutton-icon {
 }
 
 #default-notification-icon {
-  list-style-image: url("chrome://global/skin/icons/information-16.png");
+  list-style-image: url("chrome://global/skin/icons/information-16.gif");
   width: 16px;
   height: 16px;
 }
@@ -365,13 +254,13 @@ toolbar[mode="text"] > #window-controls > toolbarbutton > .toolbarbutton-icon {
 }
 
 #indexedDB-notification-icon {
-  list-style-image: url("chrome://global/skin/icons/question-16.png");
+  list-style-image: url("chrome://global/skin/icons/question-16.gif");
   width: 16px;
   height: 16px;
 }
 
 #password-notification-icon {
-  list-style-image: url("chrome://communicator/skin/icons/key-16.png");
+  list-style-image: url("chrome://mozapps/skin/passwordmgr/key-16.png");
   width: 16px;
   height: 16px;
 }
@@ -389,7 +278,7 @@ toolbar[mode="text"] > #window-controls > toolbarbutton > .toolbarbutton-icon {
 
 .click-to-play-plugins-notification-icon-box {
   background-color: rgba(255, 255, 255, .4);
-  border-inline-end: 1px solid rgba(255, 255, 255, .2);
+  -moz-border-end: 1px solid rgba(255, 255, 255, .2);
   padding: 24px;
 }
 
@@ -404,13 +293,13 @@ toolbar[mode="text"] > #window-controls > toolbarbutton > .toolbarbutton-icon {
 }
 
 .click-to-play-plugins-notification-separator {
-  border-inline-start: 1px solid rgba(3, 14, 27, .1);
+  -moz-border-start: 1px solid rgba(3, 14, 27, .1);
   border-top: 1px solid rgba(3, 14, 27, .1);
 }
 
 .click-to-play-plugins-notification-description-box {
   border-bottom: 1px solid rgba(255, 255, 255, .2);
-  border-inline-start: 1px solid rgba(255, 255, 255, .2);
+  -moz-border-start: 1px solid rgba(255, 255, 255, .2);
   padding-top: 12px;
   padding-inline-end: 11px;
    padding-bottom: 9px;
@@ -420,13 +309,13 @@ toolbar[mode="text"] > #window-controls > toolbarbutton > .toolbarbutton-icon {
 .click-to-play-plugins-notification-center-box {
   border-top: 1px solid rgba(255, 255, 255, .2);
   border-bottom: 1px solid rgba(255, 255, 255, .2);
-  border-inline-start: 1px solid rgba(255, 255, 255, .2);
+  -moz-border-start: 1px solid rgba(255, 255, 255, .2);
   background-color: rgba(3, 14, 27, .05);
 }
 
 .click-to-play-plugins-notification-button-container {
   border-top: 1px solid rgba(255, 255, 255, .2);
-  border-inline-start: 1px solid rgba(255, 255, 255, .2);
+  -moz-border-start: 1px solid rgba(255, 255, 255, .2);
   margin: 0px;
   padding: 16px;
 }
@@ -500,7 +389,15 @@ toolbar[mode="text"] > #window-controls > toolbarbutton > .toolbarbutton-icon {
 }
 
 #page-proxy-button {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item.png"); 
+  list-style-image: url("chrome://communicator/skin/bookmarks/location.gif"); 
+}
+
+#page-proxy-button:not([pageproxystate="invalid"]):hover {
+  list-style-image: url("chrome://communicator/skin/bookmarks/location-hov.gif"); 
+}
+
+#page-proxy-button:not([pageproxystate="invalid"]):hover:active {
+  list-style-image: url("chrome://communicator/skin/bookmarks/location-act.gif"); 
 }
 
 #page-proxy-favicon {
@@ -509,30 +406,12 @@ toolbar[mode="text"] > #window-controls > toolbarbutton > .toolbarbutton-icon {
 
 #page-proxy-button[pageproxystate="invalid"] {
   cursor: default;
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item-dis.png");
+  list-style-image: url("chrome://communicator/skin/bookmarks/location-dis.gif");
 }
 
 /* ::::: autocomplete ::::: */
 
-#PopupAutoComplete > richlistbox > richlistitem {
-  height: 20px;
-  min-height: 20px;
-  border: 0;
-  border-radius: 0;
-  padding: 0px 1px 0px 1px;
-}
-
-#PopupAutoComplete > richlistbox > richlistitem > .ac-title {
-  font: icon;
-  margin-inline-start: 6px;
-}
-
-#PopupAutoComplete > richlistbox {
-  padding: 0;
-}
-
 .autocomplete-history-dropmarker {
-  min-width: 2em; /* Fix to show the menulist-dropmarker under newer GTK3 versions */
   border-right-width: 1px;
   border-bottom-width: 1px;
   -moz-border-right-colors: ThreeDShadow;
@@ -574,37 +453,49 @@ panel[nomatch="true"] > .autocomplete-search-box {
 
 /* ::::: go and searchbuttons ::::: */
 
-#search-button, 
+search-button,
 #go-button {
-  margin-top: 0px;
-  margin-bottom: 0px;
-  margin-inline-start: 0px;
-  margin-inline-end: 4px;
+  margin: 0px 4px 0px 0px;
   min-height: 25px;
   font: message-box;
   font-weight: bold;
 }
 
+#go-button .button-icon {
+  height: 18px;
+}
+
 #search-button {
-  list-style-image: url("chrome://communicator/skin/icons/search.png");
-  -moz-image-region: rect(0 17px 17px 0);
+  list-style-image: url("chrome://communicator/skin/icons/search.gif");
+  font-weight: bold;
 }
 
 #search-button:hover {
-  -moz-image-region: rect(0 35px 17px 18px);
+  list-style-image: url("chrome://communicator/skin/icons/search-hov.gif");
 }
 
 #search-button:hover:active {
-  -moz-image-region: rect(0 53px 17px 36px);
+  list-style-image: url("chrome://communicator/skin/icons/search-act.gif");
 }
 
 #search-button > .button-box > .button-icon {
   display: -moz-box;
 }
 
-toolbar[mode="text"] #search-button > .button-box > .button-icon,
-toolbar[mode="icons"] #search-button > .button-box > .button-text {
+toolbar[mode="text"] #search-button > .button-box > .button-icon {
   display: none;
+}
+
+/* ::::: search bar ::::: */
+
+.autocomplete-treebody::-moz-tree-cell-text(suggesthint, treecolAutoCompleteComment),
+.autocomplete-treebody::-moz-tree-cell-text(suggestfirst, treecolAutoCompleteComment) {
+  color: GrayText;
+  font-size: smaller;
+}
+
+.autocomplete-treebody::-moz-tree-cell(suggesthint) {
+  border-top: 1px solid GrayText;
 }
 
 /* ::::: sidebar splitter ::::: */
@@ -617,46 +508,37 @@ toolbar[mode="icons"] #search-button > .button-box > .button-text {
 
 /* ::::: content area ::::: */
 
+#content {
+  border-top: 1px solid ThreeDDarkShadow;
+  border-bottom: 1px solid ThreeDLightShadow;
+  border-left: 2px solid;
+  -moz-border-left-colors: ThreeDShadow ThreeDDarkShadow;
+}
+
+#content:-moz-lwtheme {
+  background: -moz-dialog;
+}
+
 #status-bar {
   border-top: none;
   min-width: 1px;
 }
 
 #security-button {
-  list-style-image: url("chrome://communicator/skin/icons/lock-insecure.png");
+  padding: 0;
+  list-style-image: url("chrome://communicator/skin/icons/lock-insecure.gif");
 }
 
 #security-button[level="high"] > .statusbarpanel-contentbox {
-  list-style-image: url("chrome://communicator/skin/icons/lock-secure.png");
-  background-color: #E8DB99;
+  list-style-image: url("chrome://communicator/skin/icons/lock-secure.gif");
 }
 
 #security-button[level="broken"] > .statusbarpanel-contentbox {
-  list-style-image: url("chrome://communicator/skin/icons/lock-broken.png");
-  background-color: #E83404;
-}
-
-#security-button[label] > .statusbarpanel-contentbox {
-  background-color: #62C441;
+  list-style-image: url("chrome://communicator/skin/icons/lock-broken.gif");
 }
 
 #security-button > .statusbarpanel-contentbox > .statusbarpanel-text {
   margin: 0px;
-  color: #FFFFFF;
-  text-shadow: none;
-}
-
-/* make same background-color translucent on lwthemes */
-#security-button[level="high"] > .statusbarpanel-contentbox:-moz-lwtheme {
-  background-color: rgba(232, 219, 153, .8);
-}
-
-#security-button[level="broken"] > .statusbarpanel-contentbox:-moz-lwtheme {
-  background-color: rgba(232, 52, 4, .8);
-}
-
-#security-button[label] > .statusbarpanel-contentbox:-moz-lwtheme {
-  background-color: rgba(98, 196, 65, .8);
 }
 
 #ev-button {
@@ -680,12 +562,10 @@ toolbar[mode="icons"] #search-button > .button-box > .button-text {
 
 /* ::::: personal toolbar ::::: */
 
-#bookmarks-button {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-closed.png");
-}
-
-#bookmarks-button[open="true"] {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-open.png");
+#PersonalToolbar > .toolbar-prefix {
+  border-left: 1px solid ThreeDHighlight;
+  border-top: 1px solid ThreeDHighlight;
+  border-bottom: 1px solid ThreeDShadow;
 }
 
 toolbarbutton.chevron {
@@ -710,17 +590,23 @@ toolbar[mode="text"] toolbarbutton.chevron > .toolbarbutton-icon {
   display: -moz-box !important;
 }
 
-#PersonalToolbar[iconsize="small"] > toolbarpaletteitem > #home-button > .toolbarbutton-icon,
-#PersonalToolbar[iconsize="small"] > #home-button > .toolbarbutton-icon {
-  width: 16px;
-  height: 16px;
+#bookmarks-button {
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-button.gif");
 }
 
-#PersonalToolbar > #home-button {
+#PersonalToolbar > #home-button,
+#PersonalToolbar > toolbarpaletteitem > #home-button {
   cursor: pointer;
+  -moz-appearance: none;
+  -moz-border-top-colors: transparent !important;
+  -moz-border-right-colors: transparent !important;
+  -moz-border-bottom-colors: transparent !important;
+  -moz-border-left-colors: transparent !important;
+  background: transparent !important;
 }
 
 #PersonalToolbar > #home-button:hover {
+  color: #0000FF;
   text-decoration: underline;
 }
 
@@ -734,7 +620,7 @@ toolbar[mode="text"] toolbarbutton.chevron > .toolbarbutton-icon {
   for the drag/drop UI.
 */
 .bookmarks-toolbar-customize {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmarksToolbar.png");
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-group.gif");
   display: none;
   max-width: 15em !important;
 }
@@ -742,7 +628,7 @@ toolbar[mode="text"] toolbarbutton.chevron > .toolbarbutton-icon {
 #wrapper-personal-bookmarks[place="palette"] > .toolbarpaletteitem-box {
   width: 16px;
   height: 16px;
-  background: url("chrome://communicator/skin/bookmarks/bookmarksToolbar.png") no-repeat;
+  background: url("chrome://communicator/skin/bookmarks/bookmark-group.gif") no-repeat;
 }
 
 /* ::::: star button ::::: */
@@ -803,12 +689,4 @@ toolbar[mode="text"] toolbarbutton.chevron > .toolbarbutton-icon {
 
 #feedsButton:hover {
   -moz-image-region: rect(16px 32px 32px 16px);
-}
-
-/* Need to set fixed width to stop the zoom display from changing size and moving around the zoom buttons */
-#zoomLevel-display {
-  width: 60px;
-  max-width: 60px;
-  margin-left: 0px;
-  margin-right: 0px;
 }

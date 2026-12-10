@@ -155,28 +155,13 @@ function OpenBrowserWindow()
                              "charset=" + window.content.document.characterSet);
   }
 
-  if (win) {
-    // if a browser window already exists then set startpage to null so
-    // navigator.js can check pref for how new window should be opened
-    return win.openDialog(getBrowserURL(), "_blank",
-                          "chrome,all,dialog=no", null);
-  }
-
-  // open the first browser window as if we were starting up
-  var cmdLine = {
-    handleFlagWithParam: function handleFlagWithParam(flag, caseSensitive) {
-      return flag == "remote" ? "xfeDoCommand(openBrowser)" : null;
-    },
-    handleFlag: function handleFlag(flag, caseSensitive) {
-      return false;
-    },
-    preventDefault: true
-  };
-  const clh_prefix = "@mozilla.org/commandlinehandler/general-startup;1";
-  Components.classes[clh_prefix + "?type=browser"]
-            .getService(Components.interfaces.nsICommandLineHandler)
-            .handle(cmdLine);
-  return null;
+  // Darkside: Navigator is Pale Moon's browser window. Open it with the
+  // home page, as Navigator's own File > New > Navigator Window does.
+  var defaultArgs = Components.classes["@mozilla.org/browser/clh;1"]
+                              .getService(Components.interfaces.nsIBrowserHandler)
+                              .defaultArgs;
+  return window.openDialog(getBrowserURL(), "_blank",
+                           "chrome,all,dialog=no", defaultArgs);
 }
 
 function CycleWindow( aType )

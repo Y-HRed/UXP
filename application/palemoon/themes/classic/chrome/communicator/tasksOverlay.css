@@ -3,96 +3,101 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 /* ==== tasksOverlay.css ================================================
-   == Styles used by the the overlay which contains tasks related
-   == content, such as the taskbar and product launcher icons.
+   == The component bar and the Window menu icons in the Mail & Newsgroups,
+   == Composer and Address Book windows. They use the same images as the
+   == Navigator window (chrome://browser/skin/suite/, from the Mozilla 1.4
+   == Classic theme), so every component shows one set of icons.
    ====================================================================== */
 
 @namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
 
-/* ::::: communicator product icons ::::: */
-
-#mini-nav {
-  list-style-image: url("chrome://communicator/skin/taskbar/taskbar.png");
-  -moz-image-region: rect(0 17px 13px 0);
-}
-
-#mini-nav:hover {
-  -moz-image-region: rect(13px 17px 26px 0);
-}
-
-#mini-nav:hover:active {
-  -moz-image-region: rect(26px 17px 39px 0);
-}
-
-.icon-navigator16 {
-  list-style-image: url("chrome://communicator/skin/taskbar/taskmenu-browser.png");
-}
-
-#mini-mail {
-  list-style-image: url("chrome://communicator/skin/taskbar/taskbar.png");
-  -moz-image-region: rect(0 40px 13px 17px);
-}
-
-#mini-mail:hover {
-  -moz-image-region: rect(13px 40px 26px 17px);
-}
-
-#mini-mail:hover:active {
-  -moz-image-region: rect(26px 40px 39px 17px);
-}
-
-#mini-mail[BiffState="NewMail"] {
-  -moz-image-region: rect(0 63px 13px 40px);
-}
-
-#mini-mail[BiffState="NewMail"]:hover {
-  -moz-image-region: rect(13px 63px 26px 40px);
-}
-
-#mini-mail[BiffState="NewMail"]:hover:active {
-  -moz-image-region: rect(26px 63px 39px 40px);
-}
-
-.icon-mail16 {
-  list-style-image: url("chrome://communicator/skin/taskbar/taskmenu-mailnews.png");
-}
-
-#mini-addr {
-  list-style-image: url("chrome://communicator/skin/taskbar/taskbar.png");
-  -moz-image-region: rect(0 100px 13px 81px);
-}
-
-#mini-addr:hover {
-  -moz-image-region: rect(13px 100px 26px 81px);
-}
-
-#mini-addr:hover:active {
-  -moz-image-region: rect(26px 100px 39px 81px);
-}
-
-.icon-addressbook16 {
-  list-style-image: url("chrome://communicator/skin/taskbar/taskmenu-abook.png");
-}
-
-#mini-comp {
-  list-style-image: url("chrome://communicator/skin/taskbar/taskbar.png");
-  -moz-image-region: rect(0 81px 13px 63px);
-}
-
-#mini-comp:hover {
-  -moz-image-region: rect(13px 81px 26px 63px);
-}
-
-#mini-comp:hover:active {
-  -moz-image-region: rect(26px 81px 39px 63px);
-}
-
-.icon-composer16 {
-  list-style-image: url("chrome://communicator/skin/taskbar/taskmenu-composer.png");
-}
-
 /* ::::: component bar ::::: */
 
 #component-bar {
-  -moz-box-align: stretch;
+  -moz-box-align: center;
+  padding: 0 2px;
+}
+
+.taskbutton {
+  -moz-appearance: none !important;
+  margin: 0 3px !important;
+  padding: 1px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  border: none !important;
+  background: none !important;
+}
+
+.taskbutton:hover:active {
+  padding: 2px 0 0 2px !important;
+}
+
+.taskbutton > .toolbarbutton-text {
+  display: none !important;
+}
+
+.taskbutton > .toolbarbutton-icon {
+  margin: 0 !important;
+}
+
+#mini-nav {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-navigator.gif");
+  -moz-image-region: auto;
+}
+
+#mini-nav:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-navigator-hov.gif");
+}
+
+#mini-mail {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mail.gif");
+  -moz-image-region: auto;
+}
+
+#mini-mail:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mail-hov.gif");
+}
+
+#mini-mail[BiffState="NewMail"] {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mailnew.gif");
+}
+
+#mini-mail[BiffState="NewMail"]:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-mailnew-hov.gif");
+}
+
+#mini-comp {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-composer.gif");
+  -moz-image-region: auto;
+}
+
+#mini-comp:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-composer-hov.gif");
+}
+
+#mini-addr {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook.gif");
+  -moz-image-region: auto;
+}
+
+#mini-addr:hover {
+  list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook-hov.gif");
+}
+
+/* ::::: Window menu ::::: */
+
+.icon-navigator16 {
+  list-style-image: url("chrome://browser/skin/suite/navigator-16.gif");
+}
+
+.icon-mail16 {
+  list-style-image: url("chrome://browser/skin/suite/mail-16.gif");
+}
+
+.icon-composer16 {
+  list-style-image: url("chrome://browser/skin/suite/composer-16.gif");
+}
+
+.icon-addressbook16 {
+  list-style-image: url("chrome://browser/skin/suite/addressbook-16.gif");
 }

@@ -39,6 +39,11 @@ ifeq ($(OS_ARCH),WINNT)
 # Rebuild firefox.exe if the manifest changes - it's included by splash.rc.
 # (this dependency should really be just for firefox.exe, not other targets)
 EXTRA_DEPS += $(srcdir)/palemoon.exe.manifest
+# The Darkside splash bitmaps are compiled into module.res too; rebuild it
+# when they change.
+ifneq (,$(wildcard $(DIST)/branding/splash.bmp))
+module.res: $(DIST)/branding/splash.bmp $(DIST)/branding/splash-throbber.bmp
+endif
 endif
 
 PROGRAMS_DEST = $(DIST)/bin

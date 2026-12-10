@@ -91,6 +91,8 @@ Section "Install"
 
   CreateDirectory "$SMPROGRAMS\${APPNAME}"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME}.lnk" "$INSTDIR\${EXE}"
+  CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME} Mail & Newsgroups.lnk" "$INSTDIR\${EXE}" "-mail"
+  CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME} Composer.lnk" "$INSTDIR\${EXE}" "-edit"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME} (Safe Mode).lnk" "$INSTDIR\${EXE}" "-safe-mode"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\Uninstall ${APPNAME}.lnk" "$INSTDIR\uninstall.exe"
   CreateShortCut "$DESKTOP\${APPNAME}.lnk" "$INSTDIR\${EXE}"

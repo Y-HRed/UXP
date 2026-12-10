@@ -1,11 +1,22 @@
 Darkside is built from the UXP and Pale Moon source code, which is licensed
-under the Mozilla Public License 2.0 (below). The bundled Modern theme is
-based on Past Modern Revisited by Lootyhoof (MPL 2.0). Parts of the w9xcompat
-layer are adapted from KernelEx (GPL v2 or later); source:
-https://github.com/Y-HRed/UXP/tree/darkside
+under the Mozilla Public License 2.0 (below). Other parts:
+
+- Mail & Newsgroups, the Address Book and Composer come from SeaMonkey, by
+  way of roytam1's iceape-uxp and icedove-uxp ports (MPL 2.0).
+- The Modern theme is based on Past Modern Revisited by Lootyhoof (MPL 2.0),
+  with images from the Mozilla 1.4 Modern theme (MPL 1.1 / GPL 2.0 /
+  LGPL 2.1).
+- The Classic theme is based on XPFE-Classic for Pale Moon by FranklinDM
+  and contributors (GPL v3). Its Mail & Newsgroups, Address Book and
+  Composer skins come from XPFE-Classic for SeaMonkey by Exalm (MPL 2.0),
+  with images from the Mozilla 1.4 Classic theme (MPL 1.1 / GPL 2.0 /
+  LGPL 2.1).
+- Parts of the w9xcompat layer are adapted from KernelEx (GPL v2 or later).
+
+Source for all of it: https://github.com/Y-HRed/UXP/tree/darkside
 
 unicows.dll is the Microsoft Layer for Unicode on Windows 95/98/Me, included
 as a redistributable runtime component.
 
-Darkside is an unofficial browser, not affiliated with or supported by
-Moonchild Productions or roytam1.
+Darkside is an unofficial internet suite, not affiliated with or supported
+by Moonchild Productions, the SeaMonkey project or roytam1.

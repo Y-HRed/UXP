@@ -2,6 +2,10 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
+#warningBox {
+  padding-inline-start: 54px;
+}
+
 #tabList {
   width: 100%;
   height: 12em;
@@ -16,15 +20,15 @@ treechildren::-moz-tree-image(noicon) {
 }
 
 treechildren::-moz-tree-image(noicon) {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item.png");
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item.gif");
 }
 
 treechildren::-moz-tree-image(container, noicon) {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-closed.png");
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-closed.gif");
 }
 
 treechildren::-moz-tree-image(container, noicon, open) {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-open.png");
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-open.gif");
 }
 
 treechildren::-moz-tree-checkbox(checked) {
@@ -36,7 +40,7 @@ treechildren::-moz-tree-checkbox(partial) {
 }
 
 treechildren::-moz-tree-row(alternate) {
-  background-color: -moz-oddtreerow;
+  background-color: #F3F3F3;
 }
 
 treechildren::-moz-tree-row(alternate, selected) {

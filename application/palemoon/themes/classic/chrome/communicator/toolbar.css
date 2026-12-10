@@ -12,30 +12,22 @@ toolbar[type="menubar"]:not([autohide="true"]):not([xpfe="false"]):not(:-moz-lwt
   -moz-binding: url("chrome://communicator/content/bindings/toolbar.xml#grippytoolbar-drag");
 }
 
-/* ::::: toolbar & menubar ::::: */
-
-.toolbar-holder {
-  border-left: 1px solid ThreeDHighlight;
-}
-
-toolbaritem > menubar,
-toolbar > menubar {
-  border-bottom: 0px none;
-}
-
 /* ::::: toolbargrippy ::::: */
 
 toolbargrippy {
   -moz-box-orient: vertical;
   -moz-box-align: center;
+  border-left: 1px solid ThreeDHighlight;
+  border-top: 1px solid ThreeDHighlight;
   border-right: 1px solid ThreeDShadow;
+  border-bottom: 1px solid ThreeDShadow;
   width: 10px;
   padding: 2px 1px;
   list-style-image: url("chrome://communicator/skin/toolbar/tbgrip-arrow.gif");
 }
 
 toolbargrippy:hover {
-  background-color: ThreeDHighlight;
+  background-color: #CCCCFF;
 }
 
 .toolbargrippy-texture {
@@ -67,16 +59,4 @@ toolbargrippy[tbgrippy-collapsed="true"] > .toolbargrippy-texture {
 
 .collapsed-tray-spacer {
   border-bottom: 1px solid ThreeDShadow;
-}
-
-/* ::::: solid background status bar panel ::::: */
-
-.statusbarpanel-backgroundbox {
-  -moz-box-align: stretch;
-  padding: 0px;
-}
-
-.statusbarpanel-backgroundbox > .statusbarpanel-contentbox {
-  padding: 0px 1px;
-  -moz-box-align: center;
 }

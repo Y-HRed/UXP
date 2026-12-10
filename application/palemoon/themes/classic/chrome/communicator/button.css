@@ -20,23 +20,17 @@
   -moz-box-orient: horizontal;
 }
 
-.toolbarbutton-1,
-.toolbarbutton-1 > .toolbarbutton-menubutton-button,
-.toolbarbutton-1[disabled="true"]:hover:active,
-.toolbarbutton-1[disabled="true"]:hover:active > .toolbarbutton-menubutton-button {
-  padding-top: 2px;
-  padding-bottom: 2px;
-  padding-inline-start: 2px;
-  padding-inline-end: 3px;
+toolbar:not([labelalign="end"]) .toolbarbutton-1,
+toolbar:not([labelalign="end"]) .toolbarbutton-1 > .toolbarbutton-menubutton-button,
+toolbar:not([labelalign="end"]) .toolbarbutton-1[disabled="true"]:hover:active,
+toolbar:not([labelalign="end"]) .toolbarbutton-1[disabled="true"]:hover:active > .toolbarbutton-menubutton-button {
+  padding: 2px 7px 2px 6px;
 }
 
-.toolbarbutton-1:hover:active,
-.toolbarbutton-1[open="true"],
-.toolbarbutton-1:hover:active > .toolbarbutton-menubutton-button {
-  padding-top: 3px;
-  padding-bottom: 1px;
-  padding-inline-start: 3px;
-  padding-inline-end: 2px;
+toolbar:not([labelalign="end"]) .toolbarbutton-1:hover:active,
+toolbar:not([labelalign="end"]) .toolbarbutton-1[open="true"],
+toolbar:not([labelalign="end"]) .toolbarbutton-1:hover:active > .toolbarbutton-menubutton-button {
+  padding: 3px 6px 1px 7px;
 }
 
 .toolbarbutton-1[type="menu-button"],
@@ -146,7 +140,7 @@ toolbar[labelalign="end"] .toolbarbutton-1 > hbox > vbox {
  * Fix the missing dropmarker bevel in Classic (bug 216266)
  * Not used in Firefox but used elsewhere,
  **/
-
+/*
 @media (-moz-windows-classic) {
 
   .toolbarbutton-menubutton-dropmarker {
@@ -177,3 +171,4 @@ toolbar[labelalign="end"] .toolbarbutton-1 > hbox > vbox {
     padding-inline-end: 1px;
   }
 }
+*/

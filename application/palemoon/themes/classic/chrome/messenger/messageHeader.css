@@ -20,7 +20,7 @@
 #expandedAttachmentBox {
   width: 20em;
   height: 0;
-  list-style-image: url("chrome://messenger/skin/icons/attach.png");
+  list-style-image: url("chrome://messenger/skin/icons/attach.gif");
 }
 
 #attachmentText {
@@ -60,7 +60,7 @@
 }
 
 .headerValueBox {
-  margin: 0 0 5px;
+  margin: 0 0 5px 0;
 }
 
 .headerValueBox[singleline="true"] {
@@ -74,6 +74,11 @@
 .tagvalue {
   margin-top: 0;
   margin-inline-start: 0;
+}
+
+/* Fix collapsed header styles */
+#collapsedsubjectBox > hbox {
+  -moz-box-align: start !important;
 }
 
 /* ::::: msg header message ids ::::: */
@@ -121,26 +126,26 @@ mail-emailaddress:-moz-focusring {
 
 .addresstwisty {
   margin: 2px;
-  list-style-image: url("chrome://messenger/skin/icons/twisty-clsd.png");
+  list-style-image: url("chrome://global/skin/tree/twisty-clsd.gif");
 }
 
 .addresstwisty[open] {
-  list-style-image: url("chrome://messenger/skin/icons/twisty-open.png");
+  list-style-image: url("chrome://global/skin/tree/twisty-open.gif");
 }
 
 /* ::::: view expand and collapse twisties  ::::: */
 
 .expandHeaderViewButton,
 .collapsedHeaderViewButton  {
-  margin: 2px .5em 0;
+  margin: 2px .5em 0 .5em;
 }
 
 .expandHeaderViewButton {
-  list-style-image: url("chrome://messenger/skin/icons/twisty-open.png");
+  list-style-image: url("chrome://global/skin/tree/twisty-open.gif");
 }
 
 .collapsedHeaderViewButton  {
-  list-style-image: url("chrome://messenger/skin/icons/twisty-clsd.png");
+  list-style-image: url("chrome://global/skin/tree/twisty-clsd.gif");
 }
 
 /* ::::: collapsed view styles ::::: */
@@ -180,6 +185,6 @@ mail-emailaddress:-moz-focusring {
 }
 
 .collapsedAttachmentButton {
-  list-style-image: url("chrome://messenger/skin/icons/message-mail-attach.png");
+  list-style-image: url("chrome://messenger/skin/icons/message-mail-attach.gif");
   margin-inline-end: .5em;
 }

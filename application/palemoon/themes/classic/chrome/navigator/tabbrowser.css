@@ -7,10 +7,9 @@
 
 .tabbrowser-strip {
   min-height: 0px;
-  padding: 0px;
-  /* 1px ThreeDShadow bottom border that doesn't take up space and that
-     selected panel can just draw over */
-  box-shadow: 0px -1px ThreeDShadow inset;
+  padding-bottom: 3px;
+  border-bottom: 2px solid;
+  -moz-border-bottom-colors: ThreeDDarkShadow ThreeDShadow;
 }
 
 tabpanels {
@@ -24,50 +23,25 @@ tabpanels {
 .tabs-left,
 .tabs-right {
   width: 3px;
-  border-bottom: none;
 }
 
 .tab-icon {
   margin-top: 1px;
-  margin-inline-start: 1px;
-  margin-inline-end: 4px;
+  margin-right: 3px;
   width: 16px;
   height: 16px;
 }
 
 .tabbrowser-tab {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item.png");
-  padding: 0px 2px 2px;
-  margin-bottom: 1px;
-  border-bottom: none;
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item.gif");
 }
 
 .tabbrowser-tab[busy] {
   list-style-image: url("chrome://communicator/skin/icons/loading.gif");
 }
 
-.tabbrowser-tab[selected="true"] {
-  margin-bottom: 0px;
-  padding-top: 2px; /* compensates the top margin of background tabs */
-  padding-bottom: 3px; /* compensates the bottom margin of background tabs */
-  background-color: -moz-dialog;
-  -moz-border-top-colors: unset;
-  -moz-border-right-colors: unset;
-  color: -moz-dialogtext;
-  border: 1px solid Gray;
-  border-top: 2px solid RoyalBlue;
-  border-bottom: 0px none;
-  -moz-appearance: none;
-}
-
 .tabbrowser-tab:-moz-lwtheme {
   text-shadow: none;
-}
-
-.scrollbutton-up:-moz-lwtheme,
-.scrollbutton-down:-moz-lwtheme:not([selected="true"]),
-.tabbrowser-tab:-moz-lwtheme:not([selected="true"]) {
-  opacity: .8;
 }
 
 /* ::::: Tab scrollbox arrow, and all-tabs buttons ::::: */
@@ -75,7 +49,7 @@ tabpanels {
 .scrollbutton-up,
 .scrollbutton-down {
   -moz-appearance: tab;
-  margin: 2px 0px 1px;
+  margin: 2px 0px 0px;
   padding: 0px;
   border-top: 2px solid;
   border-right: 2px solid;
@@ -151,7 +125,7 @@ tabpanels {
 
 /* All tabs menupopup */
 .alltabs-item {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item.png");
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item.gif");
 }
 
 .alltabs-item[selected="true"] {
@@ -171,6 +145,10 @@ tabpanels {
 .tabs-closebutton {
   margin: 3px;
   list-style-image: url("chrome://communicator/skin/icons/close-button.gif");
+}
+
+.tabs-closebutton > .toolbarbutton-icon {
+  margin: 0;
 }
 
 .tabs-newbutton {

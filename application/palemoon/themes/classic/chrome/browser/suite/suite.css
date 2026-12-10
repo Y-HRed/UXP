@@ -677,6 +677,21 @@ toolbargrippy.toolbar-grippy:hover {
   list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook-hov.gif") !important;
 }
 
+/* ..... Window menu icons, as in the other components' windows ..... */
+
+.icon-navigator16 {
+  list-style-image: url("chrome://browser/skin/suite/navigator-16.gif");
+}
+.icon-mail16 {
+  list-style-image: url("chrome://browser/skin/suite/mail-16.gif");
+}
+.icon-composer16 {
+  list-style-image: url("chrome://browser/skin/suite/composer-16.gif");
+}
+.icon-addressbook16 {
+  list-style-image: url("chrome://browser/skin/suite/addressbook-16.gif");
+}
+
 #addon-bar > #offline-button,
 #addon-bar > #security-button {
   padding: 0 !important;

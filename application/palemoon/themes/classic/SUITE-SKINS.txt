@@ -1,0 +1,10 @@
+The communicator, messenger, editor and navigator skins in chrome/ (used by
+Mail & Newsgroups, the Address Book and Composer) come from XPFE-Classic
+0.1.4 for SeaMonkey by Exalm, released under the Mozilla Public License 2.0
+(https://addons.thunderbird.net/seamonkey/addon/xpfe-classic/).
+
+Darkside changes: communicator/brand.css shows the Darkside throbber,
+communicator/tasksOverlay.css uses the Navigator window's component bar
+images (chrome/browser/suite/, from the Mozilla 1.4 Classic theme), and
+the few global images the skins need were added from XPFE-Classic's own
+global skin. The feed icons and messenger-newsblog come from iceape-uxp.

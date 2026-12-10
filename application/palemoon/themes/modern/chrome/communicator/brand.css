@@ -4,6 +4,9 @@
 
 /* ==== brand.css ===========================================================
    == Styles related to branding in the Communicator suite.
+   == Darkside: Mail & Newsgroups, Composer and the Address Book use the
+   == same throbber as Navigator (chrome://branding/content/throbber/),
+   == at the same size and spacing (see browser/suite/suite.css).
    ========================================================================== */
 
 @namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
@@ -11,27 +14,28 @@
 #wrapper-throbber-box > #throbber-box > #navigator-throbber,
 #navigator-throbber {
   -moz-binding: url("chrome://global/content/bindings/button.xml#button-image");
-  -moz-user-focus: ignore !important;
+  -moz-user-focus: ignore;
   -moz-box-align: center;
   -moz-box-pack: center;
-  margin: 6px 8px 0px;
+  margin: 0 12px 0 7px;
   border: none;
-  min-width: 0px;
-  list-style-image: url("chrome://communicator/skin/brand/throbber-single.png");
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  list-style-image: url("chrome://branding/content/throbber/throbber36-still.png");
   background: transparent;
+  -moz-appearance: none !important;
 }
 
 #navigator-throbber[busy="true"] {
-  list-style-image: url("chrome://communicator/skin/brand/throbber-anim.png");
+  list-style-image: url("chrome://branding/content/throbber/throbber36.png");
 }
 
-#throbber-box {
-  -moz-box-align: start;
-}
-
-toolbar[mode="icons"] #wrapper-throbber-box > #throbber-box > #navigator-throbber,
-toolbar[mode="icons"] #navigator-throbber {
-  margin: 4px 8px 2px;
+#navigator-throbber .button-icon,
+#navigator-throbber > image {
+  width: 36px;
+  height: 36px;
+  margin: 0;
 }
 
 window[chromehidden~="toolbar"] #navigator-throbber,
@@ -39,15 +43,19 @@ toolbar[mode="text"] #wrapper-throbber-box > #throbber-box > #navigator-throbber
 toolbar[iconsize="small"] #wrapper-throbber-box > #throbber-box > #navigator-throbber,
 toolbar[mode="text"] #navigator-throbber,
 toolbar[iconsize="small"] #navigator-throbber {
-  margin-top: 2px;
-  margin-bottom: 2px;
-  margin-inline-start: 6px;
-  margin-inline-end: 4px;
-  list-style-image: url("chrome://communicator/skin/brand/throbber16-single.png");
+  margin: 0 5px;
+  list-style-image: url("chrome://branding/content/throbber/throbber16-still.png");
+}
+
+window[chromehidden~="toolbar"] #navigator-throbber .button-icon,
+toolbar[mode="text"] #navigator-throbber .button-icon,
+toolbar[iconsize="small"] #navigator-throbber .button-icon {
+  width: 16px;
+  height: 16px;
 }
 
 window[chromehidden~="toolbar"] #navigator-throbber[busy="true"],
 toolbar[mode="text"] #navigator-throbber[busy="true"],
 toolbar[iconsize="small"] #navigator-throbber[busy="true"] {
-  list-style-image: url("chrome://communicator/skin/brand/throbber16-anim.png");
+  list-style-image: url("chrome://branding/content/throbber/throbber16.png");
 }

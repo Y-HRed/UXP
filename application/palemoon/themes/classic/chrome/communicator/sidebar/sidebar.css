@@ -14,10 +14,6 @@
   background-color: AppWorkspace;
 }
 
-#sidebar-box:-moz-lwtheme {
-  background-color: transparent;
-}
-
 /* ::::: sidebar header ::::: */
 
 .sidebarheader-main {
@@ -30,13 +26,10 @@
   padding-inline-start: 6px;
   padding-inline-end: 2px;
   height: auto;
-  overflow-x: hidden;
 }
 
 .sidebarheader-main:-moz-lwtheme {
-  -moz-appearance: none;
-  background-color: transparent;
-  color: inherit;
+  text-shadow: none;
 }
 
 #sidebar-panel-picker:not(:-moz-lwtheme) {
@@ -73,6 +66,7 @@
 }
 
 .iframe-panel, .browser-sidebar {
+/*  border-top: 1px solid ThreeDHighlight;*/
   border-left: 1px solid ThreeDHighlight;
   border-bottom: 1px solid ThreeDShadow;
   border-right: 1px solid ThreeDShadow;

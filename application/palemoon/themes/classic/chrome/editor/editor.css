@@ -16,6 +16,14 @@
   height: 400px;
 } 
 
+#FindToolbar {
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 2px solid;
+  -moz-border-bottom-colors: ThreeDDarkShadow ThreeDShadow;
+}
+
 .source-editor,
 .source-editor:focus {
   margin-top: 0px;
@@ -44,9 +52,19 @@
   border-right: 1px solid ThreeDHighlight;
 }
 
+#appcontent:-moz-lwtheme {
+  background: -moz-dialog;
+}
+
 #ContentWindowDeck {
   border-left: 1px solid ThreeDDarkShadow;
   border-right: 1px solid ThreeDLightShadow;
+}
+
+#sidebar-splitter {
+  border-left: none;
+  border-right: none;
+  min-width: 5px;
 }
 
 /* ::::: struct toolbar ::::: */

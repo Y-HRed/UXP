@@ -65,8 +65,8 @@
 /* ..... tree adjustments ..... */
 
 #folderTree {
-  border-right: 1px solid;
-  -moz-border-right-colors: ThreeDShadow;
+/*  border-right: 1px solid;
+  -moz-border-right-colors: ThreeDShadow;*/
   min-width: 1px;
 }
 
@@ -110,6 +110,16 @@
 
 /* ..... tabmail ..... */
 
+.tabmail-strip {
+  border-top: 1px solid ThreeDDarkShadow;
+  border-left: 2px solid;
+  -moz-border-left-colors: ThreeDShadow ThreeDDarkShadow;
+}
+
+.tabmail-strip:-moz-lwtheme {
+  background: -moz-dialog;
+}
+
 tabpanels {
   /* don't draw tabpanel borders; see also tabbrowser.css */
   -moz-appearance: none;
@@ -127,10 +137,6 @@ tabpanels {
 .tabmail-tab[type="folder"][IsServer="true"],
 .alltabs-item[selected="true"] {
   font-weight: bold;
-}
-
-.tabmail-tab:-moz-lwtheme:not([selected="true"]) {
-  opacity: .8;
 }
 
 .tabmail-tab:-moz-lwtheme {

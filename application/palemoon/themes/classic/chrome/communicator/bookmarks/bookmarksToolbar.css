@@ -41,11 +41,11 @@ toolbarbutton.bookmark-item:not([container="true"]):hover:active {
 }
 
 toolbarbutton.bookmark-item[disabled="true"] {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item-dis.png") !important;
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item-disabled.gif") !important;
 }
 
 toolbarbutton.bookmark-item[disabled="true"][container="true"] {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-dis.png") !important;
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-disabled.gif") !important;
 }
 
 .bookmark-item > .toolbarbutton-icon {
@@ -82,11 +82,11 @@ menuitem.bookmark-item {
 }
 
 .menuitem-iconic.bookmark-item[disabled="true"] {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item-dis.png");
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-item-disabled.gif");
 }
 
 .menu-iconic.bookmark-item[disabled="true"][container="true"] {
-  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-dis.png");
+  list-style-image: url("chrome://communicator/skin/bookmarks/bookmark-folder-disabled.gif");
 }
 
 /* ..... drag and drop styles ..... */

@@ -25,10 +25,6 @@ textbox.header {
   margin-inline-start: 0;
 }
 
-textbox.meta-properties {
-  margin-top: 1px;
-}
-
 .iframe {
   margin: .5em;
   background: white;
@@ -104,7 +100,7 @@ treechildren::-moz-tree-cell-text(broken) {
 #identity-icon {
   width: 64px;
   height: 64px;
-  list-style-image: url("chrome://navigator/skin/icons/identity.png");
+  list-style-image: url("chrome://navigator/skin/icons/identity.gif");
   -moz-image-region: rect(0px, 64px, 64px, 0px);
 }
 

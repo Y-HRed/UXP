@@ -33,17 +33,9 @@
   font-family: -moz-fixed;
 }
 
-listitem[default="true"],
-#identitiesList > listitem:first-child {
-  font-weight: bold;
-}
-
+#identitiesList > listitem:first-child,
 treechildren::-moz-tree-cell-text(isDefaultServer-true) {
-  text-decoration: underline;
-}
-
-#accounttree treechildren::-moz-tree-indentation {
-  width: 1ch;
+  font-weight: bold;
 }
 
 /* ::::: SMTP Server Panel :::::: */

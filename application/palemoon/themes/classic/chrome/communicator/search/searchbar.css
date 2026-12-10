@@ -7,35 +7,22 @@
   min-width: 6em;
 }
 
-/* ::::: search bar ::::: */
-
-.autocomplete-treebody::-moz-tree-cell-text(datalist-first, treecolAutoCompleteComment) {
-  color: GrayText;
-  font-size: smaller;
-}
-
-.autocomplete-treebody::-moz-tree-cell(datalist-first) {
-  border-top: 1px solid GrayText;
-}
-
 /* ::::: searchbar-engine-button ::::: */
 
 .toolbarbutton-icon {
   margin: 3px;
   height: 16px;
   width: 16px;
-  list-style-image: url("chrome://global/skin/icons/folder-item.png");
-  -moz-image-region: rect(0px, 16px, 16px, 0px);
+  list-style-image: url("chrome://communicator/skin/directory/file.gif");
 }
 
 .toolbarbutton-menu-dropmarker {
   -moz-appearance: none !important;
-  list-style-image: url("chrome://communicator/skin/search/mainwindow-dropdown-arrow.png");
-  -moz-image-region: rect(0, 13px, 11px, 0);
+  list-style-image: url("chrome://global/skin/arrow/arrow-dn.gif");
 }
 
 .searchbar-engine-button[open="true"] > .toolbarbutton-menu-dropmarker {
-  -moz-image-region: rect(0, 26px, 11px, 13px);
+  list-style-image: url("chrome://global/skin/arrow/arrow-dn-hov.gif");
 }
 
 
@@ -46,25 +33,12 @@
 }
 
 .search-go-button {
+  list-style-image: url("chrome://global/skin/icons/search-glass.gif");
   padding: 3px;
-  list-style-image: url("chrome://global/skin/icons/Search-glass.png");
-  -moz-image-region: rect(0px 16px 16px 0px);
-}
-
-.search-go-button:-moz-system-metric(touch-enabled) {
-  padding: 3px 5px;
 }
 
 .search-go-button:-moz-locale-dir(rtl) {
   transform: scaleX(-1);
-}
-
-.search-go-button:hover {
-  -moz-image-region: rect(0px 32px 16px 16px);
-}
-
-.search-go-button:hover:active {
-  -moz-image-region: rect(0px, 48px, 16px, 32px);
 }
 
 .searchbar-engine-menuitem[selected="true"] > .menu-iconic-text {

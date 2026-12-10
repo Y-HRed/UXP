@@ -550,22 +550,26 @@
               <menupopup id="windowPopup"
                          onpopupshowing="DarksideComponents.fillWindowMenu(this);">
                 <menuitem id="menu_windowNavigator"
+                          class="menuitem-iconic icon-navigator16"
                           label="&navigatorCmd.label;"
                           accesskey="&navigatorCmd.accesskey;"
                           key="key_navigator"
                           oncommand="DarksideComponents.openNavigator();"/>
 #ifdef MOZ_MAILNEWS
                 <menuitem id="menu_windowMail"
+                          class="menuitem-iconic icon-mail16"
                           label="&mailCmd.label;"
                           accesskey="&mailCmd.accesskey;"
                           key="key_mail"
                           oncommand="DarksideComponents.openMail();"/>
                 <menuitem id="menu_windowComposer"
+                          class="menuitem-iconic icon-composer16"
                           label="&composerCmd.label;"
                           accesskey="&composerCmd.accesskey;"
                           key="key_composer"
                           oncommand="DarksideComponents.openComposer();"/>
                 <menuitem id="menu_windowAddressBook"
+                          class="menuitem-iconic icon-addressbook16"
                           label="&addressBookCmd.label;"
                           accesskey="&addressBookCmd.accesskey;"
                           key="key_addressBook"

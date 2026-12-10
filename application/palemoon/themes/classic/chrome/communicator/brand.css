@@ -4,6 +4,9 @@
 
 /* ==== brand.css ===========================================================
    == Styles related to branding in the Communicator suite.
+   == Darkside: Mail & Newsgroups, Composer and the Address Book use the
+   == same throbber as Navigator (chrome://branding/content/throbber/),
+   == at the same size and spacing (see browser/suite/suite.css).
    ========================================================================== */
 
 @namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
@@ -14,20 +17,25 @@
   -moz-user-focus: ignore;
   -moz-box-align: center;
   -moz-box-pack: center;
-  margin-top: 1px;
-  margin-bottom: 1px;
-  margin-inline-start: 10px;
-  margin-inline-end: 5px;
+  margin: 0 2px 0 4px;
   border: none;
-  padding: 1px;
+  padding: 0;
   min-width: 0;
-  list-style-image: url("chrome://communicator/skin/brand/throbber-single.png");
-  background-color: transparent;
-  -moz-appearance:none !important;
+  min-height: 0;
+  list-style-image: url("chrome://branding/content/throbber/throbber36-still.png");
+  background: transparent;
+  -moz-appearance: none !important;
 }
 
 #navigator-throbber[busy="true"] {
-  list-style-image: url("chrome://communicator/skin/brand/throbber-anim.png");
+  list-style-image: url("chrome://branding/content/throbber/throbber36.png");
+}
+
+#navigator-throbber .button-icon,
+#navigator-throbber > image {
+  width: 36px;
+  height: 36px;
+  margin: 0;
 }
 
 window[chromehidden~="toolbar"] #navigator-throbber,
@@ -36,11 +44,18 @@ toolbar[iconsize="small"] #wrapper-throbber-box > #throbber-box > #navigator-thr
 toolbar[mode="text"] #navigator-throbber,
 toolbar[iconsize="small"] #navigator-throbber {
   margin: 0 5px;
-  list-style-image: url("chrome://communicator/skin/brand/throbber16-single.png");
+  list-style-image: url("chrome://branding/content/throbber/throbber16-still.png");
+}
+
+window[chromehidden~="toolbar"] #navigator-throbber .button-icon,
+toolbar[mode="text"] #navigator-throbber .button-icon,
+toolbar[iconsize="small"] #navigator-throbber .button-icon {
+  width: 16px;
+  height: 16px;
 }
 
 window[chromehidden~="toolbar"] #navigator-throbber[busy="true"],
 toolbar[mode="text"] #navigator-throbber[busy="true"],
 toolbar[iconsize="small"] #navigator-throbber[busy="true"] {
-  list-style-image: url("chrome://communicator/skin/brand/throbber16-anim.png");
+  list-style-image: url("chrome://branding/content/throbber/throbber16.png");
 }

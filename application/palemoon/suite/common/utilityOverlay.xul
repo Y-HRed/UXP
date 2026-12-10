@@ -12,6 +12,8 @@
 %brandDTD;
 <!ENTITY % platformCommunicatorDTD SYSTEM "chrome://communicator-platform/locale/platformCommunicatorOverlay.dtd">
 %platformCommunicatorDTD;
+<!ENTITY % baseMenuOverlayDTD SYSTEM "chrome://browser/locale/baseMenuOverlay.dtd">
+%baseMenuOverlayDTD;
 <!ENTITY % utilityDTD SYSTEM "chrome://communicator/locale/utilityOverlay.dtd">
 %utilityDTD;
 <!ENTITY % customizeToolbarDTD SYSTEM "chrome://global/locale/customizeToolbar.dtd">
@@ -451,45 +453,41 @@
             type="checkbox"
             checked="true"/>
 
-  <!-- Help Menu -->
+  <!-- Help Menu: the same items as the Navigator window's Help menu -->
   <menu id="menu_Help"
-        label="&helpMenu.label;"
-        accesskey="&helpMenu.accesskey;">
+        label="&helpMenuWin.label;"
+        accesskey="&helpMenuWin.accesskey;">
     <menupopup id="helpPopup" onpopupshowing="updateCheckUpdatesItem();">
-      <menuitem label="&openHelpCmd.label;"
-                accesskey="&openHelpCmd.accesskey;"
-                id="help"
-                key="key_openHelp"
-                command="cmd_openHelp"/>
+      <menuitem id="help"
+                label="&productHelp.label;"
+                accesskey="&productHelp.accesskey;"
+                oncommand="darksideOpenHelpLink('');"/>
       <menuitem id="troubleShooting"
                 accesskey="&helpTroubleshootingInfo.accesskey;"
                 label="&helpTroubleshootingInfo.label;"
-                oncommand="goTroubleshootingPage();"/>
-      <menuitem id="releaseUrl"
-                accesskey="&releaseCmd.accesskey;"
-                label="&releaseCmd.label;"
-                oncommand="goReleaseNotes();"/>
+                oncommand="openUILinkIn('about:support', 'tab');"/>
       <menuitem id="helpSafeMode"
                 accesskey="&helpSafeMode.accesskey;"
                 label="&helpSafeMode.label;"
                 oncommand="safeModeRestart();"/>
-
+      <menuseparator/>
+      <menuitem id="releaseUrl"
+                accesskey="&helpReleaseNotes.accesskey;"
+                label="&helpReleaseNotes.label;"
+                oncommand="darksideOpenURLPref('app.releaseNotesURL');"/>
+      <menuitem id="feedbackPage"
+                accesskey="&helpFeedbackPage.accesskey;"
+                label="&helpFeedbackPage.label;"
+                oncommand="darksideOpenURLPref('browser.feedback.url');"/>
       <menuseparator id="updateSeparator"/>
-
-      <menuitem accesskey="&updateCmd.accesskey;" label="&updateCmd.label;"
-                id="checkForUpdates" oncommand="checkForUpdates();"/>
-
+      <menuitem id="checkForUpdates"
+                label="&updateCmd.label;"
+                oncommand="checkForUpdates();"/>
       <menuseparator id="menu_HelpAboutSeparator"/>
-
-      <menuitem class="about"
-                accesskey="&aboutCommPluginsCmd.accesskey;"
-                label="&aboutCommPluginsCmd.label;"
-                id="pluginInfo"
-                oncommand="goAbout('plugins');"/>
-      <menuitem accesskey="&aboutCmd.accesskey;"
-                label="&aboutCmd.label;"
-                id="aboutName"
-                oncommand="goAbout();"/>
+      <menuitem id="aboutName"
+                accesskey="&aboutProduct.accesskey;"
+                label="&aboutProduct.label;"
+                oncommand="darksideOpenAboutDialog();"/>
     </menupopup>
   </menu>
 

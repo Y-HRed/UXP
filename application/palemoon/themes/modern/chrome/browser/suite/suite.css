@@ -898,6 +898,21 @@ toolbargrippy[grippyfor="PersonalToolbar"] {
   list-style-image: url("chrome://browser/skin/suite/taskbar-addressbook-act.gif") !important;
 }
 
+/* ..... Window menu icons, as in the other components' windows ..... */
+
+.icon-navigator16 {
+  list-style-image: url("chrome://browser/skin/suite/navigator-16.png");
+}
+.icon-mail16 {
+  list-style-image: url("chrome://browser/skin/suite/mail-16.gif");
+}
+.icon-composer16 {
+  list-style-image: url("chrome://browser/skin/suite/composer-16.gif");
+}
+.icon-addressbook16 {
+  list-style-image: url("chrome://browser/skin/suite/addressbook-16.gif");
+}
+
 /* ..... online/offline and the padlock ..... */
 
 #addon-bar > #offline-button,

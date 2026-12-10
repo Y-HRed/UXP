@@ -350,113 +350,113 @@ toolbarbutton.formatting-button {
 /* ..... insert menu ..... */
 
 #InsertPopup > menuitem {
-  list-style-image: url("chrome://editor/skin/icons/editoricons-small.png");
+  list-style-image: url("chrome://editor/skin/icons/btn1.gif");
 }
 
 #InsertLinkItem {
-  -moz-image-region: rect(60px 19px 79px 0);
+  -moz-image-region: rect(16px 16px 32px 0);
 }
 
 #InsertLinkItem:hover {
-  -moz-image-region: rect(60px 39px 79px 20px);
+  -moz-image-region: rect(16px 32px 32px 16px);
 }
 
 #InsertAnchorItem {
-  -moz-image-region: rect(0 19px 19px 0);
+  -moz-image-region: rect(128px 16px 144px 0);
 }
 
 #InsertAnchorItem:hover {
-  -moz-image-region: rect(0 39px 19px 20px);
+  -moz-image-region: rect(128px 32px 144px 16px);
 }
 
 #InsertImageItem {
-  -moz-image-region: rect(40px 19px 59px 0);
+  -moz-image-region: rect(144px 16px 160px 0);
 }
 
 #InsertImageItem:hover {
-  -moz-image-region: rect(40px 39px 59px 20px);
+  -moz-image-region: rect(144px 32px 160px 16px);
 }
 
 #InsertHRuleItem {
-  -moz-image-region: rect(20px 19px 39px 0);
+  -moz-image-region: rect(32px 16px 48px 0);
 }
 
 #InsertHRuleItem:hover {
-  -moz-image-region: rect(20px 39px 39px 20px);
+  -moz-image-region: rect(32px 32px 48px 16px);
 }
 
 #InsertTableItem {
-  -moz-image-region: rect(180px 19px 199px 0);
+  -moz-image-region: rect(112px 16px 128px 0);
 }
 
 #InsertTableItem:hover {
-  -moz-image-region: rect(180px 39px 199px 20px);
+  -moz-image-region: rect(112px 32px 128px 16px);
 }
 
 /* ..... smiley menu ..... */
 
 .insert-smile {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-smile.png");
+  list-style-image: url("chrome://communicator/skin/icons/smileys/smile_n.gif");
 }
 
 .insert-frown {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-frown.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/frown_n.gif"); 
 }
 
 .insert-wink {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-wink.png");
+  list-style-image: url("chrome://communicator/skin/icons/smileys/wink_n.gif");
 }
 
 .insert-tongue {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-tongue.png");
+  list-style-image: url("chrome://communicator/skin/icons/smileys/tongue_n.gif");
 }
 
 .insert-laughing {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-laughing.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/laughing_n.gif"); 
 }
 
 .insert-embarrassed {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-embarrassed.png");
+  list-style-image: url("chrome://communicator/skin/icons/smileys/embarrassed_n.gif");
 }
 
 .insert-undecided {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-undecided.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/undecided_n.gif"); 
 }
 
 .insert-surprise {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-surprise.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/surprise_n.gif"); 
 }
 
 .insert-kiss {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-kiss.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/kiss_n.gif"); 
 }
 
 .insert-yell {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-yell.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/yell_n.gif"); 
 }
 
 .insert-cool {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-cool.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/cool_n.gif"); 
 }
 
 .insert-money {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-money.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/money_n.gif"); 
 }
 
 .insert-foot {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-foot.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/foot_n.gif"); 
 }
 
 .insert-innocent {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-innocent.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/innocent_n.gif"); 
 }
 
 .insert-cry {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-cry.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/cry_n.gif"); 
 }
 
 .insert-sealed {
-  list-style-image: url("chrome://communicator/skin/icons/smileys/smiley-sealed.png"); 
+  list-style-image: url("chrome://communicator/skin/icons/smileys/sealed_n.gif"); 
 }
 
 /* ::::: fg/bg color picker ::::: */
@@ -487,7 +487,7 @@ toolbarbutton.formatting-button {
 }
 
 #TextColorButton[color="mixed"] {
-  background-image: url("chrome://editor/skin/icons/multicolor.png");
+  background-image: url("chrome://editor/skin/icons/multicolor.gif");
   background-size: cover;
 }
 

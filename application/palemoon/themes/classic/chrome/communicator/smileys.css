@@ -9,7 +9,7 @@
 
 @namespace url("http://www.w3.org/1999/xhtml");
 
-/* ::::: we represent smilies instead of text in spans ::::: */
+/* ::::: we also represent smilies inside of spans ::::: */
 
 .moz-smiley-s1,
 .moz-smiley-s2,
@@ -53,80 +53,80 @@
 
 /* smile */
 .moz-smiley-s1:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-smile.png");
+  content: url("chrome://communicator/skin/icons/smileys/smile_n.gif");
 }
 
 /* frown */
 .moz-smiley-s2:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-frown.png");
+  content: url("chrome://communicator/skin/icons/smileys/frown_n.gif");
 }
 
 /* wink */
 .moz-smiley-s3:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-wink.png");
+  content: url("chrome://communicator/skin/icons/smileys/wink_n.gif");
 }
 
 /* tongue */
 .moz-smiley-s4:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-tongue-out.png");
+  content: url("chrome://communicator/skin/icons/smileys/tongue_n.gif");
 }
 
 /* laughing */
 .moz-smiley-s5:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-laughing.png");
+  content: url("chrome://communicator/skin/icons/smileys/laughing_n.gif");
 }
 
-/* embarassed */
+/* embarrassed */
 .moz-smiley-s6:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-embarassed.png");
+  content: url("chrome://communicator/skin/icons/smileys/embarrassed_n.gif");
 }
 
 /* undecided */
 .moz-smiley-s7:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-undecided.png");
+  content: url("chrome://communicator/skin/icons/smileys/undecided_n.gif");
 }
 
 /* surprise */
 .moz-smiley-s8:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-surprised.png");
+  content: url("chrome://communicator/skin/icons/smileys/surprise_n.gif");
 }
 
 /* kiss */
 .moz-smiley-s9:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-kiss.png");
+  content: url("chrome://communicator/skin/icons/smileys/kiss_n.gif");
 }
 
 /* yell */
 .moz-smiley-s10:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-yell.png");
+  content: url("chrome://communicator/skin/icons/smileys/yell_n.gif");
 }
 
 /* cool */
 .moz-smiley-s11:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-cool.png");
+  content: url("chrome://communicator/skin/icons/smileys/cool_n.gif");
 }
 
 /* money */
 .moz-smiley-s12:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-money-mouth.png");
+  content: url("chrome://communicator/skin/icons/smileys/money_n.gif");
 }
 
 /* foot */
 .moz-smiley-s13:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-foot-in-mouth.png");
+  content: url("chrome://communicator/skin/icons/smileys/foot_n.gif");
 }
 
 /* innocent */
 .moz-smiley-s14:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-innocent.png");
+  content: url("chrome://communicator/skin/icons/smileys/innocent_n.gif");
 }
 
 /* cry */
 .moz-smiley-s15:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-cry.png");
+  content: url("chrome://communicator/skin/icons/smileys/cry_n.gif");
 }
 
 /* sealed */
 .moz-smiley-s16:before {
-  content: url("chrome://communicator/skin/icons/smileys/smiley-sealed.png");
+  content: url("chrome://communicator/skin/icons/smileys/sealed_n.gif");
 }

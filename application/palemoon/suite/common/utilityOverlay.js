@@ -719,7 +719,9 @@ function checkForUpdates()
 
 function updateCheckUpdatesItem()
 {
-  var hasUpdater = "nsIApplicationUpdateService" in Components.interfaces;
+  var hasUpdater = "nsIApplicationUpdateService" in Components.interfaces &&
+                   Components.utils.import("resource://gre/modules/AppConstants.jsm", {})
+                             .AppConstants.MOZ_UPDATER;
   var checkForUpdates = document.getElementById("checkForUpdates");
 
   if (!hasUpdater)
@@ -1842,3 +1844,32 @@ try {
   Components.utils.import("resource:///modules/DarksideConsoleLog.jsm", {})
             .DarksideConsoleLog.init();
 } catch (e) {}
+
+// Darkside: the Help menu items shared with the Navigator window.
+function darksideOpenURLPref(aPref)
+{
+  try {
+    openUILinkIn(Services.urlFormatter.formatURLPref(aPref), "tab");
+  }
+  catch (ex) { dump(ex); }
+}
+
+function darksideOpenHelpLink(aTopic)
+{
+  try {
+    openUILinkIn(Services.urlFormatter.formatURLPref("app.support.baseURL") +
+                 aTopic, "tab");
+  }
+  catch (ex) { dump(ex); }
+}
+
+function darksideOpenAboutDialog()
+{
+  var win = Services.wm.getMostRecentWindow("Browser:About");
+  if (win) {
+    win.focus();
+    return;
+  }
+  window.openDialog("chrome://browser/content/aboutDialog.xul", "",
+                    "chrome,centerscreen,dependent");
+}
